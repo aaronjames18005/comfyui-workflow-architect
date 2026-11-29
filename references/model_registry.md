@@ -2,7 +2,7 @@
 
 Models named in the evidence, deduplicated by name. Snapshot date: `2026-11-29`. Roles and notes are transcript-only unless marked `E2 OCR`. Prefer a named model for the role shown here; substitute newer models only through `upgrade_path.md`.
 
-Status: every row is `E1 transcript` unless marked otherwise. This is not an installed model list and not a live compatibility claim. See `evidence_status.md`; promote only after `E4 user-run verified`.
+Status: every row is `E1 transcript` unless marked otherwise. This is not an installed model list and not a live compatibility claim. See `evidence_status.md`; promote only after `E4` evidence, `X2` execution and `V2`/`V3` validation are recorded.
 
 - **"quite old and small" model**
   - Role / use: Model used in first chapter

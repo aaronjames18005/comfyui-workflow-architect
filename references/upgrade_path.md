@@ -6,7 +6,7 @@ Use this whenever the user names a model that is not in `model_registry.md`, or 
 
 - Never invent a workflow for an unknown model. Slot the model into the closest evidence-backed role, then verify before promoting it.
 - All claims must come from user-provided docs/links, official model cards, installed node source, or a new timestamped transcript added to the notes. These are `E2` until a user run confirms them.
-- Preserve the original evidence and add the new model as a variant, not as a replacement, until `E4 user-run verified`.
+- Preserve the original evidence and add the new model as a variant, not as a replacement, until `E4` evidence, `X2` execution and `V2`/`V3` validation are recorded.
 - Do not promote a model or workflow without the user's successful run report.
 
 ## Steps
@@ -17,7 +17,7 @@ Use this whenever the user names a model that is not in `model_registry.md`, or 
 4. Record the new model name, base family, file type, text encoder, VAE, licence, bucket/folder, minimum ComfyUI/node versions, evidence tier, and source.
 5. Build the smallest test graph from the cited workflow, changing only the model-loading nodes and required encoders/VAE. Use `wiring_format.md` for exact node labels and connections.
 6. Produce a verification contract with preflight checks, then ask the user to run the graph and report the smallest result needed. Wait for that report.
-7. On a successful `E4 user-run verified` report, add a row to `model_registry.md` with source, role, folders, settings, tier, and date. On failure, keep the fallback and add the failure to `troubleshooting.md`.
+7. On a successful `E4` user-run report with `X2` quality confirmation and `V2`/`V3` validation, add a row to `model_registry.md` with source, role, folders, settings, tier, and date. On failure, keep the fallback and add the failure to `troubleshooting.md`.
 8. Add a new workflow variant to `workflow_catalog.md` only after it runs; keep the old variant for rollback.
 9. Update `SKILL.md` priority families only when at least one verified workflow exists.
 
@@ -39,7 +39,7 @@ Snapshot only, `E1/E2` as of `2026-11-29`. See `evidence_status.md`; this list i
 
 ## Promotion criteria
 
-- Evidence tier is `E4 user-run verified`, with source and date recorded.
+- Evidence tier is `E4`, execution tier is `X2`, and validation tier is `V2`/`V3`, with source and date recorded.
 - Model loads with the expected encoder/VAE.
 - Graph produces the promised output type.
 - Settings and prompts are reproducible.

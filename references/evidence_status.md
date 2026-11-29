@@ -32,6 +32,9 @@ If no tier is known, write `[tier unknown]` rather than implying evidence.
 - If a node label is garbled in the transcript, preserve it exactly and mark `(as transcribed)`.
 - A missing numeric setting stays missing; write `not legible in sampled frames` instead of inventing a value.
 - User-supplied official docs and model cards are `E2` until a run confirms them.
+- A saved `/object_info` snapshot is `E3 local inventory` and can support `V2`; it is not `E4`. See `object_info_usage.md`.
+- A saved server response with `prompt_id` can support `V3`; it is not `X1` or `X2`. See `validation_status.md`.
+- Keep evidence, validation, and execution tiers separate in every plan. A higher validation tier does not raise the evidence tier.
 
 ## Watchlist
 

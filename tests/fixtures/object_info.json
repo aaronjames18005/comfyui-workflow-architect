@@ -1,0 +1,88 @@
+{
+  "CheckpointLoaderSimple": {
+    "input": {
+      "required": {
+        "ckpt_name": [["model.safetensors", "sdxl.safetensors"]]
+      },
+      "optional": {}
+    },
+    "output": ["MODEL", "CLIP", "VAE"],
+    "output_name": ["MODEL", "CLIP", "VAE"],
+    "output_node": false,
+    "python_module": "nodes"
+  },
+  "CLIPTextEncode": {
+    "input": {
+      "required": {
+        "text": ["STRING", {"default": ""}],
+        "clip": ["CLIP"]
+      },
+      "optional": {}
+    },
+    "output": ["CONDITIONING"],
+    "output_name": ["CONDITIONING"],
+    "output_node": false,
+    "python_module": "nodes"
+  },
+  "EmptyLatentImage": {
+    "input": {
+      "required": {
+        "width": ["INT", {"default": 512, "min": 64, "max": 4096}],
+        "height": ["INT", {"default": 512, "min": 64, "max": 4096}],
+        "batch_size": ["INT", {"default": 1, "min": 1, "max": 64}]
+      },
+      "optional": {}
+    },
+    "output": ["LATENT"],
+    "output_name": ["LATENT"],
+    "output_node": false,
+    "python_module": "nodes"
+  },
+  "KSampler": {
+    "input": {
+      "required": {
+        "model": ["MODEL"],
+        "seed": ["INT", {"default": 0, "min": 0, "max": 18446744073709551615}],
+        "steps": ["INT", {"default": 20, "min": 1, "max": 10000}],
+        "cfg": ["FLOAT", {"default": 8.0, "min": 0.0, "max": 100.0}],
+        "sampler_name": [["euler", "dpmpp_2m"]],
+        "scheduler": [["normal", "karras"]],
+        "positive": ["CONDITIONING"],
+        "negative": ["CONDITIONING"],
+        "latent_image": ["LATENT"],
+        "denoise": ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0}]
+      },
+      "optional": {}
+    },
+    "output": ["LATENT"],
+    "output_name": ["LATENT"],
+    "output_node": false,
+    "python_module": "nodes"
+  },
+  "VAEDecode": {
+    "input": {
+      "required": {
+        "samples": ["LATENT"],
+        "vae": ["VAE"]
+      },
+      "optional": {}
+    },
+    "output": ["IMAGE"],
+    "output_name": ["IMAGE"],
+    "output_node": false,
+    "python_module": "nodes"
+  },
+  "SaveImage": {
+    "input": {
+      "required": {
+        "images": ["IMAGE"],
+        "filename_prefix": ["STRING", {"default": "ComfyUI"}]
+      },
+      "optional": {}
+    },
+    "output": [],
+    "output_name": [],
+    "output_node": true,
+    "python_module": "nodes"
+  }
+}

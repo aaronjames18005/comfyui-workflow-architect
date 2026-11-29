@@ -24,11 +24,13 @@ Use this format for every graph. Do not return a prose-only list of nodes when a
 When the user supplies a workflow JSON:
 
 1. Keep the original file unchanged and cite its path or attachment name.
-2. Read exact node types, node titles, widget values, and link connections from the JSON.
-3. Build the wiring table from those exact values.
-4. Mark rows `E2 user JSON` or `E3 user inventory` only when the file is locally confirmed.
-5. If asked for an importable result, return a patch list: node to add/remove/change, exact input slot, exact value, and link change.
-6. Only emit a full JSON file when the user explicitly asks for it and accepts that it is a draft derived from the supplied file; label it `draft, not user-run verified`.
+2. Detect UI or API format with `workflow_format.md` before interpreting links, slots, or widget values.
+3. Read exact node types, node titles, widget values, and link connections from the JSON.
+4. Build the wiring table from those exact values. Write inferred links as `inferred`; never invent a connection.
+5. If node definitions were supplied, use `object_info_usage.md` and `graph_validator.py`; do not submit a prompt to obtain them.
+6. Mark rows `E2 user JSON` or `E3 user inventory` only when the file is locally confirmed. Validation status stays separate; see `validation_status.md`.
+7. If asked for an importable result, return a patch list: node to add/remove/change, exact input slot, exact value, and link change.
+8. Only emit a full JSON file when the user explicitly asks for it and accepts that it is a draft derived from the supplied file; label it `draft, not user-run verified`.
 
 If no source JSON is supplied, do not fabricate a full importable workflow. Provide the wiring table and exact node labels instead, and offer to turn a supplied JSON into a patched copy.
 

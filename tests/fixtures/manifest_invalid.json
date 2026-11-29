@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "wf-bad-promotion",
+  "workflow_name": "Bad promotion manifest",
+  "task": "text-to-image",
+  "format": "api",
+  "source_files": ["tests/fixtures/api_valid.json"],
+  "model": {"architecture": null, "format": "unknown", "evidence": "E0"},
+  "dependencies": [{"name": "ExternalAPI", "type": "external-api", "version": null}],
+  "nodes": [],
+  "connections": [],
+  "settings": {},
+  "compatibility": {},
+  "evidence": {"tier": "E4", "sources": [], "user_run_report": null},
+  "validation": {"tier": "V3", "object_info_source": null, "server_response": null, "checks": [], "date": null},
+  "execution": {"tier": "X0", "run_report": null, "output_path": null, "quality_confirmed_by": null, "date": null},
+  "promotion": {"status": "default"}
+}

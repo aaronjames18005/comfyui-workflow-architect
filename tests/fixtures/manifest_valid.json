@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "wf-sdxl-basic",
+  "workflow_name": "SDXL basic text-to-image",
+  "task": "text-to-image",
+  "format": "api",
+  "source_files": ["tests/fixtures/api_valid.json"],
+  "model": {
+    "architecture": "SDXL",
+    "family": "Stable Diffusion XL",
+    "exact_filename": "model.safetensors",
+    "format": "safetensors",
+    "loader": "CheckpointLoaderSimple",
+    "text_encoder": null,
+    "vae": "baked in",
+    "dependencies": [],
+    "min_comfyui_version": null,
+    "hardware": "not stated in evidence",
+    "licence": "not stated in evidence",
+    "evidence_date": null,
+    "evidence": "E2"
+  },
+  "dependencies": [
+    {"name": "CheckpointLoaderSimple", "type": "core-node", "version": "not stated in evidence"},
+    {"name": "KSampler", "type": "core-node", "version": "not stated in evidence"}
+  ],
+  "nodes": [],
+  "connections": [],
+  "settings": {"width": 1024, "height": 1024, "steps": 4, "cfg": 7.0, "sampler_name": "euler"},
+  "compatibility": {"comfyui_version": null, "custom_nodes": [], "notes": []},
+  "evidence": {"tier": "E2", "sources": ["visual/OCR from source frames"], "user_run_report": null},
+  "validation": {
+    "tier": "V2",
+    "object_info_source": "tests/fixtures/object_info.json",
+    "server_response": null,
+    "checks": [],
+    "date": null
+  },
+  "execution": {"tier": "X0", "run_report": null, "output_path": null, "quality_confirmed_by": null, "date": null},
+  "promotion": {"status": "documented-variant"}
+}

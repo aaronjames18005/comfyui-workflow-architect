@@ -4,7 +4,7 @@ Load the smallest reference set that can answer the request. Do not open every r
 
 ## Trigger precision
 
-Use this skill only for explicit ComfyUI work. Positive signals: `ComfyUI`, `Easy Installer`, a `.json` workflow file, named ComfyUI nodes, ComfyUI model folders, or a request to pick from the documented playlist workflows. Negative signals: generic “make an image”, Midjourney, ordinary Stable Diffusion questions, model release gossip, or social-media content planning.
+Use this skill only for explicit ComfyUI work. Positive signals: `ComfyUI`, `Easy Installer`, a `.json` workflow file, saved `/object_info`, named ComfyUI nodes, ComfyUI model folders, or a request to pick from the documented playlist workflows. Negative signals: generic “make an image”, Midjourney, ordinary Stable Diffusion questions, model release gossip, or social-media content planning.
 
 ## Load map
 
@@ -17,17 +17,22 @@ Use this skill only for explicit ComfyUI work. Positive signals: `ComfyUI`, `Eas
 | Video | `fast_lookup.md` video section; `notes/ep06.md` or cited note | selected workflow, video model rows | broad image catalog |
 | Troubleshooting only | `troubleshooting.md` | cited episode note | `workflow_catalog.md`, `prompt_patterns.md` |
 | New or unknown model | `evidence_status.md`, `upgrade_path.md`, `verification_contract.md` | `model_registry.md` for the closest role | priority family list as authority |
-| User-supplied workflow JSON | `wiring_format.md`, supplied JSON | selected note for settings | guessed full JSON |
-| Run result or promotion | `verification_contract.md`, `evidence_status.md` | cited registry/catalog row | new workflow search unless the run failed |
+| Validate supplied workflow JSON | `workflow_format.md`, `validation_status.md`, supplied JSON | `object_info_usage.md` and saved node definitions if checking nodes; `wiring_format.md` if a graph table is requested | guessed full JSON, loaded references outside the route |
+| Structured spec or manifest | `structured_spec.md`, `schemas/workflow_spec.schema.json`, `validation_status.md`, `evidence_status.md`, `verification_contract.md` | `schemas/validation_report.schema.json`, `object_info_usage.md`, supplied JSON | promoted status from generated values |
+| User-supplied workflow JSON | `workflow_format.md`, `wiring_format.md`, supplied JSON | selected note for settings, `validation_status.md` if validation is requested | guessed full JSON |
+| Run result or promotion | `verification_contract.md`, `validation_status.md`, `evidence_status.md` | cited registry/catalog row | new workflow search unless the run failed |
 
 ## Standard order
 
 1. Apply the trigger gate and `intake_contract.md`.
-2. Route by load map.
-3. Use `fast_lookup.md` to pick the workflow family.
-4. Open only the selected workflow entry in `workflow_catalog.md` and its `notes/epNN.md`.
-5. Add model, prompt, or troubleshooting references only for the chosen branch.
-6. End with `verification_contract.md`.
+2. Route by load map and state the route before loading references.
+3. For supplied JSON, detect UI or API format with `workflow_format.md` before reading links or widget values.
+4. For validation, use `validation_status.md`, `object_info_usage.md` when node definitions are supplied, and `graph_validator.py`; never submit a prompt to obtain evidence.
+5. Use `fast_lookup.md` to pick the workflow family for note-based planning only.
+6. Open only the selected workflow entry in `workflow_catalog.md` and its `notes/epNN.md`.
+7. Add model, prompt, or troubleshooting references only for the chosen branch.
+8. Add `structured_spec.md` only for a machine-readable spec or manifest request.
+9. End with `verification_contract.md` and the independent E/V/X status line from `validation_status.md`.
 
 ## Scope control
 
@@ -39,7 +44,10 @@ Use these gates before adding a reference:
 - `node_registry.md`: only when the selected note or supplied JSON does not provide an exact node label.
 - `troubleshooting.md`: only for troubleshooting or a caveat tied to the selected graph that the selected note does not already cover.
 - `upgrade_path.md`: only for a new or unknown model, or a run-result promotion request.
+- `object_info_usage.md`: only when a node snapshot is supplied, requested, or needed to explain a validator result.
+- `structured_spec.md`: only when a machine-readable spec or manifest is requested.
+- `model_registry.md` and `workflow_catalog.md`: skip for pure JSON validation unless a specific missing fact requires them.
 
 If a reference outside the route is needed, name the exact missing fact before loading it. If the request spans two areas, state the two modules and load them in sequence.
 
-Output sections follow the root `SKILL.md` list. Include `Workflow JSON patches` only when the user explicitly asks for a JSON patch or a modified JSON; otherwise omit it with no placeholder.
+Output sections follow the root `SKILL.md` list. Include `Workflow JSON patches` only when the user explicitly asks for a JSON patch or a modified JSON; include `Validation report` only when validation was run; include `Structured specification` only when a machine-readable spec or manifest was requested. Otherwise omit those sections with no placeholder.

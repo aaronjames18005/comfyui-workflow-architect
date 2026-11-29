@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "ComfyUI workflow specification",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "workflow_id",
+    "workflow_name",
+    "task",
+    "format",
+    "source_files",
+    "model",
+    "dependencies",
+    "nodes",
+    "connections",
+    "settings",
+    "compatibility",
+    "evidence",
+    "validation",
+    "execution",
+    "promotion"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "workflow_id": {"type": "string", "minLength": 1},
+    "workflow_name": {"type": "string", "minLength": 1},
+    "task": {"type": "string", "minLength": 1},
+    "format": {"type": "string", "enum": ["ui", "api", "unspecified"]},
+    "source_files": {"type": "array", "items": {"type": "string"}},
+    "model": {
+      "type": "object",
+      "required": ["architecture", "format", "evidence"],
+      "properties": {
+        "architecture": {"type": ["string", "null"]},
+        "family": {"type": ["string", "null"]},
+        "exact_filename": {"type": ["string", "null"]},
+        "format": {"type": ["string", "null"], "enum": [null, "safetensors", "gguf", "ckpt", "bin", "pt", "pth", "unknown"]},
+        "loader": {"type": ["string", "null"]},
+        "text_encoder": {"type": ["string", "null"]},
+        "vae": {"type": ["string", "null"]},
+        "dependencies": {"type": "array", "items": {"type": "string"}},
+        "min_comfyui_version": {"type": ["string", "null"]},
+        "hardware": {"type": ["string", "null"]},
+        "licence": {"type": ["string", "null"]},
+        "evidence_date": {"type": ["string", "null"]},
+        "evidence": {"type": "string", "enum": ["E0", "E1", "E2", "E3", "E4", "unknown"]}
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "version"],
+        "properties": {
+          "name": {"type": "string"},
+          "type": {"type": "string", "enum": ["core-node", "custom-node", "model-file", "python-package", "external-api"]},
+          "version": {"type": ["string", "null"]},
+          "repository": {"type": ["string", "null"]},
+          "commit": {"type": ["string", "null"]},
+          "evidence": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": {"type": ["string", "integer"]},
+          "type": {"type": "string"},
+          "title": {"type": ["string", "null"]},
+          "settings": {"type": "object"},
+          "status": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "source_output", "target", "target_input"],
+        "properties": {
+          "source": {"type": ["string", "integer"]},
+          "source_output": {"type": ["string", "integer"]},
+          "target": {"type": ["string", "integer"]},
+          "target_input": {"type": "string"},
+          "status": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "settings": {"type": "object"},
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "comfyui_version": {"type": ["string", "null"]},
+        "custom_nodes": {"type": "array", "items": {"type": "object"}},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["tier"],
+      "properties": {
+        "tier": {"type": "string", "enum": ["E0", "E1", "E2", "E3", "E4"]},
+        "sources": {"type": "array", "items": {"type": ["string", "object"]}},
+        "user_run_report": {"type": ["object", "null"]}
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": ["tier"],
+      "properties": {
+        "tier": {"type": "string", "enum": ["V0", "V1", "V2", "V3"]},
+        "object_info_source": {"type": ["string", "null"]},
+        "server_response": {"type": ["string", "null"]},
+        "checks": {"type": "array", "items": {"type": "object"}},
+        "date": {"type": ["string", "null"]}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "required": ["tier"],
+      "properties": {
+        "tier": {"type": "string", "enum": ["X0", "X1", "X2"]},
+        "run_report": {"type": ["object", "null"]},
+        "output_path": {"type": ["string", "null"]},
+        "quality_confirmed_by": {"type": ["string", "null"]},
+        "date": {"type": ["string", "null"]}
+      }
+    },
+    "promotion": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"type": "string", "enum": ["documented-variant", "default"]}
+      }
+    }
+  }
+}

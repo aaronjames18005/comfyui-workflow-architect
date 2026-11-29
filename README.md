@@ -13,9 +13,11 @@ Give an AI assistant a ComfyUI goal and this reference turns it into a concrete 
 - exact node labels and explicit `source.output -> target.input` wiring
 - model filenames and the folders they belong in
 - sampler, steps, CFG, scheduler, dimensions, frames and denoise settings
+- validation from supplied workflow JSON and saved node definitions
 - a verification contract with preflight checks and the smallest run report needed
+- an optional structured specification when a machine-readable workflow contract is wanted
 
-It is a planner. It does not launch ComfyUI, install models, generate media, or claim a graph is verified on paper.
+It is a planner. It does not launch ComfyUI, install models, generate media, submit prompts, or claim a graph is verified on paper.
 
 ## Repository layout
 
@@ -31,9 +33,17 @@ It is a planner. It does not launch ComfyUI, install models, generate media, or 
 | `references/prompt_patterns.md` | Prompt wording and layout rules |
 | `references/troubleshooting.md` | Failure modes, artifacts, version and licence caveats |
 | `references/wiring_format.md` | How a graph table is written and tagged |
+| `references/workflow_format.md` | UI/API JSON detection and read-only parsing |
+| `references/object_info_usage.md` | Saving, inspecting, and using `/object_info` snapshots |
+| `references/validation_status.md` | The E/V/X tiers, validator command, and promotion gate |
+| `references/structured_spec.md` | Machine-readable workflow spec and manifest gates |
 | `references/evidence_status.md` | The E0–E4 evidence tiers |
 | `references/verification_contract.md` | Status tags and the promotion rule |
 | `references/upgrade_path.md` | How to add a newer model without breaking a verified fallback |
+| `validators/` | Read-only parsers, graph validator, and manifest checker |
+| `schemas/` | Structured spec and validation report schemas |
+| `knowledge/` | Model-loader compatibility rules |
+| `tests/` | Validator regression tests and fixtures |
 | `notes/` | Numbered field notes, one per workflow session |
 | `watch-reports/` | Long-form session logs behind the field notes |
 | `manifest.tsv`, `NOTE_TEMPLATE.md` | Index and note shape |
@@ -57,6 +67,18 @@ A useful request carries your goal and your environment:
 
 The reply separates user-provided facts from assumptions, names the cited note, and ends with a verification contract. If a number was never observed, it stays missing rather than being filled in from memory.
 
+To validate a supplied workflow, provide the workflow JSON plus a saved `/object_info` snapshot when node-level checking is wanted:
+
+```bash
+python3 validators/workflow_format.py path/to/workflow.json
+python3 validators/graph_validator.py \
+  --workflow path/to/workflow.json \
+  --object-info path/to/object_info.json \
+  --json --out path/to/validation_report.json
+```
+
+The validator reads local files only. It does not submit prompts, install nodes, or run ComfyUI.
+
 ## Evidence discipline
 
 Every fact carries a tier:
@@ -67,7 +89,9 @@ Every fact carries a tier:
 - `E3` — confirmed against local files
 - `E4` — confirmed by your own successful run
 
-Model-family names are kept separate from exact filenames, workflow names from model names, and snapshot observations from current-version claims. The words "verified", "tested" and "works" are reserved for `E4`.
+Structural validation is tracked separately as `V0`–`V3`, and execution as `X0`–`X2`. A parser pass or saved node snapshot is not a run, and a server response is not output quality confirmation.
+
+Model-family names are kept separate from exact filenames, workflow names from model names, and snapshot observations from current-version claims. The words "verified", "tested" and "works" are reserved for a user run with confirmed output quality.
 
 ## Status
 

@@ -1,6 +1,6 @@
 ---
 name: comfyui-workflow-architect
-description: "Plan ComfyUI workflows only: use when the user names ComfyUI or supplies ComfyUI nodes, model folders, or a workflow JSON. Produces evidence-backed specs with explicit verification gates; does not run ComfyUI or generate media."
+description: "Plan ComfyUI workflows only: use when the user names ComfyUI or supplies ComfyUI nodes, model folders, workflow JSON, or saved node definitions. Produces evidence-backed specs, validates supplied JSON against local node definitions, and records independent verification gates; does not run ComfyUI or generate media."
 ---
 
 # ComfyUI Workflow Architect
@@ -10,13 +10,14 @@ Use only for explicit ComfyUI work: workflow design, model/node choice, ComfyUI 
 ## Role boundary
 
 - The skill is a planner. It turns user-provided facts and files into an implementation spec.
+- It may parse user-supplied workflow JSON, inspect saved `/object_info`, and validate structure locally. It never submits a prompt with `POST /prompt`.
 - It does not run ComfyUI, install models, generate media, or claim a graph works from paper evidence.
-- The user runs the graph and reports back. The skill updates verification status and promotes only after `E4 user-run verified`.
+- The user runs the graph and reports back. The skill updates verification status and promotes only after `E4`, `X2`, and `V2` or `V3`.
 
 ## Intake contract
 
 - Read `references/intake_contract.md` and build a short intake summary before selecting a workflow.
-- User-provided fields: goal/output, environment, installed inventory, source assets, workflow JSON, new evidence, run result, constraints.
+- User-provided fields: goal/output, environment, installed inventory, source assets, workflow JSON, saved `/object_info`, server response, new evidence, run result, constraints.
 - Required signal: ComfyUI must be named or implied by a node name, model folder, workflow file, or playlist reference.
 - Show the intake template only when the user asks what to provide or assumptions would be broad.
 - If context is missing, state assumptions and proceed; ask only for the smallest fact that would change the graph.
@@ -26,7 +27,7 @@ Use only for explicit ComfyUI work: workflow design, model/node choice, ComfyUI 
 - Read `references/module_router.md` first, state the route, and load the smallest reference set that can answer the request.
 - Load these defaults only for the chosen route:
   - Planning from notes: `module_router.md`, `intake_contract.md`, `fast_lookup.md`, the selected `workflow_catalog.md` entry, the selected `notes/epNN.md`, selected `model_registry.md` rows, `wiring_format.md` when a graph is requested, `evidence_status.md`, and `verification_contract.md`.
-  - User-supplied workflow JSON: `module_router.md`, `intake_contract.md`, `wiring_format.md`, `evidence_status.md`, `verification_contract.md`, and the supplied JSON. Do not load catalog, model, prompt, troubleshooting, or node-registry references unless a specific missing fact requires it.
+  - User-supplied workflow JSON: `module_router.md`, `intake_contract.md`, `workflow_format.md`, `validation_status.md`, `wiring_format.md`, `evidence_status.md`, `verification_contract.md`, and the supplied JSON. Add `object_info_usage.md` when a node snapshot is supplied or requested. Add `structured_spec.md` when a machine-readable spec is requested. Do not load catalog, model, prompt, troubleshooting, or node-registry references unless a specific missing fact requires it.
   - Install or troubleshooting: `module_router.md`, `intake_contract.md`, the relevant `fast_lookup.md` section, the relevant `troubleshooting.md` entries, and only the cited episode notes. Skip `workflow_catalog.md` and `model_registry.md` unless the cited fix names them.
   - New or unknown model or run-result promotion: `module_router.md`, `intake_contract.md`, `evidence_status.md`, `upgrade_path.md`, `verification_contract.md`, and only the closest cited note.
 - Add `prompt_patterns.md` only when drafting a non-verbatim prompt. Add `node_registry.md` only when the selected note or supplied JSON does not provide an exact node label. Add `troubleshooting.md` only for a troubleshooting request or a known caveat that affects the selected graph.
@@ -41,12 +42,16 @@ Use only for explicit ComfyUI work: workflow design, model/node choice, ComfyUI 
 1. Apply the trigger gate, state the route, and build the intake summary.
 2. Follow `references/module_router.md`; do not load references outside the route without a stated reason.
 3. For note-based planning, match intent in `references/fast_lookup.md`, open only the selected `workflow_catalog.md` entry and its episode note, and select only the matching `references/model_registry.md` rows.
-4. Apply `references/evidence_status.md` and keep unverified values missing rather than filling them from memory.
-5. Build the graph with `references/wiring_format.md` only when a graph or wiring table is requested: exact node labels, explicit `source.output -> target.input` connections, and status tags.
-6. Use `references/prompt_patterns.md` only when wording a new prompt is part of the request.
-7. Use `references/troubleshooting.md` only for troubleshooting or a caveat that the selected note does not already cover; include licence, VRAM, artifact, and version caveats from the cited note.
-8. End every plan with `references/verification_contract.md`; set status to `proposed` or `preflight-passed`, never `verified`.
-9. For any newer or unknown model, follow `references/upgrade_path.md`; never invent compatibility or promote without the user's run result.
+4. For a supplied workflow JSON, detect UI or API format with `references/workflow_format.md`, preserve the original file, and parse only from the supplied content.
+5. If node definitions are supplied or requested, follow `references/object_info_usage.md`; never call `POST /prompt` to obtain them.
+6. Run `validators/graph_validator.py` when validation is requested or the required evidence is supplied; report the result with `references/validation_status.md` and do not claim `V2` or `V3` without the matching inputs.
+7. Apply `references/evidence_status.md` and keep evidence, validation, and execution statuses separate; keep unverified values missing rather than filling them from memory.
+8. Build the graph with `references/wiring_format.md` only when a graph or wiring table is requested: exact node labels, explicit `source.output -> target.input` connections, and status tags.
+9. Use `references/prompt_patterns.md` only when wording a new prompt is part of the request.
+10. Use `references/troubleshooting.md` only for troubleshooting or a caveat that the selected note does not already cover; include licence, VRAM, artifact, and version caveats from the cited note.
+11. Use `references/structured_spec.md` when a machine-readable spec or manifest is requested; do not promote a placeholder manifest to a verified workflow.
+12. End every plan with `references/verification_contract.md`; include the E/V/X status line and the older overall line, and never write `verified`.
+13. For any newer or unknown model, follow `references/upgrade_path.md`; never invent compatibility or promote without the user's run result and recorded exact settings.
 
 ## Output format
 
@@ -62,6 +67,8 @@ Use only for explicit ComfyUI work: workflow design, model/node choice, ComfyUI 
 - **Warnings and fallbacks** — troubleshooting and alternate model/workflow.
 - **User action request** — include whenever a missing fact would change the graph or move verification forward, such as the exact installed model file, inventory, workflow JSON, or run result; do not bury the request only in warnings.
 - **Workflow JSON patches** — include only when the user explicitly asks for a JSON patch or a modified JSON; otherwise omit this section entirely, with no “Not provided” placeholder. See `references/wiring_format.md` when included.
+- **Validation report** — include only when validation was run; show the V0–V3 tier, required evidence inputs, and unresolved `fail` or `warn` checks. See `references/validation_status.md`.
+- **Structured specification** — include only when a machine-readable spec or manifest is requested; cite the manifest path and tier gates. See `references/structured_spec.md`.
 
 Omit optional and non-applicable sections entirely; do not add placeholder sections.
 
@@ -84,6 +91,8 @@ Snapshot only, `E1/E2` as of `2026-11-29`. See `references/evidence_status.md`; 
 ## Evidence discipline
 
 - Apply tiers from `references/evidence_status.md`: `E0` unverified, `E1` transcript, `E2` visual/OCR or user docs, `E3` local inventory, `E4` user-run verified.
+- Keep independent validation tiers from `references/validation_status.md`: `V0` not checked, `V1` syntax/schema, `V2` local node definitions, `V3` server response. A pass at `V1` or `V2` does not prove an execution.
+- Keep independent execution tiers: `X0` not executed, `X1` successful execution, `X2` quality confirmed. A server response does not set `X1`.
 - Use only facts present in the notes and referenced transcripts unless the user supplies new material with a source.
 - Mark uncertain or garbled model/node names exactly as the notes do; do not silently correct them.
 - Distinguish a workflow name from a model name, and a model family from an exact filename.
@@ -92,8 +101,9 @@ Snapshot only, `E1/E2` as of `2026-11-29`. See `references/evidence_status.md`; 
 
 ## Upgrade behavior
 
-- Keep an `E4 user-run verified` workflow as the default.
+- Keep an `E4 user-run verified`, `X2 quality confirmed`, `V2` or `V3` workflow as the default.
 - Add new models as variants after checking role, file placement, encoder/VAE, settings, licence, and the user's successful run report.
 - Put snapshot-only names on the watchlist until the user supplies better evidence.
 - Update `references/model_registry.md` and `references/workflow_catalog.md` with source, tier, and date, and retain the old fallback.
-- Never write “verified”, “tested”, or “works” from a transcript, OCR, registry row, or generated JSON.
+- Record exact model files, settings, and node versions used in the promoted run.
+- Never write “verified”, “tested”, or “works” from a transcript, OCR, registry row, generated JSON, or a structural validation pass.

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "ComfyUI workflow validation report",
+  "type": "object",
+  "required": ["tool_version", "status", "workflow", "sources", "counts", "checks", "errors", "warnings", "summary"],
+  "properties": {
+    "tool_version": {"type": "string"},
+    "status": {"type": "string", "enum": ["V0", "V1", "V2", "V3"]},
+    "workflow": {
+      "type": "object",
+      "required": ["source", "format"],
+      "properties": {
+        "source": {"type": ["string", "null"]},
+        "format": {"type": "string", "enum": ["ui", "api", "unknown"]}
+      }
+    },
+    "sources": {"type": "object"},
+    "counts": {"type": "object"},
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "result", "detail"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "result": {"type": "string", "enum": ["pass", "fail", "warn", "skip"]},
+          "detail": {"type": "string"}
+        }
+      }
+    },
+    "errors": {"type": "array", "items": {"type": "string"}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "summary": {"type": "string"}
+  }
+}

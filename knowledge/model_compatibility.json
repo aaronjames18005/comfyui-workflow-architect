@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "checkpoint-loader",
+      "loader": "CheckpointLoaderSimple",
+      "file_extensions": [".ckpt", ".safetensors"],
+      "required_inputs": ["ckpt_name"],
+      "evidence": "E2"
+    },
+    {
+      "id": "gguf-loader",
+      "loader": "GGUFLoader",
+      "file_extensions": [".gguf"],
+      "required_inputs": ["gguf_name", "model_type"],
+      "evidence": "E2"
+    },
+    {
+      "id": "unet-loader",
+      "loader": "UNETLoader",
+      "file_extensions": [".safetensors", ".bin", ".gguf"],
+      "required_inputs": ["unet_name", "weight_dtype"],
+      "evidence": "E2"
+    },
+    {
+      "id": "vae-loader",
+      "loader": "VAELoader",
+      "file_extensions": [".safetensors", ".pt", ".pth", ".bin"],
+      "required_inputs": ["vae_name"],
+      "evidence": "E2"
+    },
+    {
+      "id": "clip-loader",
+      "loader": "CLIPLoader",
+      "file_extensions": [".safetensors", ".bin", ".gguf"],
+      "required_inputs": ["clip_name", "type"],
+      "evidence": "E2"
+    },
+    {
+      "id": "lora-loader",
+      "loader": "LoraLoader",
+      "file_extensions": [".safetensors", ".pt", ".pth"],
+      "required_inputs": ["lora_name", "strength_model", "strength_clip"],
+      "evidence": "E2"
+    }
+  ]
+}
