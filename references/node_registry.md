@@ -1,0 +1,2532 @@
+# Node and tool registry
+
+Nodes, extensions, and tools named in the evidence, deduplicated by name. Snapshot date: `2026-11-29`. This is a lookup index, not a promise that a node is installed, enabled, or compatible. Row evidence is `E1 transcript` unless marked otherwise; confirm local availability with `E3 user inventory` and successful runs with `E4 user-run verified`.
+
+- **"extra nodes" group** — PixAI Aroma group holding all messy supporting nodes in the compact workflow, with links hidden when folded
+  - Episodes: Ep23
+- **.json workflow files** — JavaScript Object Notation; store nodes, connections, settings, prompts
+  - Episodes: Ep01
+- **1 2.1 scale to video node (as transcribed)** — Generates the first part of the video from the reference
+  - Episodes: Ep23
+- **1 2.2 workflow (as transcribed)** — Video workflow used as the context for the 16-frames-per-second example
+  - Episodes: Ep17
+- **3D Builder** — Builds a simple 3D-style composition and outputs an image plus width and height
+  - Episodes: Ep11
+- **3D Builder node** — Builds 3D compositions from primitives/custom models and saves them for generation
+  - Episodes: Ep13
+- **3D preview** — Rotate and zoom in/out to inspect the generated model
+  - Episodes: Ep34
+- **4K / 2K resolution setting** — Nano Banana Pro output resolution choice
+  - Episodes: Ep05
+- **`.claude` / “clawed” folder (as transcribed)** — Folder Claude creates with its own environment for testing nodes; delete when complete
+  - Episodes: Ep12
+- **`__init__.py` / init file** — Tells ComfyUI which nodes to load and makes the folder a Python module
+  - Episodes: Ep12
+- **`audio` output folder** — Created inside the output folder
+  - Episodes: Ep10
+- **`ComfyUI-Pixab Bunny` folder (as transcribed)** — First new pack folder created for the tutorial
+  - Episodes: Ep12
+- **`ComfyUI/user/default/workflows`** — Folder where the extracted workflows go
+  - Episodes: Ep09
+- **`Control+B` bypass** — Enables/disables a bypassed LoRA node
+  - Episodes: Ep06
+- **`Control+Shift+V` paste with links** — Duplicates selected nodes with links connected for manual extension
+  - Episodes: Ep06
+- **`custom_nodes` folder** — Location where every installed custom node pack creates a folder
+  - Episodes: Ep12
+- **`git pull`** — Manually updates Pixaroma nodes from the custom-nodes folder
+  - Episodes: Ep35
+- **`git pull` ("get pull" as transcribed)** — Pulls the latest Pixaroma nodes from inside the Comfy UI Pixaroma folder
+  - Episodes: Ep34
+- **`pi` file / `pi cache` folder (as transcribed)** — Extra items that can be deleted before sharing a pack
+  - Episodes: Ep12
+- **`Pixa tools` folder (as transcribed)** — Second pack folder used for Claude testing
+  - Episodes: Ep12
+- **`pyproject.toml` (“pipro.toml” as transcribed)** — File edited with details and a version number so updates appear in ComfyUI
+  - Episodes: Ep12
+- **`R` refresh node definitions** — Refreshes node/model lists after downloads or folder changes
+  - Episodes: Ep06
+- **`start ComfyUI` bat file** — Starts ComfyUI after updating
+  - Episodes: Ep13
+- **`use sage attention` argument** — Extra argument in the Sage Attention BAT file
+  - Episodes: Ep06
+- **`user/default/workflows`** — Folder where episode workflows are pasted
+  - Episodes: Ep10
+- **`user/manager` config file** — File opened with notepad where security level can be changed to weak
+  - Episodes: Ep10
+- **`web` folder** — Holds the JavaScript file and other interface files
+  - Episodes: Ep12
+- **A key select all and delete** — Clears the default Blender scene
+  - Episodes: Ep09
+- **Across card** — Changes steps or styles across the grid
+  - Episodes: Ep38
+- **Active queue history and three-dots clear history ([13:21]–[13:27])** — Clears the queue history so new jobs are easy to see ([13:21]–[13:27])
+  - Episodes: Ep18
+- **Add > Mesh** — Adds objects such as a cube and cone
+  - Episodes: Ep09
+- **add group** — Groups selected nodes
+  - Episodes: Ep01
+- **Add image** — Uploads images without a zip file
+  - Episodes: Ep26
+- **Add image / add layer controls** — Adds a new image or empty layer in Image Composer and Paint node
+  - Episodes: Ep13
+- **Add Info Pix-A-Roma** — Added by right-clicking empty canvas and choosing the menu item
+  - Episodes: Ep37
+- **Add LoRA button** — Adds a LoRA entry
+  - Episodes: Ep27
+- **Add node → Pixroma menu** — Right-click Add node menu listing all Pixroma nodes
+  - Episodes: Ep15
+- **Add paired get Pixel Roma** — Right-click option on a set node that creates a paired get node with color and name already set
+  - Episodes: Ep23
+- **add-ons folder** — Advanced tools for speed and extra utilities ; Contains Nunchaku BAT installer
+  - Episodes: Ep01, Ep02
+- **Add-ons folder / bat files** — Easy Installer scripts for installing dependencies like Sage Attention
+  - Episodes: Ep14
+- **addons folder / tools folder** — Easy install only; tools includes version switcher
+  - Episodes: Ep01
+- **Address bar + cmd** — Opens a command window inside the ComfyUI Pixaroma custom-nodes folder
+  - Episodes: Ep37
+- **Advanced sampler** — Sampler used by the Claude-built turbo workflow instead of the K sampler
+  - Episodes: Ep36
+- **advanced tab** — Offers more options such as different input and output folders
+  - Episodes: Ep17
+- **AI prompt** — Local AI that writes full prompts, captions, short names, edit instructions, or yes/no answers
+  - Episodes: Ep38
+- **AI prompt Pixaroma node** — Generates long prompts from short ideas or image descriptions using formulas/presets
+  - Episodes: Ep36
+- **AI prompt Pixel Roma node** — Custom node — Local prompt generation with model/formula selection, settings, free VRAM
+  - Episodes: Ep31
+- **AI prompt Pixel Roma node (music/prompt nodes as transcribed)** — Custom node — Local prompt generation; settings/formulas/model selection/free VRAM/copy/reroll
+  - Episodes: Ep30
+- **AI response code copy button** — Copies the generated code for pasting into the Python file
+  - Episodes: Ep12
+- **AIO aux preprocessor node** — Multi-preprocessor node used in recreated workflow
+  - Episodes: Ep01
+- **AIO preprocessor** — All-in-one preprocessor node
+  - Episodes: Ep01
+- **Align / distribute tools** — Selects multiple objects and aligns or evenly distributes them
+  - Episodes: Ep13
+- **align custom node** — Test install node; no special dependencies
+  - Episodes: Ep01
+- **Align node** — Test custom node installed/uninstalled through manager
+  - Episodes: Ep01
+- **Align PixAroma tool (as transcribed)** — Front-end alignment tool activated from top bar icon near manager; shows guides/snaps for node move/resize/center alignment
+  - Episodes: Ep16
+- **Align tool settings (Pixel Aroma settings)** — Settings menu options to turn align tool on/off, adjust snap distance; Shift bypasses temporarily
+  - Episodes: Ep16
+- **All-in-one transform node** — Combines coordinates, mirror, scale, rotation, and aspect ratio
+  - Episodes: Ep08
+- **allow upscaling option** — Prevents or permits making the image bigger
+  - Episodes: Ep17
+- **alt-drag clone** — Clone LoRA loader nodes
+  - Episodes: Ep01
+- **Alt-drag group copy** — Alt key plus drag makes an easy copy of a group
+  - Episodes: Ep23
+- **Always one toggle restriction** — Keeps only one group active at a time
+  - Episodes: Ep08
+- **API nodes** — Nodes that call external services
+  - Episodes: Ep01
+- **Apply ControlNet** — Applies ControlNet conditioning before sampler ; Older/Juggernaut ControlNet apply node
+  - Episodes: Ep01
+- **area** — Upscale method: mainly for downscaling, not ideal for upscaling
+  - Episodes: Ep01
+- **aspect ratio auto** — Nano Banana Pro setting to keep similar image shape
+  - Episodes: Ep05
+- **Aspect ratio setting** — Keeps the image's ratio and size with pixels adjusted for video, or accepts any selected size and format
+  - Episodes: Ep15
+- **Attention selector** — Left on auto
+  - Episodes: Ep10
+- **Audio band settings** — One of the four setting groups on the right of Audio React
+  - Episodes: Ep15
+- **Audio loop** — Audio loops by default so settings can be edited while previewing
+  - Episodes: Ep15
+- **audio node (audio length selection)** — Chooses the audio file and its length, such as 15 seconds or 1 minute
+  - Episodes: Ep17
+- **Audio preview node** — Previews the generated audio result
+  - Episodes: Ep07
+- **Audio React (Pixroma as transcribed)** — Makes one image react to one audio file; can be found by searching Audio React or Pixroma
+  - Episodes: Ep15
+- **audio react help panel** — Shows required system RAM for image size and audio length
+  - Episodes: Ep17
+- **audio react node** — Audio-reactive node that had bugs and now includes a help section
+  - Episodes: Ep17
+- **Audio result node** — Plays the generated audio result
+  - Episodes: Ep19
+- **Auto adjust** — Subtle adjustment with additional color controls
+  - Episodes: Ep08
+- **Auto caption option** — Fal AI option left off because the presenter knew the desired result
+  - Episodes: Ep26
+- **Auto Nest Subdirectories in Menus** — RG3 setting that nests LoRA folders in menus
+  - Episodes: Ep26
+- **Background removal folder inside models ([24:34]–[24:37])** — Placement location for downloaded background-removal models ([24:34]–[24:37]; [24:49]–[24:53])
+  - Episodes: Ep18
+- **Background removal on each view** — Removes the background before cropping views to square
+  - Episodes: Ep34
+- **Background-removal node** — Removes the background from a subject before blending
+  - Episodes: Ep09
+- **BAT file that starts ComfyUI** — Place to add the kitchen-attention argument after existing arguments and save
+  - Episodes: Ep34
+- **bat files from the add-ons folder** — Tools listed in the launcher menu
+  - Episodes: Ep17
+- **Batch / number of runs** — Stays at one; the Load Images From Folder node determines the number of runs
+  - Episodes: Ep22
+- **batch images** — Combines two or more images into one batch for QwenVL
+  - Episodes: Ep03
+- **beta scheduler** — Scheduler used for Z image turbo
+  - Episodes: Ep01
+- **BF16** — Precision setting used because FP32 is much slower
+  - Episodes: Ep07
+- **bicubic** — Upscale method: more surrounding pixels, smoother/better looking
+  - Episodes: Ep01
+- **Big settings node** — Contains seed, BPM, duration, time signature, language of lyrics, and key scale so separate setting nodes are optional
+  - Episodes: Ep15
+- **bilinear** — Upscale method: smooths pixels, softer/slightly blurry
+  - Episodes: Ep01
+- **Blend node** — Combines the cut-out subject with a chosen background
+  - Episodes: Ep09
+- **Blender** — Free 3D software used to arrange shapes and export or screenshot a composition guide ; External 3D application — Free 3D program used to test GLB import
+  - Episodes: Ep09, Ep33
+- **Blender and plugins** — Recommended real solution for fixing holes and adding detail
+  - Episodes: Ep34
+- **Blender default scene (cube, camera, lights)** — Starting scene after first configuration
+  - Episodes: Ep09
+- **blocks to swap** — SeedVR2 option that uses less VRAM but takes longer
+  - Episodes: Ep05
+- **Blue nodes** — Nodes the user sets, numbered in order
+  - Episodes: Ep38
+- **Blur slider (image composer transform tool)** — New blur option requested by some people
+  - Episodes: Ep16
+- **Bottom image / "integrated bottom image" (as transcribed)** — Used for consistent style or character across passes
+  - Episodes: Ep24
+- **bottom panel** — Shows generation timing ; Shows generation time
+  - Episodes: Ep01
+- **BPM / tempo nodes** — Control how fast the rhythm is; also available inside the big node
+  - Episodes: Ep15
+- **Bracket keys / slider** — Change the brush size
+  - Episodes: Ep22
+- **Brightness / contrast** — Adjusts brightness and contrast
+  - Episodes: Ep08
+- **Browse / upload image button** — Adds image files to Fal AI training
+  - Episodes: Ep26
+- **Browse button** — Opens folder navigation for the images ; Opens LoRA file browser
+  - Episodes: Ep22, Ep27
+- **Browse folder / paste path** — Selects or enters the destination folder
+  - Episodes: Ep25
+- **Browser cache refresh (Ctrl+Shift+R)** — Clears cached JavaScript after node updates
+  - Episodes: Ep23
+- **Brush** — Paints the mask area
+  - Episodes: Ep22
+- **Brush size / mask mode / save** — Mask editor controls used to mark and save the area to change
+  - Episodes: Ep09
+- **Brush, shapes, eraser, color picker, undo** — Paint-node drawing tools
+  - Episodes: Ep13
+- **bunny explorer image** — Example image from Easy Installer/Discord
+  - Episodes: Ep04
+- **bunny image** — Example image available in Easy Installer
+  - Episodes: Ep03
+- **bypass** — Temporarily ignores a node ; Ignores node but passes connection through ; Right-click node action to disable it for testing
+  - Episodes: Ep01
+- **Camera view controls and field of view** — Front/side/back/top/perspective views and perspective FOV control
+  - Episodes: Ep13
+- **Cancel** — Stops the batch while it is running
+  - Episodes: Ep22
+- **Cancel job and cancel all running jobs button ([14:01]–[14:15])** — Cancels individual queued jobs or all running jobs ([14:01]–[14:15])
+  - Episodes: Ep18
+- **Canny edge preprocessor** — Creates edge map
+  - Episodes: Ep01
+- **canvas double-click / search** — Used to find Nunchaku nodes
+  - Episodes: Ep02
+- **canvas double-click search** — Used to find QwenVL nodes
+  - Episodes: Ep03
+- **Canvas settings / background image** — Sets scene ratio, background color, and background image; fits/saves preview
+  - Episodes: Ep13
+- **CapCut** — Video editor used to layer, mute, and cut the 12 generated videos ; Editor where the finished Remotion video was dropped
+  - Episodes: Ep15, Ep37
+- **Caption review** — New node/window for reviewing and editing image captions
+  - Episodes: Ep38
+- **CFG** — Recommended setting 7 ; Classifier free guidance; controls prompt influence
+  - Episodes: Ep01
+- **Channel shake** — Color-shift effect like chromatic aberration
+  - Episodes: Ep08
+- **Chat GPT (as transcribed)** — External chat asked to write a format from a screenshot of the info panel
+  - Episodes: Ep17
+- **ChatGPT** — Used to generate example voice-direction text ; Asked for music settings, prompts, and lyrics including key scale and BPM ; Can be used with note text formula to generate note format; also mentioned in context of Claude desktop/AI development struggles indirectly not as ComfyUI node ; Used to suggest trigger words and generate a list of 20 prompts ; External AI tool — Suggested for explaining help text
+  - Episodes: Ep07, Ep15, Ep16, Ep26, Ep30
+- **ChatGPT (Chat GPT as transcribed)** — External AI tool — Used to generate first-frame/reference prompts from screenshots/descriptions
+  - Episodes: Ep29
+- **ChatGPT / Gemini** — Used to write prompts with tags from screenshots of the nodes ; Used to derive the prompt formula from the model page and to create prompts
+  - Episodes: Ep10, Ep20
+- **ChatGPT / Gemini / LLM** — Generates detailed video prompts from an image and requested actions
+  - Episodes: Ep06
+- **ChatGPT / Gemini / local LLM** — Generate detailed prompts
+  - Episodes: Ep01
+- **ChatGPT / LLM** — Suggested as a way to get a better explanation of loop concepts
+  - Episodes: Ep23
+- **ChatGPT / other AI** — Can generate or rewrite library JSON while keeping format
+  - Episodes: Ep28
+- **ChatGPT API node** — Sends text/image prompt to OpenAI API and returns string
+  - Episodes: Ep01
+- **checkpoints folder** — Subfolder of models for checkpoints
+  - Episodes: Ep01
+- **Chroma shift** — Setting increased in the bunny example
+  - Episodes: Ep15
+- **Civitai** — Website where Krea 2 LoRAs can be found
+  - Episodes: Ep24
+- **Civitai filters** — Sort by newest, model type, base model
+  - Episodes: Ep01
+- **Civitai models tab** — Browse models by interface/type/base
+  - Episodes: Ep01
+- **Claude** — AI used for the complex JavaScript-interface node ; AI tool that was told to push project updates to GitHub ; Used over a busy week to build the new nodes
+  - Episodes: Ep12, Ep21, Ep23
+- **Claude Code** — Builds the demo video and can create a Remotion video from a description
+  - Episodes: Ep37
+- **Claude desktop** — App used with Select Folder to let the AI work directly in the node folder ; Used to create/fix Pixel Aroma nodes with AI assistance; can be time-consuming when debugging
+  - Episodes: Ep12, Ep16
+- **Claude Desktop Select Folder** — Chooses the working folder for the AI
+  - Episodes: Ep12
+- **Claude Desktop usage settings** — Shows usage resetting every five hours and weekly use
+  - Episodes: Ep12
+- **Claude file** — File created from online research about Remotion and modern animation
+  - Episodes: Ep37
+- **clean VRAM** — Node tried after prompt generation to help with out-of-memory
+  - Episodes: Ep03
+- **clear cache button** — Clears cache before fair speed comparison
+  - Episodes: Ep01
+- **Clear scene / add 3D object controls** — Clears 3D Builder and chooses primitives from a list
+  - Episodes: Ep13
+- **clip folder** — Older folder; many models still work in both folders
+  - Episodes: Ep02
+- **clip loader GGUF** — GGUF text encoder loader ; Loads GGUF text encoder
+  - Episodes: Ep01
+- **clip space folder** — Folder created in input when mask is saved
+  - Episodes: Ep04
+- **CLIP Text Encode** — Converts human text prompts into instructions the model understands ; Encodes positive prompt ; Receives the generated prompt text ; Receives the generated long prompt ; Prompt input replaced by Prompt PixelRoma output
+  - Episodes: Ep01, Ep04, Ep24, Ep25, Ep28
+- **Clip Text Encode node** — Receives the prompt; creator keeps it on the right while editable inputs stay on the left
+  - Episodes: Ep19
+- **Clip text encode node ([04:01]–[04:11])** — Receives the Gemma-generated prompt from text generate or show text through an input near the top left corner of the field ([04:01]–[04:11]; [11:56]–[12:03])
+  - Episodes: Ep18
+- **Clip-style node (Qwen 3.5 load)** — Node style used to load Qwen 3.5 even though it is a vision language LLM
+  - Episodes: Ep16
+- **clipboard and control plus V** — Paste an image into Load Image, Image Composer and other nodes
+  - Episodes: Ep17
+- **clone node** — Right-click option to duplicate node
+  - Episodes: Ep01
+- **Clone text node** — Text the cloned voice should speak, supporting tags
+  - Episodes: Ep10
+- **Color balance** — Corrects or modifies colors
+  - Episodes: Ep08
+- **Color map** — Adjusts color and creates color variations
+  - Episodes: Ep08
+- **Color match setting** — Strong, subtle, or off; tries to match generated colors to the original ; Matches colors across original and generated areas
+  - Episodes: Ep22, Ep27
+- **Color of shadows / highlights** — Colors only shadows or highlights
+  - Episodes: Ep08
+- **Color temperature** — Changes mood toward warm or cold
+  - Episodes: Ep08
+- **Colored info notes / information notes** — Notes explaining models, nodes, generation times, and workflow details
+  - Episodes: Ep37
+- **Combine** — Adds each round’s image to the pile
+  - Episodes: Ep38
+- **Combine Image node inside loops** — Collects information on each pass between Loop Start and Loop End
+  - Episodes: Ep23
+- **Combine Pix Aroma node** — Combines images or other information into a batch for loops and repeated use
+  - Episodes: Ep23
+- **Comfy Registry** — Downloads the list of available nodes and updates at startup
+  - Episodes: Ep11
+- **Comfy UI Easy Installer (desktop shortcut)** — Shortcut that starts ComfyUI; E and Z = easy, I = installer
+  - Episodes: Ep01
+- **Comfy UI/user/default/workflows** — Destination for downloaded workflows
+  - Episodes: Ep02
+- **ComfyUI** — Node-based interface focused on in course ; Core system/base LEGO box; provides original nodes and core UI ; Main application where workflows, nodes, manager, settings, and align tool are used ; App that is updated, started and used to run the demonstrated workflows ; Must be updated because old nodes do not recognize the new Stable Audio 3 models ; Host application; must be updated for the new models, and can start in desktop or browser mode ; Main application; needed an update so nodes recognize the model ; Main application; version 0.27 or newer needed ; Application — Host environment for MiniMax H3 workflows ; Application — Runs Crea 2 edit and prompt workflows ; Application — Hosts prompt and music workflows ; Application — Runs MiniMax H3 workflows ; Application — Hosts 3D workflows and new 3D nodes ; Host application that must be updated for the new nodes ; Host application that must be updated for the workflows
+  - Episodes: Ep01, Ep14, Ep16, Ep17, Ep19, Ep20, Ep24, Ep25, Ep29, Ep30, Ep31, Ep32, Ep33, Ep36, Ep37
+- **ComfyUI ([00:22]–[00:32])** — Must be updated to the creator's version or the nodes and models are not recognized ([00:22]–[00:32]; [23:35]–[23:43])
+  - Episodes: Ep18
+- **ComfyUI 3D nodes (new nodes needed for 3D workflows)** — Built-in/custom ComfyUI nodes — Required after ComfyUI update for 3D workflows
+  - Episodes: Ep33
+- **ComfyUI API sign-in** — Email or Google sign-in required for API nodes
+  - Episodes: Ep03
+- **ComfyUI Cloud** — Paid online version on their servers
+  - Episodes: Ep01
+- **ComfyUI command window / browser tab** — Closed and reopened to fix the workflow error
+  - Episodes: Ep10
+- **ComfyUI core** — Built-in nodes made by ComfyUI team
+  - Episodes: Ep01
+- **ComfyUI Desktop (official)** — Official desktop version from ComfyUI team, not to be confused with Desktop Easy
+  - Episodes: Ep14
+- **ComfyUI easy desktop shortcut / desktop window** — Starts or displays ComfyUI in a resizable desktop window
+  - Episodes: Ep13
+- **ComfyUI easy install** — Portable installer used throughout course ; Installer/setup package — Used for updates and scripts; can install Sage Attention add-on
+  - Episodes: Ep01, Ep29
+- **ComfyUI Easy Installer** — Provides latest nodes and auto-installs QwenVL custom node
+  - Episodes: Ep03
+- **ComfyUI easy installer version** — Portable install used in course; includes extra scripts
+  - Episodes: Ep02
+- **ComfyUI folder** — Source of the dot bat file used to update Easy Installer
+  - Episodes: Ep17
+- **ComfyUI GitHub issues tab** — Search/post ComfyUI core issues
+  - Episodes: Ep01
+- **ComfyUI group color** — Right-click or backslash shortcut to change one color for title and body
+  - Episodes: Ep23
+- **ComfyUI image comparer** — Built-in comparer, works only with Nodes 2 version
+  - Episodes: Ep05
+- **ComfyUI launcher** — Starts ComfyUI, including with kitchen attention, and runs updates
+  - Episodes: Ep34
+- **ComfyUI Manager** — Alternative install route; needs exact versions and special wheel ; Fallback way to install nodes when Easy Installer is not used ; Used to search for CreaT2I and install the node if not using the simple installer ; Extension — Shows older Pixel-Roma version; behind latest at recording ; Manager update is behind, so Pixaroma nodes must be updated manually
+  - Episodes: Ep02, Ep23, Ep24, Ep33, Ep34
+- **ComfyUI Manager ("manager")** — Used to update the nodes
+  - Episodes: Ep20
+- **ComfyUI Manager (manager)** — Previously showed project last-updated and star information, now lost after the GitLab move
+  - Episodes: Ep21
+- **ComfyUI Manager / custom nodes manager** — Custom node that manages other nodes; search/install nodes and open node pages ; Used to update Pixel Roma nodes, switch to older versions, or install from manager
+  - Episodes: Ep14, Ep16
+- **ComfyUI Manager custom nodes manager** — Search for missing node names or install all missing custom nodes ; Searches, installs, and updates custom nodes
+  - Episodes: Ep08, Ep13
+- **ComfyUI models folder inside the text encoders folder ([01:29]–[01:37])** — Placement location for the Gemma 4B model ([01:29]–[01:37])
+  - Episodes: Ep18
+- **ComfyUI portable version** — Install version with selected folders and bat files; has its own core nodes
+  - Episodes: Ep14
+- **ComfyUI registry** — Site where you sign up or log in to publish nodes
+  - Episodes: Ep12
+- **ComfyUI remove background node ([23:57]–[24:05])** — Inspiration for the new node; needed more nodes to get models and only had the mask as output ([23:57]–[24:21])
+  - Episodes: Ep18
+- **ComfyUI Settings → About** — Screen showing ComfyUI version and VRAM, screenshotted for the AI
+  - Episodes: Ep12
+- **ComfyUI stable** — Launcher option used after Easy Install to update ComfyUI
+  - Episodes: Ep37
+- **ComfyUI update** — Suggested if restarting does not fix the error ; Updates ComfyUI to get the latest nodes needed for the A-Step (as transcribed) music workflow
+  - Episodes: Ep10, Ep15
+- **ComfyUI update bat file** — Updates ComfyUI and the nodes
+  - Episodes: Ep09
+- **ComfyUI update button** — Updates ComfyUI from the interface
+  - Episodes: Ep13
+- **ComfyUI update including nodes** — Updates custom nodes
+  - Episodes: Ep03
+- **ComfyUI workflow folder** — Destination for downloaded workflow folders; supports subfolders for organization
+  - Episodes: Ep23
+- **Command window** — Shows Hugging Face downloads during first use ; Closed/reopened around install
+  - Episodes: Ep01, Ep02
+- **concatenate** — Joins multiple strings/text into one string ; Combines two strings/prompts
+  - Episodes: Ep01
+- **Concatenate node** — Has two fields to keep formula in one field and extra text in second field
+  - Episodes: Ep16
+- **conditioning zero out** — Replaces negative conditioning with neutral zeroed conditioning ; Used instead of negative prompt
+  - Episodes: Ep01, Ep04
+- **Conditioning zero out node (as transcribed)** — Used so no negative prompt was needed in Ernie workflow
+  - Episodes: Ep14
+- **Connections setting ([29:22]–[29:40])** — Adds a spark effect when making a connection and a particle animation near an input when a cable approaches ([29:22]–[29:40])
+  - Episodes: Ep18
+- **console** — Shows generation timing ; Shows downloads, model folder, speed, and memory errors ; Shows how many Pixaroma / Pixeloma (as transcribed) nodes are installed
+  - Episodes: Ep02, Ep03, Ep17
+- **console / bottom panel** — Shows what happened since ComfyUI opened
+  - Episodes: Ep01
+- **Console / output button** — Console shows generation time; output button opens output folder
+  - Episodes: Ep14
+- **Console generation timing** — Shows how long generation took
+  - Episodes: Ep06
+- **Console output** — Reports number of frames, size, frames per second, and processing time
+  - Episodes: Ep15
+- **Context-area slider** — Changes the size of the context area around the mask
+  - Episodes: Ep22
+- **Continue** — Redraws the selected draft large and sharp
+  - Episodes: Ep38
+- **Continue button** — Continues workflow from Pause Text using edited prompt
+  - Episodes: Ep28
+- **Control + shift + R** — Browser refresh used to clear cached node JavaScript
+  - Episodes: Ep20
+- **Control panel** — One panel holding prompt, size, steps, and seed wired to other nodes
+  - Episodes: Ep38
+- **Control Panel Pixaroma** — Centralizes sliders, switches, and controls
+  - Episodes: Ep27
+- **control plus C** — Copies the info-panel text instead of typing it manually
+  - Episodes: Ep17
+- **Control settings** — Renames controls, sets min/max/step, filters samplers, edits boolean labels
+  - Episodes: Ep27
+- **Control+C / Control+Shift+V** — Copy/paste nodes with links connected
+  - Episodes: Ep01
+- **Control+M** — Mutes an unwanted save node
+  - Episodes: Ep38
+- **Control+Shift+R** — Clears browser cache after a Pixaroma node update so node changes appear ; Browser cache-clear key combination used so nodes load correctly ; Cache-clear shortcut after updates
+  - Episodes: Ep19, Ep24, Ep25
+- **Control+Shift+R in browser** — Browser hard refresh after restarting ComfyUI
+  - Episodes: Ep37
+- **Control+V paste (image crop node)** — Pastes an image into the crop node when nothing is connected
+  - Episodes: Ep16
+- **Convert list to text tag** — Converts list type to single text tag
+  - Episodes: Ep28
+- **convert selection to subgraph** — Combines selected nodes into one subgraph node
+  - Episodes: Ep01
+- **Copy / paste on canvas** — Duplicates a composed image into a new background and adds another subject copy
+  - Episodes: Ep09
+- **copy and open buttons** — Copy the image to the clipboard or open the output folder
+  - Episodes: Ep17
+- **Copy button / replace button** — Copies the generated prompt and replaces the workflow prompt with it
+  - Episodes: Ep36
+- **Copy prompt** — Copies the generated JSON prompt from Gemini
+  - Episodes: Ep37
+- **Copy text button** — Copies paused text
+  - Episodes: Ep28
+- **Crea 2 enhancer** — Custom node — Required node for Crea 2 edit workflow; update/fix mentioned
+  - Episodes: Ep30
+- **Crea 2 identity node** — Custom node — Required for workflow; install/update mentioned
+  - Episodes: Ep30
+- **Create tag** — Saves a new tag
+  - Episodes: Ep28
+- **Creator-made Blender plugin** — Included to fix some models depending on settings
+  - Episodes: Ep34
+- **credits** — Purchase/manage API credits
+  - Episodes: Ep01
+- **credits / add credits button** — Shows balance and adds paid credits
+  - Episodes: Ep05
+- **Crop / upscale / filter final step** — Optional last-step nodes applied to the finished composite
+  - Episodes: Ep08
+- **Crop info** — Carries information about the mask, softness, and position so the crop can be stitched back
+  - Episodes: Ep22
+- **Crop node** — Added after Preview Image to crop the first image before a second preview ; Crops a portion of the image
+  - Episodes: Ep15, Ep22
+- **crop options** — Crops to the values entered in the node
+  - Episodes: Ep17
+- **Crop window / visual crop tool (image crop node)** — Visual interface to drag corners, move crop, align crop, and save settings
+  - Episodes: Ep16
+- **Crop-to-object node** — Crops the saved output to the size of the selected object
+  - Episodes: Ep08
+- **Crop/match-last-frame node** — Crops the last image and matches it to the first frame
+  - Episodes: Ep35
+- **Ctrl+A** — Select all nodes
+  - Episodes: Ep01
+- **Ctrl+F5** — Refreshes the canvas after JavaScript-only changes
+  - Episodes: Ep12
+- **CUDA** — Device setting selected for NVIDIA GPUs
+  - Episodes: Ep07
+- **Curly brackets with dynamic prompts** — Holds choices from which each run picks one at random
+  - Episodes: Ep38
+- **Custom ChatGPT** — Instructor-made prompt helper, link offered in description
+  - Episodes: Ep06
+- **Custom GPTs for Suno** — Mentioned as a way to get prompts and lyrics
+  - Episodes: Ep15
+- **custom nodes folder** — Contains installed custom nodes; deleting folder uninstalls node ; Contains installed `Comfy UI Nunchaku` folder
+  - Episodes: Ep01, Ep02
+- **Custom nodes folder / Comfy UI Pixaroma folder** — Location used for the manual node update
+  - Episodes: Ep34
+- **Custom nodes manager** — Lists available custom nodes, install/update/disable/uninstall ; Alternative install route when Easy Installer is unavailable
+  - Episodes: Ep01, Ep10
+- **Custom nodes manager (ComfyUI Manager)** — Searches for and installs the PixARoma nodes
+  - Episodes: Ep11
+- **Custom nodes manager / ComfyUI Manager** — Manager button that adds nodes not part of the standard interface
+  - Episodes: Ep12
+- **Custom ratio (Resolution Picks Aroma)** — Allows adding ratios not in the list, e.g. 1:2 or swapped 2:1
+  - Episodes: Ep16
+- **Custom resolution (Resolution Picks Aroma)** — Allows entering any pixel size with limits no bigger than 4K
+  - Episodes: Ep16
+- **Custom voice node** — Receives text, speaker, and voice direction and generates the selected model’s speech
+  - Episodes: Ep07
+- **CVR2 (as transcribed) and Topaz upscalers** — Suggested if a larger final video is needed
+  - Episodes: Ep23
+- **decrement** — Seed behavior: value decreases after each generation
+  - Episodes: Ep01
+- **Default toggle restriction** — Allows multiple groups to be open at once
+  - Episodes: Ep08
+- **Delete / Ctrl+Z** — Deletes an info note or restores it after deletion
+  - Episodes: Ep37
+- **Delete / edit tag controls** — Delete or edit tag name/prompt
+  - Episodes: Ep28
+- **Delete / undo / rectangle / circle / sketch / arrows** — Annotation tools inside the Sketch Pixarroma node
+  - Episodes: Ep36
+- **Delete category / delete with tags** — Deletes category only or category plus tags
+  - Episodes: Ep28
+- **Delete library button** — Deletes the entire library
+  - Episodes: Ep28
+- **Denoise setting** — Lower value 0.7 keeps more from the original model; 1 is like the more creative workflow
+  - Episodes: Ep34
+- **dependencies** — Installed by Nunchaku BAT
+  - Episodes: Ep02
+- **depth preprocessor** — Creates depth map
+  - Episodes: Ep01
+- **Desktop Easy / ComfyUI desktop easy (as transcribed)** — Desktop interface/launcher version provided through Easy Installer setup
+  - Episodes: Ep14
+- **Desktop shortcut icon** — Small icon next to each button used to create desktop shortcuts, e.g. Sage Attention
+  - Episodes: Ep15
+- **Desktop shortcut with `S` and `A`** — Starts ComfyUI with Sage Attention
+  - Episodes: Ep06
+- **desktop version of Easy Installer folders** — Gives quick access to output, input and workflows folders
+  - Episodes: Ep17
+- **Detection models** — Detect body and create skeleton from reference video
+  - Episodes: Ep06
+- **Device selector** — Left on auto
+  - Episodes: Ep10
+- **diff synth ControlNet / Qwen image diff synth control net** — Z image ControlNet apply node
+  - Episodes: Ep01
+- **Diffusion model / CLIP / VAE load nodes** — Load the downloaded Flux 2 models
+  - Episodes: Ep09
+- **Diffusion model folder / Qwen folder** — Location for the main Qwen model
+  - Episodes: Ep36
+- **diffusion models folder** — Location for all image generation models in this episode
+  - Episodes: Ep02
+- **Disable/bypass original image stitching node** — Bypasses outpaint stitch for full-image regeneration
+  - Episodes: Ep27
+- **disabled folder** — Place T Cache folder here to disable it
+  - Episodes: Ep01
+- **Discord** — Community help/resources/workflows ; Source of free workflows and dependency announcements ; Workflow source with download link, archive, comments, and updates ; Place to ask questions about the nodes and what controls do ; Place to ask questions and find out more ; Source for workflows used in the episode ; Source of free workflows ; Alternative source for the free workflows
+  - Episodes: Ep01, Ep02, Ep07, Ep11, Ep12, Ep16, Ep17, Ep24
+- **Discord ([00:42]–[00:44])** — Source of the free workflows ([00:42]–[00:44])
+  - Episodes: Ep18
+- **Discord / GitHub** — Sources of the free episode workflows ; Sources of the free workflows, the migration announcement and a place to paste version information
+  - Episodes: Ep10, Ep20
+- **Discord / GitHub workflows** — Source of the free episode workflows
+  - Episodes: Ep09
+- **Discord bug hunters** — Community/testing — Reported 16GB VRAM tests
+  - Episodes: Ep29
+- **Discord channel "Pixeloma nodes" (as transcribed)** — New channel for suggestions and bug reports
+  - Episodes: Ep21
+- **Discord Pixaroma workflows channel** — Source of episode 05 workflows
+  - Episodes: Ep05
+- **Discord Pixel Roma workflows channel** — Source of episode workflows
+  - Episodes: Ep04
+- **Discord server** — Where to post remaining node problems
+  - Episodes: Ep25
+- **Discord server button/link (note node)** — Inserts Discord server link
+  - Episodes: Ep14
+- **Discord workflows channel** — Source for episode workflow zip files
+  - Episodes: Ep06
+- **Done** — Confirms selected images
+  - Episodes: Ep38
+- **Done button** — Confirms the image selection
+  - Episodes: Ep22
+- **dot bat file from the ComfyUI folder** — Fallback for updating Easy Installer when the update button is not visible
+  - Episodes: Ep17
+- **double-click canvas search** — Used to add nodes while rebuilding workflow ; Used to search for image compare nodes
+  - Episodes: Ep04, Ep05
+- **Down card** — Changes samplers or subjects down the grid
+  - Episodes: Ep38
+- **Download button (note node)** — Button type for model downloads with label, suggested folder, model size, link
+  - Episodes: Ep14
+- **Download button (three dots)** — Downloads or previews the saved video
+  - Episodes: Ep15
+- **Download button under model download location** — Used to download each model to its required folder
+  - Episodes: Ep23
+- **Download buttons** — Buttons in the PixelRoma node used to download models
+  - Episodes: Ep25
+- **Download models button** — Lists each model with its download link and folder
+  - Episodes: Ep38
+- **Download workflow** — Cloud option to download the demonstrated workflow
+  - Episodes: Ep06
+- **DPM++ 2M** — Sampler recommended for this model
+  - Episodes: Ep01
+- **DPM++ SDE sampler** — Sampler used for Z image turbo
+  - Episodes: Ep01
+- **Drag corner** — Resizes the info button; text and icon grow with it
+  - Episodes: Ep37
+- **Drop down** — Stores favorite styles so one click adds their style words
+  - Episodes: Ep38
+- **Drop down pixel Roman node (as transcribed)** — Custom node — Updated to support up to 4 outputs; stores sampler/scheduler/steps presets
+  - Episodes: Ep32
+- **Drop to floor** — Places the selected 3D object on the floor
+  - Episodes: Ep13
+- **dual clip loader** — Needed for Flux because it uses two text encoders
+  - Episodes: Ep02
+- **Dual clip node** — Needs two downloaded text-encoder models
+  - Episodes: Ep15
+- **Duplicate node** — Duplicates LoRA nodes for high and low paths
+  - Episodes: Ep06
+- **Duration group toggles** — Enable groups for 6, 9, 11, or longer seconds
+  - Episodes: Ep06
+- **Duration input** — Text-input duration placed on the left for easy access; also present in the Empty Latent Audio node
+  - Episodes: Ep19
+- **Duration setting** — Audio duration in seconds
+  - Episodes: Ep15
+- **Easy extend version** — One-click duration selection that disables other options
+  - Episodes: Ep06
+- **Easy Install** — Installer/update tool — Updates easy install and Pixel-Roma nodes; easier update path ; Updates Pixaroma nodes and related components ; Launcher option that updates Easy Install and gets the newest Pixaroma nodes
+  - Episodes: Ep33, Ep36, Ep37
+- **Easy Install / Easy Installer** — Installer used to get the latest nodes needed for Krea 2
+  - Episodes: Ep24
+- **Easy Installer** — Source of ITools nodes in instructor’s setup ; Installer used to add the node and dependencies; must be updated first ; Installer used to get nodes and dependencies; update recommended ; Installer for nodes and dependencies; updated with a bat file ; Installs the required Fish Audio node automatically when updated ; Updated first; updates Easy Installer and Pixroma nodes to the latest version ; Installer/update menu for getting latest Pixel Roma nodes and updating/starting ComfyUI ; Must be updated to get the latest installer and Pixaroma nodes ; Updated to get the latest Pixaroma nodes ; Updated to get the latest Pixel Roma nodes (as transcribed) ; Updated with a bat file to get the latest Easy Installer and latest Pixel Roma nodes ; Updated first to also get updated PixelRoma nodes ; Updates Easy Installer and ComfyUI from launcher ; Update route for latest nodes ; Updates nodes and dependencies from the launcher
+  - Episodes: Ep01, Ep07, Ep08, Ep09, Ep10, Ep15, Ep16, Ep19, Ep20, Ep22, Ep23, Ep25, Ep26, Ep27, Ep35
+- **Easy Installer ([00:18]–[00:20])** — Updated to get the latest changes and scripts ([00:18]–[00:20])
+  - Episodes: Ep18
+- **Easy Installer / `update easy install`** — Updates Easy Installer and adds input files/custom nodes
+  - Episodes: Ep06
+- **Easy Installer / Easy Install (as transcribed)** — Automates setup/launch and adds scripts/dependencies/buttons on top of ComfyUI
+  - Episodes: Ep14
+- **Easy installer / launcher** — Installer/update tool — Updates easy install, ComfyUI, Pixel Roma nodes ; Installer/update tool — Updates easy install and Pixel-a-Roma nodes
+  - Episodes: Ep31, Ep32
+- **Easy Installer / update Easy Install** — Installer now with bigger buttons; update pulls Pixeloma nodes from GitLab ; Updates nodes and dependencies from the launcher
+  - Episodes: Ep21, Ep34
+- **Easy Installer / update easy install bat file** — Updates the Pixaroma setup
+  - Episodes: Ep13
+- **Easy Installer / “update easy installer bat file” (as transcribed)** — Installs PixARoma nodes, future nodes and scripts, and fixes dependencies
+  - Episodes: Ep11
+- **Easy Installer launcher** — Gives launch options/buttons for normal or Sage/Flash Attention modes if installed ; New launcher with an update button, a start button and a ComfyUI update button
+  - Episodes: Ep14, Ep17
+- **Easy Installer launcher icon** — Single icon used to launch Easy Installer and choose the version
+  - Episodes: Ep15
+- **Easy Installer launcher on desktop** — Provides Sage Attention options for both desktop and browser
+  - Episodes: Ep23
+- **Easy Installer update BAT** — Updates Easy Installer and installs today's custom node
+  - Episodes: Ep05
+- **Easy Installer update bat file** — Updates Easy Installer to get latest Pixel Roma nodes
+  - Episodes: Ep16
+- **Easy Installer update menu** — Menu to update everything, Easy Installer, ComfyUI, or ComfyUI plus nodes; also start ComfyUI in browser or desktop version
+  - Episodes: Ep16
+- **easy use** — Custom node pack ; Custom node pack shown in math node search and in later workflows
+  - Episodes: Ep01
+- **Edit / save** — Edits note title, icon, color, and text, then updates the button
+  - Episodes: Ep37
+- **Edit menu** — Undo, clear workflow, unload models
+  - Episodes: Ep01
+- **Edit node (Crea 2 workflow)** — Workflow node — Inserts image information into workflow; collapsed after connected
+  - Episodes: Ep30
+- **edit subgraph widgets** — Hides/shows exposed parameters on subgraph node
+  - Episodes: Ep01
+- **Empty Flux 2 latent** — Flux-specific latent instead of empty latent/SD3 latent
+  - Episodes: Ep04
+- **Empty image node** — Example nodes colored orange and blue used to demonstrate batching
+  - Episodes: Ep23
+- **Empty Latent** — Receives width and height so generated images match the reference size ; Receives width and height from the new Load Image node ; Receives width/height to keep original aspect ratio, or fixed values for uniform size ; Can be deleted and width/height entered manually
+  - Episodes: Ep11, Ep17, Ep22, Ep24
+- **Empty Latent Audio node** — Contains the audio duration setting
+  - Episodes: Ep19
+- **empty latent batch** — Controls number of images generated together
+  - Episodes: Ep01
+- **empty latent image** — Defines width/height before image exists; empty photo paper
+  - Episodes: Ep01
+- **Empty latent node** — Can receive original width/height for matching generated image size ; Receives image size or custom resolution; can be replaced with manual width/height ; Receives Paint node width/height to match canvas dimensions ; Text-to-image latent node receiving width/height from resolution node ; ComfyUI node — Receives width/height for final image size
+  - Episodes: Ep08, Ep09, Ep13, Ep14, Ep30
+- **empty SD3 latent** — Latent node for newer models
+  - Episodes: Ep01
+- **Enter app mode** — Beta mode that shows a workflow as an app with fields instead of nodes
+  - Episodes: Ep09
+- **Episode 2 Nunchaku forum post** — Contains info, updates, and downloads
+  - Episodes: Ep02
+- **episode 4 Klein 1 image edit workflow** — Workflow opened to show practical examples for the nodes
+  - Episodes: Ep17
+- **Erase button** — Deletes locally cached Civitai info file
+  - Episodes: Ep27
+- **Eraser** — Removes brush strokes or restores deleted parts of the mask
+  - Episodes: Ep22
+- **Eraser (in Image Composer)** — Removes parts of a selected layer, with adjustable brush hardness
+  - Episodes: Ep11
+- **error report** — Provides extra info about an error
+  - Episodes: Ep01
+- **Escape** — Closes the nodes-info window
+  - Episodes: Ep38
+- **Escape / X close** — Closes the info reading window
+  - Episodes: Ep37
+- **Euler** — Sampler used in sampler/scheduler experiment
+  - Episodes: Ep01
+- **Export category / import JSON** — Backs up or imports library categories
+  - Episodes: Ep28
+- **Export size settings** — One of the four setting groups on the right of Audio React
+  - Episodes: Ep15
+- **Exposure** — Sets exposure amount
+  - Episodes: Ep08
+- **Extend factor node** — Expands the masked crop so the model sees surrounding context
+  - Episodes: Ep09
+- **F12 network tab / disable cache** — Deeper cache fix when PixelRoma buttons are missing
+  - Episodes: Ep25
+- **F5** — Browser refresh used to clear preview from memory
+  - Episodes: Ep01
+- **Fal AI** — Online LoRA training platform
+  - Episodes: Ep26
+- **Fast Group Muter switch** — Adds switch buttons for groups on the canvas
+  - Episodes: Ep08
+- **Favorites ([28:11]–[28:34])** — Reuses the last custom color across multiple selected nodes ([28:11]–[28:34])
+  - Episodes: Ep18
+- **Feather setting** — Blurs stitched edges
+  - Episodes: Ep27
+- **fetch from Civit AI** — Pulls public LoRA info/examples/trigger words
+  - Episodes: Ep01
+- **File menu** — Open, save, export workflows
+  - Episodes: Ep01
+- **File name output** — Keeps a similar file name after processing
+  - Episodes: Ep22
+- **file prefix field** — Accepts a string of about 99 characters, including connected file-name strings
+  - Episodes: Ep17
+- **file-name output** — Outputs the source file name without its extension for use as a prefix
+  - Episodes: Ep17
+- **Fill tool (in Paint)** — Fills a closed shape or an entire layer
+  - Episodes: Ep11
+- **Film effect** — Adjusts noise, vignette, blurred background, and related settings
+  - Episodes: Ep08
+- **Filter switch** — Switches between many filter/color-adjustment workflow groups
+  - Episodes: Ep08
+- **Final color-correction group** — Adds noise and color changes at the end of the pipeline
+  - Episodes: Ep08
+- **Final video node** — Holds the generated Wan Animate result
+  - Episodes: Ep06
+- **Find and replace mode inside XY plot** — Simpler version that swaps a found word for one value per line
+  - Episodes: Ep21
+- **Find and replace Pix Aroma (as transcribed)** — Replaces or removes words in a text prompt using rules
+  - Episodes: Ep21
+- **find this issue** — Opens ComfyUI GitHub issues
+  - Episodes: Ep01
+- **Fish audio node** — Main text-to-speech node with text input, model selection, tags, and settings
+  - Episodes: Ep10
+- **fit group to nodes** — Resizes group tightly around selected nodes
+  - Episodes: Ep01
+- **fit inside option** — Keeps the ratio, fits inside the entered values, and updates live without running
+  - Episodes: Ep17
+- **fit workflow in view** — View control
+  - Episodes: Ep01
+- **Fix node** — Restores default settings
+  - Episodes: Ep27
+- **Fix node option** — Right-click option to recreate a node with default settings ; Used before reopening the editor to avoid cached results
+  - Episodes: Ep08, Ep12
+- **Fix Node Recreate** — Right-click option that restores node to default state ; Right-click option on Audio React that resets default settings
+  - Episodes: Ep01, Ep15
+- **fixed** — Seed behavior: same value each generation
+  - Episodes: Ep01
+- **Fixed / random seed control** — Controls reproducibility and variation
+  - Episodes: Ep36
+- **Fixed button** — Keeps the same seed
+  - Episodes: Ep22
+- **Fixed seed** — Keeps earlier steps consistent so later groups continue from the current result ; Keeps results similar while changing the angle or background
+  - Episodes: Ep08, Ep34
+- **Fixed seed node** — Keeps results identical or creates new fixed seeds
+  - Episodes: Ep27
+- **fixed seed setting** — Used to generate prompt once and reuse for multiple images
+  - Episodes: Ep03
+- **Fixed/random seed** — Controls repeatability and variation
+  - Episodes: Ep37
+- **Flash attention** — Optional attention install/bat shortcut for launching ComfyUI ; Installable startup/attention mode with its own start button; shown as "using Flash attention" and selected in the workflow
+  - Episodes: Ep14, Ep20
+- **Flash style with sparks ([28:59]–[29:06])** — Run button effect that produces flashes when pressed ([28:59]–[29:06])
+  - Episodes: Ep18
+- **Flip node** — Mirrors an image
+  - Episodes: Ep08
+- **Flux edit workflow group** — AI editing group driven by prompts and a fixed seed
+  - Episodes: Ep08
+- **Flux folder** — Organized subfolder inside diffusion models
+  - Episodes: Ep02
+- **flux guidance** — Controls how strongly Flux follows prompt; 2–5, default 3.5
+  - Episodes: Ep02
+- **Flux Klein 9B workflow** — Base workflow used for outpainting
+  - Episodes: Ep27
+- **Flux Klein workflow (as transcribed)** — Simple text-to-image workflow used as base and as prompt target
+  - Episodes: Ep16
+- **Flux type** — Dual CLIP loader type setting for Flux
+  - Episodes: Ep02
+- **Flux VAE encode** — Encodes the cropped image into the Flux Klein workflow
+  - Episodes: Ep22
+- **Focus (as transcribed)** — Free interface for local models
+  - Episodes: Ep01
+- **Fold / collapse group button** — Makes a group smaller and hides its nodes for a cleaner workflow
+  - Episodes: Ep23
+- **Folder button** — Opens the saved image folder, though it may stay behind ComfyUI
+  - Episodes: Ep25
+- **Folder location suggestion button (note node)** — Inserts folder followed by ComfyUI model location suggestion
+  - Episodes: Ep16
+- **Folder node** — Checks which images already have results
+  - Episodes: Ep38
+- **ForgeUI** — Free interface for local models
+  - Episodes: Ep01
+- **formula presets dropdown** — Selects tags/descriptions/analysis/story/etc.
+  - Episodes: Ep03
+- **forum** — Longer-term help and workflow posts
+  - Episodes: Ep01
+- **Four-image stitch node** — Stitches up to four images with megapixel and max width/height controls
+  - Episodes: Ep08
+- **Frame editor sliders** — Controls for frames, inner padding, corner radius, bevel, and colors
+  - Episodes: Ep12
+- **Frames per second setting** — Controls frame rate; changed inside the node for consistency
+  - Episodes: Ep15
+- **Frames-per-second number** — Sets slideshow video FPS
+  - Episodes: Ep38
+- **Free Gmail account** — Sufficient login for the Gemini Gem
+  - Episodes: Ep37
+- **Free VRAM node** — Custom node/utility — Clears VRAM at chosen workflow point; can be bypassed/removed ; Included in the image-to-video workflow and can be bypassed
+  - Episodes: Ep32, Ep35
+- **Front arrow** — Shows the actual front of the scene for correct alignment
+  - Episodes: Ep34
+- **Full list options** — Takes one full prompt per line as grid values
+  - Episodes: Ep21
+- **Gaussian blur effect** — Blurs backgrounds or other areas
+  - Episodes: Ep08
+- **Gear** — Opens custom-size settings for resizing
+  - Episodes: Ep38
+- **Gemini** — AI used for the simple copy-paste node ; Alternative to ChatGPT for prompts and lyrics ; Can be used with note text formula to generate note format ; External AI tool — Used for fast prompt generation
+  - Episodes: Ep12, Ep15, Ep16, Ep32
+- **Gemma 4 workflow (as transcribed)** — Generates a formatted prompt from a short natural-language prompt
+  - Episodes: Ep20
+- **Gemma model note ([01:44]–[01:56])** — Explains what the Gemma models can do; can be collapsed to save space or deleted ([01:44]–[01:56])
+  - Episodes: Ep18
+- **Gems button** — Opens the Gemini Gem from the workflow note
+  - Episodes: Ep37
+- **Generate button** — Runs the workflow without using the full run control in one prompt-enhancer example
+  - Episodes: Ep36
+- **Generic model file name “model” ([25:11]–[25:19])** — Name the downloaded HR and matting models arrive with and must be renamed from ([25:11]–[25:19])
+  - Episodes: Ep18
+- **get image size** — Outputs width/height from resized image
+  - Episodes: Ep04
+- **Get Image Size node** — Reads image width and height ; Reads the reference image size and feeds the empty latent
+  - Episodes: Ep08, Ep09
+- **Get Pixel Roma node** — Intercepts a named signal anywhere in the workflow; name dropdown lists all signals and colors match the set node
+  - Episodes: Ep23
+- **Get video components node ([08:12]–[08:20])** — Gets all video frames as an image batch without audio and connects to the video input ([08:12]–[08:20])
+  - Episodes: Ep18
+- **getting started workflow 5B** — Episode 1 modular Z image workflow used for comparison
+  - Episodes: Ep02
+- **GGUF dual clip loader** — Allows smaller GGUF text encoders
+  - Episodes: Ep02
+- **GGUF model loader/selector (as transcribed)** — Workflow model selection UI for downloaded GGUF version
+  - Episodes: Ep14
+- **GGUF nodes** — Analogy for special loaders
+  - Episodes: Ep02
+- **GIF animation** — Suggested way to show how the images formed across step counts
+  - Episodes: Ep21
+- **Git** — Tracks file changes; updates main app and custom nodes, roll back ; Alternative way to clone the nodes ; Manual update route for latest nodes
+  - Episodes: Ep01, Ep22, Ep27
+- **git clone** — Fallback to clone the nodes into the custom nodes folder when the manager cache is stale
+  - Episodes: Ep23
+- **git clone command** — Fallback install command used in the custom nodes folder when the manager install fails
+  - Episodes: Ep11
+- **Git command / git clone** — Manual install method for Pixel Roma nodes when manager install does not work
+  - Episodes: Ep16
+- **Git pull** — Manual update method for Pixaroma nodes
+  - Episodes: Ep36
+- **GitHub** — Node title opens GitHub page; code, issues, requirements, install instructions ; Source for manual git clone install, workflows, and Pixel Aroma nodes changelog ; Original hosting platform; account suspended during a push ; Service — Mentioned as past issue source for delayed updates
+  - Episodes: Ep01, Ep16, Ep21, Ep29
+- **GitHub ([00:42]–[00:44])** — Source of the free workflows ([00:42]–[00:44])
+  - Episodes: Ep18
+- **GitHub discussions tab** — Place for suggestions/questions
+  - Episodes: Ep14
+- **GitHub issues tab** — Place to report bugs/problems for the specific node/repo
+  - Episodes: Ep14
+- **GitHub page** — Linked from the node title in the manager; explains the background-removal model and can be starred ; Source of free workflows and home page of Easy Installer for checking what's new
+  - Episodes: Ep11, Ep17
+- **GitHub page link** — Opened from node title to check supported models/updates
+  - Episodes: Ep03
+- **GitHub page linked from node title** — Provides more information, screenshots, and descriptions for a node
+  - Episodes: Ep13
+- **GitHub releases** — Backup workflow source with assets and per-episode zip archives
+  - Episodes: Ep07
+- **GitHub repository** — Required for registered nodes and manager updates
+  - Episodes: Ep12
+- **GitLab** — Replacement hosting for nodes, workflows, and the website
+  - Episodes: Ep21
+- **Google Flow** — Referenced as having added a similar interface feature recently; comparison only, not part of the pack
+  - Episodes: Ep11
+- **Google Gemini** — Used to transcribe uploaded audio for free
+  - Episodes: Ep10
+- **Google Gemini Gem** — Generates a long detailed prompt from a short idea ; Generates long JSON-format prompts from short design requests
+  - Episodes: Ep36, Ep37
+- **Google Gemini gem links** — Separate prompt-generation gems for each workflow type
+  - Episodes: Ep35
+- **GPT chat / ChatGPT** — Used to create the prompt formula and to paste prewritten prompts to save VRAM
+  - Episodes: Ep24
+- **Grain / noise effect** — Adds film grain or retro texture and breaks plastic smoothness
+  - Episodes: Ep08
+- **Green nodes** — Nodes that do the work
+  - Episodes: Ep38
+- **Grid (note node)** — Editable grid/table with own colors, header color, Excel-like typing, and resize to fit
+  - Episodes: Ep16
+- **Grid labels toggle** — Turns the value labels shown in the grid on or off
+  - Episodes: Ep21
+- **Grid preview button** — Previews the grid that will be created before running
+  - Episodes: Ep21
+- **Grid theme (dark, light, mono)** — Controls dark background, white background with dark text, or dark and gray values
+  - Episodes: Ep21
+- **Ground shadow / grid / gizmo / axis toggles** — Shows or hides helpers in 3D Builder previews
+  - Episodes: Ep13
+- **Group** — Wraps many nodes or entire workflows into a collapsible/mutable group
+  - Episodes: Ep08
+- **Group and node color together** — Selecting a group and its nodes, then right-click color or backslash, colors both the same
+  - Episodes: Ep23
+- **Group color support** — Groups can take one color with transparency; copy/paste and custom color available
+  - Episodes: Ep19
+- **Group eye toggle** — Hides or mutes all nodes inside a group
+  - Episodes: Ep08
+- **Group mute** — Bypasses the prompt-enhancer group
+  - Episodes: Ep25
+- **group toggles** — RG3 buttons: bypass group, mute group, play group
+  - Episodes: Ep01
+- **Halftone** — Old print effect usable for comics or overlays
+  - Episodes: Ep08
+- **hand tool** — Navigates/pans canvas
+  - Episodes: Ep01
+- **HDR effect** — Applies HDR-style adjustment
+  - Episodes: Ep08
+- **Help** — Help options
+  - Episodes: Ep01
+- **Help button** — Opens shortcuts for the node ; Present on all PixelRoma nodes for instructions ; Present on all Pixaroma nodes
+  - Episodes: Ep15, Ep25, Ep28
+- **Help button / `Makati (as transcribed)`** — Opens usage instructions and shortcuts for 3D Builder
+  - Episodes: Ep13
+- **Help in right-click menu** — Right-click help entry for the Pix2Pix (as transcribed) group
+  - Episodes: Ep23
+- **Help section / help button** — Node documentation added to many nodes, including regex and advanced options
+  - Episodes: Ep21
+- **Hidden scaling / upscale 1.5** — Upscales after the first sampler before the second sampler
+  - Episodes: Ep24
+- **hide links** — Hides links
+  - Episodes: Ep01
+- **Hide nodes while folded option** — Right-click option on a collapsed group that hides its links while folded and restores them when unfolded
+  - Episodes: Ep23
+- **Higher quality texture option** — Produces textured models close to the original images
+  - Episodes: Ep34
+- **Hint booster** — Same prompt-expansion group from the simple workflow, added to the third pass
+  - Episodes: Ep24
+- **Hole/quad fixing nodes (four tried)** — Experimental creator nodes that closed holes but recreated geometry
+  - Episodes: Ep34
+- **How to use button** — Shows workflow steps and tips
+  - Episodes: Ep38
+- **Hugging Face** — Model source for Z image, Qwen, Flux models/text encoders/VAEs
+  - Episodes: Ep02
+- **Hugging Face files and versions** — Download different model formats
+  - Episodes: Ep01
+- **Hugging Face model card** — Info page with license/details
+  - Episodes: Ep01
+- **Hugging Face models tab** — Browse/search models
+  - Episodes: Ep01
+- **Ignition effect ([29:06]–[29:11])** — Run button effect described as like a rocket ignition ([29:06]–[29:15])
+  - Episodes: Ep18
+- **Image and audio buttons** — Two buttons at the top of the Audio React settings interface for uploading the image and audio
+  - Episodes: Ep15
+- **Image Blend / merge node** — Merges background and foreground with more advanced controls
+  - Episodes: Ep08
+- **Image Combine node** — Places a transparent foreground over a background image
+  - Episodes: Ep08
+- **Image compare** — RG3 node pack node comparing image A and image B ; Slider, overlay, and difference comparison of before and after images ; Shows old and new images one over the other
+  - Episodes: Ep01, Ep11, Ep38
+- **Image compare node** — New comparison node with slider, overlay, difference, and orientation modes ; Compares the new image with the original; can save to disk or output folder and show one or show two ; Compares before and after results
+  - Episodes: Ep13, Ep22, Ep27
+- **image compare node (original)** — Compared the before and after images in the episode 4 workflow
+  - Episodes: Ep17
+- **image compare Pixaroma version** — Replacement compare node with first/second image display and other options
+  - Episodes: Ep17
+- **image comparer** — RG3 node useful for comparing images side by side ; Side-by-side image comparison
+  - Episodes: Ep01
+- **image comparer / compare node** — Side-by-side visual comparisons
+  - Episodes: Ep01
+- **Image comparer with text** — Shows two images side by side with customizable labels
+  - Episodes: Ep08
+- **Image Composer** — Photoshop-like compositing node with layers, transforms, eraser, and AI background removal ; Node/tool receiving blur slider update in transform tool ; Node that accepts pasted or dragged images and supports multiple layers
+  - Episodes: Ep11, Ep16, Ep17
+- **Image composer ([26:10]–[26:18])** — Includes the same background-removal models by default ([26:10]–[26:18])
+  - Episodes: Ep18
+- **Image Composer node** — Photoshop-style layer compositing node
+  - Episodes: Ep13
+- **Image Crop** — Crops loaded image ; Crops loaded image; one image input, one image output ; Inserted between VAE decode and save image for exact full HD ; Loads an image and sets a crop area with constraints, ratios, and exact-value sliders
+  - Episodes: Ep01, Ep02, Ep11
+- **Image crop node** — Crops by width, height, and coordinates; included with ComfyUI ; Crops input images or pasted images; supports visual crop window, alignment, save-to-node settings, direct node adjustments, center crop, and exact size output ; Crops a paused image to perfect full HD and to other ratios
+  - Episodes: Ep08, Ep16, Ep20
+- **Image Crop node (Pixaroma pack)** — Gives more control over cropping and replaces its image when a new one is dragged on
+  - Episodes: Ep17
+- **Image grid** — Builds contact sheets, storyboards, turnarounds, and before/after grids
+  - Episodes: Ep38
+- **Image info node** — Utility node — Gets width/height for latent sizing
+  - Episodes: Ep30
+- **Image info output** — Output available from Load Image Mini Pixaroma
+  - Episodes: Ep27
+- **Image invert color node** — Example processing node inserted between loading and saving
+  - Episodes: Ep22
+- **Image load cap** — Limits how many images load from a folder; zero means unlimited
+  - Episodes: Ep08
+- **Image pad outpainting node** — Adds gray bars around the image for the chosen ratio
+  - Episodes: Ep09
+- **Image preview viewer** — Opens one generated image larger, moves to the next via the corner, and closes with X
+  - Episodes: Ep37
+- **Image resize node** — Updated with options similar to the load image node: crop, scale, pad, color and sides
+  - Episodes: Ep20
+- **image scale / resize to 1 megapixel** — Resizes image before diffusion upscale
+  - Episodes: Ep05
+- **Image scale node** — Scales loaded images to about 1 megapixel, sometimes 1.5 megapixels
+  - Episodes: Ep09
+- **image scale to total pixels** — Resizes image to about 1 megapixel
+  - Episodes: Ep04
+- **Image Stitch node** — Places two images next to each other; included with default ComfyUI
+  - Episodes: Ep08
+- **Image type (as transcribed)** — CLIP loader type used for Qwen image
+  - Episodes: Ep02
+- **In-paint crop Pixel Roma (as transcribed)** — Crops the masked area and emits crop info carrying mask and position; connected after Load Image and before VAE encode
+  - Episodes: Ep22
+- **in-painting conditioning** — Extra conditioning node for inpainting
+  - Episodes: Ep04
+- **in-painting crop** — Crops masked area plus context
+  - Episodes: Ep04
+- **Include subfolders / sort** — Adds subfolders or sorts the images in the picker
+  - Episodes: Ep22
+- **Included Google fonts ([22:03]–[22:11])** — Provides font variety whether or not the fonts are installed ([22:03]–[22:11])
+  - Episodes: Ep18
+- **increment** — Seed/steps behavior: value increases after each generation
+  - Episodes: Ep01
+- **Index value** — Counts like in coding, starting at zero rather than one
+  - Episodes: Ep23
+- **individual workflows / archive download** — Download options for episode files
+  - Episodes: Ep02
+- **Infinite Talk workflow** — Quoted inside a generated voice sample as something the speaker tried
+  - Episodes: Ep10
+- **InfiniteTalk talk-to-video node** — Generates talking video segment
+  - Episodes: Ep06
+- **info button and panel** — Shows node information and prefix/date-format instructions on the right side
+  - Episodes: Ep17
+- **Info Pix-A-Roma / Info Pixerama (as transcribed)** — Turns workflow notes into small buttons and opens them in a reading window
+  - Episodes: Ep37
+- **Info-button list** — Shows every info button in the workflow so notes can be read without closing the window
+  - Episodes: Ep37
+- **Inpaint and crop node** — Crops/masks the edited area and supports the mask editor
+  - Episodes: Ep36
+- **Inpaint crop node / mask editor** — Crops and masks an area such as a hat
+  - Episodes: Ep25
+- **Input / workflows / models folder access** — New installer options for opening the input, workflows, and models folders
+  - Episodes: Ep15
+- **input folder** — Input images stored here ; Folder for input images and one source of images for the Load Image node
+  - Episodes: Ep01, Ep17
+- **Input folder dropdown ([20:28]–[20:41])** — Shows input folder contents only, with output folder support considered for the future ([20:28]–[20:41])
+  - Episodes: Ep18
+- **input-folder drop-down** — Selects among multiple images in the input folder
+  - Episodes: Ep17
+- **Insert tag** — Inserts a saved tag into Prompt PixelRoma
+  - Episodes: Ep28
+- **Install button** — Button used in Custom Nodes Manager to install the node
+  - Episodes: Ep10
+- **install missing custom nodes** — Manager button listing missing nodes and offering install
+  - Episodes: Ep01
+- **Invert image** — Inverts image; no parameters ; Image input + image output, no parameters; inverts image ; Inverts colors
+  - Episodes: Ep01, Ep08
+- **Invert output option** — Produces the background with a hole where the object was
+  - Episodes: Ep08
+- **Inverted mask option** — Selects the background instead of the subject in the in-paint crop node
+  - Episodes: Ep22
+- **Invoke** — Free interface for local models
+  - Episodes: Ep01
+- **IT tools** — Example pack name shown in a node's top right corner
+  - Episodes: Ep12
+- **ITools Add Text Overlay** — Adds text label/background to result image
+  - Episodes: Ep01
+- **iTools image compare** — Circle preview comparison; A/B keys show one image only
+  - Episodes: Ep08
+- **iTools line loader** — Loads each line as prompt
+  - Episodes: Ep01
+- **iTools prompt loader** — Loads prompts from text file
+  - Episodes: Ep01
+- **iTools prompt styler** — Combines user prompt with style templates from YAML file
+  - Episodes: Ep01
+- **iTools prompt styler extra** — Combines multiple style files/templates
+  - Episodes: Ep01
+- **JavaScript files** — Files that create nodes or extra interface features in a pack
+  - Episodes: Ep12
+- **Jump to set node** — Right-click option on a get node that finds its paired set node
+  - Episodes: Ep23
+- **K sampler** — Core generation node; "photo shoot" ; Runs diffusion; steps, seed, sampler, scheduler, CFG, denoise ; Where steps are adapted for Qwen image versions ; Sampling/generation node ; Diffusion sampler in Z Image and Flux Mania upscales ; Sampling node receiving the KV node connection ; Sampling node in Ernie workflow ; Performs AI generation after prompt enters text encoder in the Flux workflow example ; Sampling node whose settings change the style of the result ; Receives the cropped image, edits it, and outputs the generated crop ; Runs the FastH3 model with eight steps ; Standard sampler used in non-turbo workflows ; Runs the sampler once per prompt; used four times for four prompts ; Has steps controlled by the single-panel control grid
+  - Episodes: Ep01, Ep02, Ep04, Ep05, Ep09, Ep14, Ep16, Ep20, Ep22, Ep35, Ep36, Ep37, Ep38
+- **K sampler (KSampler as transcribed)** — Sampling node — Runs generation with steps/CFG/sampler/scheduler ; Sampling node — Uses reduced steps with LoRA
+  - Episodes: Ep29, Ep32
+- **K Sampler Advanced** — Samples the high and low noise models separately
+  - Episodes: Ep06
+- **Karras** — Scheduler recommended for this model
+  - Episodes: Ep01
+- **Keep case option** — Keeps the case of the matched word
+  - Episodes: Ep21
+- **Keep model loaded** — Makes the second generation faster but uses VRAM
+  - Episodes: Ep10
+- **Keep option** — Keeps edited prompt and runs only from that point onward
+  - Episodes: Ep28
+- **Keep ratio** — Preserves the input image ratio rather than cropping
+  - Episodes: Ep35
+- **Kitchen attention** — Attention mode — Started via ComfyUI args; similar speed to Sage Attention ; Attention mode — Started via args; no extra nodes needed in workflow ; Speeds up the workflow via launch arguments in the BAT file; no workflow node needed
+  - Episodes: Ep32, Ep33, Ep34
+- **Kitchen attention (as transcribed)** — Attention setting that can speed generation without launching ComfyUI with attention enabled
+  - Episodes: Ep37
+- **Kitchen attention node** — Speeds up generation inside the workflow
+  - Episodes: Ep35
+- **Kitchen attention node (as transcribed)** — Enables attention mode from inside the workflow
+  - Episodes: Ep36
+- **KJ nodes** — Custom node pack ; Custom node pack shown in math node search
+  - Episodes: Ep01
+- **Krea 2 amplifier** — Custom node that improves prompt understanding and results
+  - Episodes: Ep24
+- **Krea LoRA Converter PixAroma** — Converts Fal AI Krea 2 LoRAs to ComfyUI-compatible LoRAs
+  - Episodes: Ep26
+- **KSampler** — Uses settings recommended by the ComfyUI team
+  - Episodes: Ep19
+- **KSampler / "case sampler" (as transcribed)** — Main sampling node; second copy used in extra-pass workflows ; Sampling node; 4 steps and CFG 1 for Boogu turbo
+  - Episodes: Ep24, Ep25
+- **KV node** — New node connected just after model load and before the K Sampler; red if ComfyUI is not updated
+  - Episodes: Ep09
+- **Label** — Editable workflow label with fonts, sizes, colors, multi-line text, emoji, and transparent background
+  - Episodes: Ep11
+- **Label editor** — Double-click label header to edit text, colors, font size, radius, padding, save, and move label
+  - Episodes: Ep13
+- **LaMa / “llama” remover node** — Removes content from a masked area using large mask inpainting
+  - Episodes: Ep08
+- **Lanczos** — Upscale method: best detail/sharpness but slower
+  - Episodes: Ep01
+- **Language selector** — Auto or one of over 80 supported languages
+  - Episodes: Ep10
+- **Latent upscale models folder** — Correct folder for LTX2 latent upscale model
+  - Episodes: Ep06
+- **Launch in cloud** — Starts a workflow on Running Hub cloud hardware
+  - Episodes: Ep06
+- **Launcher** — Opens Easy Install updates and starts ComfyUI
+  - Episodes: Ep35
+- **launcher folders for models, workflows, input and output** — Useful folders added to the latest Easy Installer launcher
+  - Episodes: Ep17
+- **Laura loader node (as transcribed)** — Loads the turbo Lora-style speed model
+  - Episodes: Ep36
+- **Laura loader Pixaroma / Add Laura (as transcribed)** — Adds the consistency Lora-style model to the model chain
+  - Episodes: Ep36
+- **Layer order / opacity / blending controls** — Reorders layers and changes transparency/blending
+  - Episodes: Ep13
+- **left to right mode** — Compare mode that shows the first or second image
+  - Episodes: Ep17
+- **Levels** — Photoshop-like levels adjustment
+  - Episodes: Ep08
+- **link models folder bat** — Links a model folder from another ComfyUI installation
+  - Episodes: Ep01
+- **link render mode** — Settings option: spline / straight / linear
+  - Episodes: Ep01
+- **List categories** — Stores lists with one option per line
+  - Episodes: Ep28
+- **live preview method** — Settings option to show preview during generation
+  - Episodes: Ep01
+- **Load 3D model** — Imports GLB/OBJ models up to 50 MB into 3D Builder
+  - Episodes: Ep13
+- **Load 3D node** — Loads the OBJ in ComfyUI and lets the user orbit with left click, mouse wheel, and right click
+  - Episodes: Ep09
+- **Load 3D node (new)** — Loads a 3D model in the workflow
+  - Episodes: Ep34
+- **Load 3D Pixaroma node** — Loads a saved 3D model and allows switching views
+  - Episodes: Ep34
+- **Load Audio node** — Feeds an audio file, e.g. from the input folder, into Audio React
+  - Episodes: Ep15
+- **Load audio node ([07:20]–[07:35])** — Loads an audio file and connects it to the audio input of text generate for transcription ([07:20]–[07:48])
+  - Episodes: Ep18
+- **load checkpoint** — Loads checkpoint model (the "brain") ; Loads model/checkpoint; "hires the photographer" ; Loads AIO checkpoint
+  - Episodes: Ep01
+- **Load Checkpoint node** — Loads LTX2 checkpoint from checkpoints folder
+  - Episodes: Ep06
+- **Load CLIP** — Loads text encoder; type changed to Flux 2 ; Supplies the Qwen text encoder to Text Generate
+  - Episodes: Ep04, Ep25
+- **load clip / CLIP loader** — Modular workflow text encoder loader ; Loads text encoder
+  - Episodes: Ep01
+- **Load CLIP node** — CLIP/text encoder loader with type option ; Loads the T5 Gemma text encoder; uses "stable audio" from the dropdown, not "stable diffusion" ; Loads the extra model used to generate prompts locally
+  - Episodes: Ep02, Ep19, Ep37
+- **Load clip node ([01:21]–[01:44])** — Selects the Gemma 4 model after the model file is installed and node definitions are refreshed ([01:21]–[01:44])
+  - Episodes: Ep18
+- **load ControlNet model** — Loads Canny/depth/OpenPose ControlNet model ; Older/Juggernaut ControlNet loader
+  - Episodes: Ep01
+- **load diffusion model** — Alternative loader searched when adding model loader ; Modular workflow main model loader ; Loads model only, no clip/VAE ; Core ComfyUI node removed when converting to Nunchaku ; Loads Flux 2 Klein diffusion model
+  - Episodes: Ep01, Ep02, Ep04
+- **Load Diffusion Model node** — Loads the main Scale Two diffusion model; node indicates which model it needs ; Selects FP8 or INT8 Krea 2 model
+  - Episodes: Ep23, Ep26
+- **Load Image** — Brings existing image into ComfyUI ; Supplies input image for image-to-image ; Loads pasted comparison images ; Loads ControlNet input image ; Supplies image to API node or workflow ; Supplies image input to QwenVL ; Loads source image for editing ; Loads source image ; Uploads a single image for editing ; Loads one image; replaced in batch workflows by Load Images From Folder
+  - Episodes: Ep01, Ep03, Ep04, Ep05, Ep08, Ep22
+- **Load image / upload button** — Loads the first-frame or last-frame image
+  - Episodes: Ep35
+- **Load Image Mini Pixaroma** — Compact image loader with settings button and paste support
+  - Episodes: Ep27
+- **Load image node** — Receives a pasted Blender screenshot as a composition guide ; Image source before the custom frame node ; Loads one or multiple images into Image Composer ; Feeds an external image into Audio React, replacing the image stored inside the node ; Loads an image (e.g. a bunny) for the image-to-music-prompt experiment ; Loads the character image to animate and example images used in batch tests ; ComfyUI node — Loads reference/first/last frame images ; ComfyUI node — Loads source/background images; max 1 megapixel setting noted ; Loads reference images for prompt extraction, editing, inpainting, and multi-image workflows
+  - Episodes: Ep09, Ep12, Ep13, Ep15, Ep19, Ep23, Ep29, Ep30, Ep36
+- **Load image node ([06:00]–[06:43])** — Loads an image to connect to the image input of text generate ([06:00]–[06:43])
+  - Episodes: Ep18
+- **Load image node (image-to-prompt workflow)** — Connected to text generate node to provide image for prompt generation
+  - Episodes: Ep16
+- **Load Image node (original)** — Original node deleted in favor of the Pixaroma version
+  - Episodes: Ep17
+- **Load Image node (updated)** — Shows input size, ratio and output; dropdown lists input-folder images with previews; subfolders on the left; word filter
+  - Episodes: Ep19
+- **Load image nodes (four)** — One per view: front, back, and both sides
+  - Episodes: Ep34
+- **Load Image Pixaroma version** — New load image node with more buttons and options
+  - Episodes: Ep17
+- **Load Image PixelRoma node** — Loads an image, constrained to a maximum of 1 MP
+  - Episodes: Ep25
+- **Load images from folder** — Loads multiple selected images from a folder into a workflow, with image and file-name outputs ; Browses or accepts a pasted folder path
+  - Episodes: Ep22, Ep38
+- **Load Images From Path** — Loads images from a folder path for batch processing
+  - Episodes: Ep08
+- **Load logo** — Loads a logo, preferably a transparent PNG
+  - Episodes: Ep38
+- **Load LoRA node** — Adds Wan LoRAs into the high/low model paths
+  - Episodes: Ep06
+- **load model node** — Loads upscale model in workflow 2
+  - Episodes: Ep05
+- **Load texts from folder** — Loads caption text files or prompt text files
+  - Episodes: Ep38
+- **load VAE** — Used when VAE comes as separate file ; Modular workflow VAE loader ; Loads VAE separately ; Loads Flux 2 VAE
+  - Episodes: Ep01, Ep04
+- **Load Video node** — New node that loads the motion-reference video with play options, download and full-screen buttons
+  - Episodes: Ep23
+- **Load video node ([08:00]–[08:12])** — Loads a video but cannot be connected directly to text generate ([08:00]–[08:12])
+  - Episodes: Ep18
+- **load video node from Video Helper Suite** — Loads video into video-summary preset
+  - Episodes: Ep03
+- **local ComfyUI** — Free version running on own computer
+  - Episodes: Ep01
+- **Lock seed** — Keeps the same seed even when the workflow uses random seed
+  - Episodes: Ep21
+- **long path enabler** — Windows fix for long path/download incomplete errors
+  - Episodes: Ep01
+- **Longest side** — Resizes images to a chosen longest-side size such as 1024
+  - Episodes: Ep38
+- **Longest side node (Pixel Roma)** — Custom node — Adjusts video dimensions to multiples of 32 while preserving ratio/crop options
+  - Episodes: Ep29
+- **longest side option** — Resizes so the longest side does not exceed the entered value
+  - Episodes: Ep17
+- **Longest-side node** — Sets the longest side to a multiple of 32 for any ratio
+  - Episodes: Ep35
+- **Loop end** — Closes the loop and feeds results to the next round
+  - Episodes: Ep38
+- **Loop End node** — Checks loop completion, collects values and outputs them when the loop is complete
+  - Episodes: Ep23
+- **Loop Safe** — Adjusts the beat animation to loop smoothly without sudden jumps
+  - Episodes: Ep15
+- **Loop start** — Sets how many loop rounds run
+  - Episodes: Ep38
+- **Loop Start node** — Sets how many times the loop runs and exposes values such as the index
+  - Episodes: Ep23
+- **LoRA bypass / toggle** — Used to compare results with and without LoRA
+  - Episodes: Ep24
+- **LoRA info button** — Shows file/Civitai trigger words and metadata
+  - Episodes: Ep27
+- **LoRA loader** — ComfyUI node — Loads speed LoRA after diffusion model and before K sampler
+  - Episodes: Ep32
+- **LoRA loader model only** — Core ComfyUI node adding LoRA to model only ; Loads a LoRA into workflow
+  - Episodes: Ep01
+- **LoRA Loader Pixaroma** — Loads multiple LoRAs with browsing and subfolders
+  - Episodes: Ep27
+- **LTX prompting guide link** — Link in workflow with prompt examples and results
+  - Episodes: Ep06
+- **LTX sampling nodes** — First sampler creates video; second sampler upscales
+  - Episodes: Ep06
+- **luminina 2 type (as transcribed)** — CLIP loader type used for Z image
+  - Episodes: Ep02
+- **main menu (C / ComfyUI logo)** — Opens menu
+  - Episodes: Ep01
+- **manage templates** — Menu to remove/manage saved templates
+  - Episodes: Ep01
+- **Manager / ComfyUI Manager** — ComfyUI extension — Mentioned for manual node update alternative
+  - Episodes: Ep29
+- **Manager / custom nodes manager** — ComfyUI extension — Used to update Crea 2 enhancer node ; ComfyUI extension — Used to update nodes (example Crea 2 enhancer)
+  - Episodes: Ep30, Ep31
+- **Manager / old manager** — Extension manager, appears in top bar ; Manages custom nodes; has update options and custom nodes manager ; Alternative install source for ITools
+  - Episodes: Ep01
+- **manager update / update ComfyUI** — Similar to bat updates but does not handle custom-node dependencies
+  - Episodes: Ep01
+- **Manager → Custom Nodes Manager** — Check/install custom node if not already present ; Installs missing custom nodes like RG3, tiled diffusion, SeedVR2
+  - Episodes: Ep03, Ep05
+- **Manager → install missing custom nodes** — Installs missing custom nodes if Easy Installer was not used
+  - Episodes: Ep06
+- **Manager → Model Manager** — Sorts by type and installs upscale models
+  - Episodes: Ep05
+- **Manual install fallback** — Used if ComfyUI Manager install does not work
+  - Episodes: Ep13
+- **Manual update / git pull** — Manual method for updating the ComfyUI Pixaroma custom-node folder
+  - Episodes: Ep37
+- **mask brush / eraser** — Tools for painting mask
+  - Episodes: Ep04
+- **mask editor** — Opens image in mask editor for inpainting/image editing later
+  - Episodes: Ep01
+- **Mask editor and brush** — Paints the area to mask for inpainting
+  - Episodes: Ep36
+- **Mask editor save button** — Saves the painted mask
+  - Episodes: Ep22
+- **Mask format conversion** — Converts between mask images and ComfyUI mask format
+  - Episodes: Ep08
+- **Mask image save** — Saves the mask as a black-and-white image
+  - Episodes: Ep08
+- **mask option and opacity 1** — Mask setting used before painting
+  - Episodes: Ep04
+- **Mask prompt** — Prompt such as `person` tells workflow what to mask
+  - Episodes: Ep06
+- **Mask subject setting** — Defines what to mask; change if subject is not a person
+  - Episodes: Ep06
+- **match aspect ratio option** — Changes the ratio of the image, for example to portrait
+  - Episodes: Ep17
+- **Match color filter** — Shows only groups with a chosen color in the switch
+  - Episodes: Ep08
+- **Match title filter** — Shows only groups with a matching title in the switch
+  - Episodes: Ep08
+- **math int** — Integer math (whole numbers), A/B/operation ; Integer math, A/B/operation; "integer" = whole numbers
+  - Episodes: Ep01
+- **Math node** — Multiplies frame rate by two in frame-rate workflow ; Multiplies seconds and FPS so frames do not need manual counting
+  - Episodes: Ep06, Ep38
+- **Math node in loop** — Adds the round number to the seed so each round gets a new seed
+  - Episodes: Ep38
+- **math nodes** — Simple calculations
+  - Episodes: Ep01
+- **max megapixel option** — Resizes the input by megapixels, with a default of 1 megapixel
+  - Episodes: Ep17
+- **Maximum megapixel value** — Caps loaded image size so images are not too large for the AI model
+  - Episodes: Ep22
+- **Media inputs / Portraits** — Example folder selection path used before clicking OK
+  - Episodes: Ep38
+- **Media inputs folder / input folder** — Source and destination for included test images
+  - Episodes: Ep36
+- **Megapixel resize / longest-side constraint** — Resizes loaded images to a megapixel value or a maximum longest side
+  - Episodes: Ep22
+- **menu of other tools** — Contains bat files from the add-ons folder, different torch options and tools
+  - Episodes: Ep17
+- **Mine first / Wired first setting** — Controls order of library prompt vs wired text
+  - Episodes: Ep28
+- **MiniMax H3 node** — Main video-generation node used by all workflows
+  - Episodes: Ep35
+- **MiniMax node (created by ComfyUI team, as transcribed)** — ComfyUI node — Receives prompt/settings/frames for MiniMax generation
+  - Episodes: Ep29
+- **Minus / A+ controls** — Change text size in the info reading window
+  - Episodes: Ep37
+- **mode always / never** — always = active; never = mute (behaves as if node does not exist)
+  - Episodes: Ep01
+- **Model download buttons (in note node)** — Download required models from the note
+  - Episodes: Ep16
+- **Model dropdown** — Selects FP8, FP8 with auto download, or later the downloaded FP8 model
+  - Episodes: Ep10
+- **Model links in workflows** — Links shown on the left side for required model downloads
+  - Episodes: Ep06
+- **model patch loader** — Z image ControlNet model loader
+  - Episodes: Ep01
+- **Model sampling** — Node target after Load LoRA in Wan workflows
+  - Episodes: Ep06
+- **model sampling Aura flow (as transcribed)** — Applies sampling patch to model before K Sampler
+  - Episodes: Ep01
+- **Model sampling node** — Receives the resolution values so it knows how to shift for better results
+  - Episodes: Ep20
+- **Model selector nodes** — Three nodes on the right where downloaded models are selected
+  - Episodes: Ep15
+- **models folder** — All downloaded models go here ; Opened quickly from the launcher; models are dragged into the right folder
+  - Episodes: Ep01, Ep17
+- **models manager** — Browse and download models by type
+  - Episodes: Ep01
+- **Models node** — Shows the available local prompt-generation model
+  - Episodes: Ep37
+- **ModelSamplingAura node** — Additional sampling node used by the Boogu edit workflow
+  - Episodes: Ep25
+- **Monitor Pixabay node (as transcribed)** — Custom node — Shows VRAM/RAM/other values during run
+  - Episodes: Ep32
+- **Motion blur** — Blurs backgrounds or cars to suggest motion
+  - Episodes: Ep08
+- **Motion settings and intensity** — Motion modes and the strength of the image motion
+  - Episodes: Ep15
+- **Move tool / grid hide** — Positions objects and hides the grid before exporting or screenshotting
+  - Episodes: Ep09
+- **Move tool / rotate tool / transform sliders** — Positions, rotates, and scales 3D objects
+  - Episodes: Ep13
+- **MP3 files with `voice` prefix** — Generated audio file naming
+  - Episodes: Ep10
+- **MP3 save/output path** — Saves generated narration directly to MP3
+  - Episodes: Ep07
+- **MP4 video-save node (Pixroma as transcribed)** — Saves image frames as an MP4 video, more minimalist than the node used in episode six; MP4 only
+  - Episodes: Ep15
+- **Music prompt Pix Aroma node (as transcribed)** — Custom node — Generates music caption and lyrics separately
+  - Episodes: Ep31
+- **mute** — Node does not run and does not pass connection through
+  - Episodes: Ep01
+- **Mute all nodes in group button** — Mutes every node inside the group
+  - Episodes: Ep23
+- **Mute switch** — Turns each processing step on or off
+  - Episodes: Ep38
+- **Nano Banana 2 + Adobe Illustrator** — Used to create SVG vector icons for the note node
+  - Episodes: Ep16
+- **Nano Banana API node** — Image-editing API node, cheaper version
+  - Episodes: Ep01
+- **Nano Banana Pro API node** — Stronger image-editing API node
+  - Episodes: Ep01
+- **Nano Banana Pro upscale API node** — Paid API upscale node with credits
+  - Episodes: Ep05
+- **Navigation arrows** — Jump the view to a selected group
+  - Episodes: Ep08
+- **nearest exact** — Upscale method: copies pixels exactly, fast, hard edges, can look blocky
+  - Episodes: Ep01
+- **New / plus icon** — Creates new blank workflow
+  - Episodes: Ep01
+- **New fixed random button** — Generates a new seed and keeps it fixed
+  - Episodes: Ep22
+- **newer empty latent node** — Mentioned for newer models, used later in course
+  - Episodes: Ep01
+- **node context menu** — Right-click node menu
+  - Episodes: Ep01
+- **Node count badge** — Number in the group corner showing how many nodes are inside
+  - Episodes: Ep23
+- **Node info** — Shows SeedVR2 options such as blocks to swap and Sage Attention ; Opens a persistent, resizable help window for nodes and notes
+  - Episodes: Ep05, Ep37
+- **node info / properties panel** — Eye icon opens info about node and values
+  - Episodes: Ep01
+- **Node search with categories** — Updated double-click node browser with ComfyUI and partner-node categories
+  - Episodes: Ep09
+- **Node settings for sizes** — Adds or removes sizes
+  - Episodes: Ep37
+- **node shape options** — rounded default and card (two corners rounded), decorative only
+  - Episodes: Ep01
+- **node templates** — Menu to add saved templates ; Menu used to insert saved template
+  - Episodes: Ep01
+- **Node titles adaptive setting** — Settings → Pixel Roma → node titles; makes node titles white and visible instead of default gray
+  - Episodes: Ep23
+- **Nodes 2** — Beta, buggy; suggested off ; Beta node style, changes appearance; recommended off
+  - Episodes: Ep01
+- **Nodes folder** — Optional folder used to organize nodes in more complex packs
+  - Episodes: Ep12
+- **Nodes info button** — Explains each node and gives run times
+  - Episodes: Ep38
+- **nodes menu left-side Pix-A-Roma search (as transcribed)** — Lists all Pixaroma nodes in the node menu
+  - Episodes: Ep17
+- **Normal ComfyUI start** — Fallback when Sage Attention causes black images
+  - Episodes: Ep06
+- **normal VAE decode** — Alternative with enough VRAM
+  - Episodes: Ep05
+- **Note background swatches / custom color picker** — Changes note background color via swatches or custom color/code like Photoshop
+  - Episodes: Ep16
+- **Note button editor** — Adds buttons with type, text, link, size hint; editable later via pencil icon
+  - Episodes: Ep16
+- **Note code format / custom GPT format** — Code view of note format; text formula in custom nodes assets folder can be used with ChatGPT or Gemini to generate format
+  - Episodes: Ep16
+- **Note editor (preview/code view)** — Edits note content with preview and code view
+  - Episodes: Ep14
+- **Note help button** — Explains what each note icon does and shows code usage
+  - Episodes: Ep16
+- **note node** — Informational notes only; no workflow effect ; Used by instructor in workflows to state required custom nodes
+  - Episodes: Ep01
+- **Note node icon system** — Inserts/deletes icons with adjustable color and size
+  - Episodes: Ep16
+- **Notepad** — Used to view the BAT script ; Basic editor that works but has no formatting or colors
+  - Episodes: Ep02, Ep12
+- **Notepad++** — Recommended editor with more functions and code formatting
+  - Episodes: Ep12
+- **Notes** — Blue nodes are the numbered controls to change, orange nodes load models, green nodes do work, and the red node saves ` `–` ` ; Orange nodes load models, blue nodes are the only numbered controls, green nodes do work, and the red node saves ` `–` ` ; Node colors indicate roles: orange loads models, blue are numbered controls, green does work, red saves ` `–` ` ; Orange nodes load models, blue numbered nodes are changed by the user, green nodes do work, and the red node saves ` `–` ` ; Blue nodes with numbers are the ones to change; the rest can be left as-is ` `–` ` ; Seamless Tile's `Both` joins every edge, `Left and right` joins only those edges, and `Off` returns a normal image ` `–` `; Seamless Preview's Offset moves the tile by half, Half-drop shifts columns, and Half-brick shifts rows ` `–` `
+  - Episodes: Ep39, Ep40, Ep41, Ep42, Ep43, Ep44
+- **number pixel aroma node (as transcribed)** — Provides separate integer and float outputs
+  - Episodes: Ep17
+- **Nunchaku** — Previously installed item whose dependencies Easy Installer fixes
+  - Episodes: Ep11
+- **Nunchaku (custom node)** — Custom node allowing Nunchaku-only models to load
+  - Episodes: Ep02
+- **Nunchaku BAT file** — Installs Nunchaku node, wheel, dependencies
+  - Episodes: Ep02
+- **Nunchaku Flux Loader** — Loads Nunchaku Flux model
+  - Episodes: Ep02
+- **nunchaku loader** — Replaces the core diffusion model loader
+  - Episodes: Ep02
+- **Nunchaku node** — Needs specific dependencies/version of a library; install bat mentioned
+  - Episodes: Ep01
+- **nunchaku nodes** — Required for Nunchaku Flux Mania workflow ; Example custom node pack in the custom nodes folder
+  - Episodes: Ep05, Ep12
+- **Nunchaku Qwen image loader** — Loads Nunchaku Qwen image model
+  - Episodes: Ep02
+- **Nunchaku startup list** — Confirms node loaded when ComfyUI starts
+  - Episodes: Ep02
+- **Nunchaku wheel** — Special wheel package installed by script
+  - Episodes: Ep02
+- **Nunchaku workflows** — Episode 2 workflows mentioned as compatible
+  - Episodes: Ep03
+- **Nunchaku Z image node / loader** — Loads a Nunchaku Z image model
+  - Episodes: Ep02
+- **Open in Frame Editor button** — Opens the JavaScript interface with live preview
+  - Episodes: Ep12
+- **Open in Mask Editor** — Right-click option on loaded image ; Right-click option to paint the area to remove ; Right-click option on an image to paint a mask
+  - Episodes: Ep04, Ep08, Ep09
+- **Open in mask editor button** — Opens the dedicated mask/crop interface
+  - Episodes: Ep22
+- **Open page/article button/icon (as transcribed)** — Button/icon option for pages/articles that do not download directly
+  - Episodes: Ep14
+- **open pose preprocessor** — Creates pose skeleton image
+  - Episodes: Ep01
+- **Orange help button** — Appears when a Pixelorama node (as transcribed) is selected and explains the node
+  - Episodes: Ep22
+- **Orange nodes** — Load models
+  - Episodes: Ep38
+- **Orange question mark help** — Built-in help on all Pixaroma nodes; text can be copied to ChatGPT or Gemini
+  - Episodes: Ep34
+- **Ostris AI Toolkit** — Recommended tool for local LoRA training
+  - Episodes: Ep26
+- **Other custom nodes** — Z-Image Turbo support pass ` `; BFL prompt upsampler ` ` ; K Sampler is listed among the shown nodes ` `–` `; MOSS Image Layout Prompt is the model-specific layout helper ` `–` ` ; Control Net for pose transfer ` ` ; Prompt upsampler helper for workflow 2 ` `–` `; H3 style transfer LoRA support for workflow 17 ` `; RunningHub cloud workflows are external to the local ComfyUI node set ` `–` ` ; MiniMax prompt expander for H3 Image long prompts ` `; FIBO JSON helper implemented through AI Prompt Pixaroma ` `–` ` ; No non-Pixaroma ComfyUI custom nodes are named
+  - Episodes: Ep39, Ep40, Ep41, Ep42, Ep43, Ep44
+- **Out paint** — Adds a gray border out to 16:9 and fills the new sides
+  - Episodes: Ep38
+- **Out paint stitch** — Puts the original image back in the middle pixel for pixel
+  - Episodes: Ep38
+- **Outpaint node** — Adds gray bars by ratio or by side
+  - Episodes: Ep27
+- **Outpaint node settings button** — Edits ratios and megapixel sizes
+  - Episodes: Ep27
+- **Outpaint stitch node** — Pastes original back and masks out only gray areas
+  - Episodes: Ep27
+- **Outpainting ratio / “buy side” option (as transcribed)** — Chooses new aspect ratio or manually expands image sides
+  - Episodes: Ep36
+- **Output audio node** — Sets output subfolder and file prefix
+  - Episodes: Ep10
+- **Output folder** — Generated images saved here ; Default save location when saving from preview node ; Folder for saved results, checked after saving and accessible from the launcher ; Holds all batch generations
+  - Episodes: Ep01, Ep16, Ep17, Ep22
+- **Output folder ([19:25]–[19:34])** — Location with many generated images where the creator wants only the prompt ([19:25]–[19:34]; [20:41]–[20:55])
+  - Episodes: Ep18
+- **Output folder button** — Opens the output folder
+  - Episodes: Ep13
+- **output-folder save buttons** — Save a previewed image into the output folder
+  - Episodes: Ep17
+- **Overlay settings** — One of the four setting groups on the right of Audio React
+  - Episodes: Ep15
+- **Pad manual options** — Manual padding with default gray color (changeable) and per-side pixels; useful for outpainting/inpainting; reset button
+  - Episodes: Ep19
+- **pad version** — Expands the image with a chosen color instead of cropping it
+  - Episodes: Ep17
+- **paid ChatGPT API node** — Uses server VRAM instead of local VRAM
+  - Episodes: Ep03
+- **Paint** — Drawing/editing node with brush, layers, fill, shapes, and eyedropper for prompt-guided editing
+  - Episodes: Ep11
+- **Paint node** — Draws/sketches on a canvas for image generation
+  - Episodes: Ep13
+- **Paper texture overlay** — Used as foreground overlay with multiply blending for vintage looks
+  - Episodes: Ep08
+- **partner node pricing** — Opens ComfyUI website pricing for partner nodes
+  - Episodes: Ep01
+- **Paste button** — Pastes an image directly from clipboard
+  - Episodes: Ep27
+- **Pause duration after each speaker** — Controls pauses between speakers
+  - Episodes: Ep10
+- **Pause image** — Pauses a run to show a small draft
+  - Episodes: Ep38
+- **Pause image Pixaroma ("Pixel Roma", as transcribed)** — Pauses an image before upscaling or other steps; regenerate, save to output, open, copy, continue and pass mode
+  - Episodes: Ep20
+- **Pause Text node** — Pauses after Text Generate so prompt can be edited
+  - Episodes: Ep28
+- **penguin unload model icons** — Unloads models from memory to free VRAM
+  - Episodes: Ep05
+- **Per-node help sections** — Help added to the loop nodes to get users started
+  - Episodes: Ep23
+- **Per-speaker reference text** — Reference transcript for each speaker
+  - Episodes: Ep10
+- **Photoshop** — Used to annotate screenshots for the AI ; Used to remove the grill/holes from the back image before generation
+  - Episodes: Ep12, Ep34
+- **Pick custom ([27:34]–[27:45])** — Opens a small node preview for creating custom node colors ([27:34]–[27:45])
+  - Episodes: Ep18
+- **Pick images** — Opens image selection for the chosen folder
+  - Episodes: Ep38
+- **Pick images button** — Opens the image selection dialog
+  - Episodes: Ep22
+- **pin / unpin** — Locks node in place on canvas
+  - Episodes: Ep01
+- **Pix Aroma preview save mode setting ([04:51]–[05:05])** — Sets the default for newly added nodes to save or preview and can still be changed per node ([04:51]–[05:05])
+  - Episodes: Ep18
+- **Pix2Pix inpaint nodes** — Used by the Flux inpaint workflow to keep the image and only change the mask
+  - Episodes: Ep25
+- **Pixa cool frames / pixool frames node (as transcribed)** — Second node with an Open in Frame Editor button
+  - Episodes: Ep12
+- **PixAI Aroma group (as transcribed; Pixel Roma group)** — Group with separate title and body colors, dynamic text color, link-to-body color, opacity, title font size, ready swatches and favorites
+  - Episodes: Ep23
+- **Pixai resolution node ("Pixai Roma", as transcribed)** — Changes ratio and size quickly; removable for manual values; includes a "read more" button to the model page
+  - Episodes: Ep20
+- **Pixal3D multiview conditioning node** — Reads all enabled views to condition the 3D generation
+  - Episodes: Ep34
+- **Pixar frame / pixel frame node (as transcribed)** — First generated node that adds a frame to an image
+  - Episodes: Ep12
+- **Pixaroma / “Pixai Roma” node (as transcribed)** — Left-side node used to download and install the required models
+  - Episodes: Ep09
+- **PixaRoma colors** — Node menu with folders of color swatches organized by color; copy/paste, custom colors, favorites, group colors
+  - Episodes: Ep19
+- **Pixaroma node (model downloader)** — Downloads the models if they are not already present
+  - Episodes: Ep17
+- **Pixaroma node colors** — Right-click side panel with hover preview, live color changes, favorite slots, save/reset, custom title/body pickers, swatches, copy/paste and multi-node or group coloring
+  - Episodes: Ep20
+- **Pixaroma nodes** — Example custom pack from episode eleven ; Custom node pack that must be updated for the workflows ; Version Check, Download Models, How to Use, Nodes Info, Run Times, Layout Boxes, Image Compare, Find and Replace, Show Text, Sketch, Inpaint Crop, Inpaint Stitch, Prompt Each, Outpaint, Outpaint Stitch, Load Image Mini ` `–` `; recurring appearances are shown throughout ` `, ` `, ` `, ` `, ` `, ` ` ; Version Check, Download Models, How to Use, Nodes Info, Run Times, AI Prompt, Show Text, Prompt Each, Image Grid, Layout Boxes, MOSS Image Layout Prompt, Image Compare, Load Image Mini ` `–` `; practical use shown at ` `, ` `, ` `, ` ` ; Version Check, Download Models, How to Use, Nodes Info, Run Times, Media Inputs, Find and Replace, Reference Images, Video Tools, Load Audio, H3 Audio Sync, H3 Timeline, H3 Latent Upscale, Prompt Ideas, Load Image Mini ` `–` `, ` `, ` `, ` `–` `, ` `, ` ` ; Version Check, Download Models, How to Use, Nodes Info, Run Times, Load Image Mini, Image Compare, Find and Replace, Sketch, Inpaint Crop, Inpaint Stitch, Outpaint ` `–` `, ` `–` `, ` `, ` `–` `, ` ` ; Download Models, How to Use, Run Times, AI Prompt Pixaroma, Load Image Mini, Image Compare, Sketch Pixaroma, Inpaint Crop, Inpaint Stitch ` `–` `, ` `, ` `, ` `–` ` ; Seamless Tile Pixaroma ` `–` `, Seamless Preview Pixaroma ` `–` `, AI Prompt Pixaroma ` `–` `, Prompt Each ` `–` `, Seamless Material Pixaroma ` `–` `
+  - Episodes: Ep12, Ep36, Ep39, Ep40, Ep41, Ep42, Ep43, Ep44
+- **PixARoma nodes (node pack)** — Creator's first vibe-coded ComfyUI node pack; seven nodes so far
+  - Episodes: Ep11
+- **Pixaroma nodes / "Pixel Roma" (as transcribed)** — Fully migrated to nodes two (as transcribed) so they work in classic and nodes two
+  - Episodes: Ep20
+- **Pixaroma nodes pack** — Main node pack updated in the video
+  - Episodes: Ep13
+- **Pixaroma website help section** — Explains nodes and hosts workflows, cloud workflows, and gems
+  - Episodes: Ep35
+- **Pixaroma Workflows channel** — Channel with workflows for all episodes
+  - Episodes: Ep02
+- **Pixaroma.com** — Source for workflows, help, FAQs, episode links, and downloads
+  - Episodes: Ep25
+- **Pixarroma note / Pixaroma note** — In-workflow notes explaining the model, updates, links, and nodes
+  - Episodes: Ep36
+- **Pixarroma website help section** — Instructions for manual node updates and git pull
+  - Episodes: Ep36
+- **Pixel Aroma nodes GitHub change log** — Lists bug fixes and new nodes added
+  - Episodes: Ep16
+- **Pixel Aroma separator setting ([11:35]–[11:47])** — Sets the separator used when joining prompt stack text, with comma and space as default ([11:35]–[11:47])
+  - Episodes: Ep18
+- **Pixel Roma / Pixaroma / Pix-A-Roma nodes (as transcribed)** — Custom-node pack that must be updated for all workflows
+  - Episodes: Ep37
+- **Pixel Roma colors and reset colors right-click menu ([26:50]–[27:25])** — Applies dark themes, single colors, custom colors, favorites, and reset colors to any node ([26:50]–[28:43])
+  - Episodes: Ep18
+- **Pixel Roma node (as transcribed)** — Instructor’s frequently used node saved as template
+  - Episodes: Ep01
+- **Pixel Roma nodes** — Extra creative custom nodes/tools added inside ComfyUI ; Custom nodes — Updated; includes AI prompt and music prompt nodes
+  - Episodes: Ep14, Ep31
+- **Pixel Roma nodes ([00:34]–[00:42])** — Updated after ComfyUI when Easy Installer is not available ([00:34]–[00:42])
+  - Episodes: Ep18
+- **Pixel Roma nodes (Pix2Pix nodes / Pixel Roma nodes as transcribed)** — Custom nodes — Updated for workflows; workflow manager/help/version check/longest-side node
+  - Episodes: Ep29
+- **Pixel Roma nodes (Pixel Roma nodes as transcribed)** — Custom nodes — Version check; AI prompt node family used for prompt generation
+  - Episodes: Ep30
+- **Pixel Roma nodes / PixAroma nodes (as transcribed)** — Custom nodes being updated; includes note, preview, resolution, crop, align tool, and image composer updates
+  - Episodes: Ep16
+- **Pixel Roma nodes Discord channel** — Place to report problems with the nodes; other ComfyUI channels also available
+  - Episodes: Ep23
+- **Pixel Roma note node / "Pixabay" note (as transcribed)** — Advanced Pixel Roma note node with colors, rich editor, buttons, grids, icons, links, code blocks
+  - Episodes: Ep14
+- **Pixel Roma settings for group buttons** — Settings → Pixel Roma settings controls when extra group buttons are shown
+  - Episodes: Ep23
+- **Pixel Roma workflow note ([01:17]–[01:21])** — Contains all the information needed for the workflow ([01:17]–[01:21])
+  - Episodes: Ep18
+- **Pixel Roma workflows** — Alternative workflow manager with more control over adding files/renaming and preview covers
+  - Episodes: Ep37
+- **Pixel-a-Roma nodes (Pixel Roma nodes as transcribed)** — Custom nodes — Updated; provides dropdown/monitor/free-VRAM/version check/workflow menu features
+  - Episodes: Ep32
+- **Pixel-Roma nodes (Pixel Roma nodes as transcribed)** — Custom nodes — Required; manual update/manager lag discussed
+  - Episodes: Ep33
+- **Pixeloma nodes** — Newest custom nodes required by the episode 38 workflows
+  - Episodes: Ep38
+- **pixeloma.com** — New main hub linking YouTube, free course, workflows, and Discord
+  - Episodes: Ep21
+- **pixeloma.com / help page** — Provides latest version, workflow download/add instructions, update steps, short videos, and fixes
+  - Episodes: Ep38
+- **Pixelrama run button setting ([28:43]–[28:59])** — Changes the run button from the default Comfy UI blue to Pixelrama orange or other effects ([28:43]–[29:11])
+  - Episodes: Ep18
+- **PixelRoma Find and Replace node** — Removes unnecessary words or automatically adds words to the final query
+  - Episodes: Ep24
+- **PixelRoma node** — Left-side node that contains everything needed to start the workflow
+  - Episodes: Ep24
+- **PixelRoma nodes** — Node pack that must be updated and that provides the model download button
+  - Episodes: Ep24
+- **PixelRoma nodes / "Pix-a-Roma" (as transcribed)** — Node pack with model buttons, version check, seed, save image, and other custom nodes
+  - Episodes: Ep25
+- **PixelRoma nodes / "Pixaroma" (as transcribed)** — Custom node pack used throughout
+  - Episodes: Ep26
+- **pixelroma workflows page help button** — Help button at the top of the workflows page for essential questions
+  - Episodes: Ep23
+- **pixelroma.com help page** — Provides setup selection, update instructions, workflow downloads, and fixes
+  - Episodes: Ep37
+- **pixelroma.com website** — Main hub with links to both YouTube channels, the series playlist, all workflows, help, shop and donations
+  - Episodes: Ep23
+- **Placeholder / image one / image two inputs** — Placeholder mechanism for feeding multiple images into composer inputs
+  - Episodes: Ep13
+- **Planned searchable help system** — Future help system
+  - Episodes: Ep28
+- **Planned settings button** — Future button beside Help for node settings
+  - Episodes: Ep28
+- **Play / pause / stop buttons** — Preview controls for the audio-reactive effect
+  - Episodes: Ep15
+- **Plus cloud option** — Runs on 48 GB VRAM card and uses double credits
+  - Episodes: Ep06
+- **Portable ComfyUI** — Separate testing installation used in the tutorial; existing ComfyUI also works
+  - Episodes: Ep12
+- **Portrait Landscape Pixarama node** — Switches between portrait and landscape and always sets orientation correctly based on the taller size
+  - Episodes: Ep23
+- **Position controls** — Move a subject around the background, for example changing a value from 50 to 30
+  - Episodes: Ep09
+- **Position X/Y controls** — Moves the foreground object around over the background
+  - Episodes: Ep08
+- **Positive prompt / no negative prompt** — Wan fast workflow uses a positive prompt and no negative prompt
+  - Episodes: Ep06
+- **power Lora loader** — RG3 custom node routing both model and CLIP through LoRA
+  - Episodes: Ep01
+- **Power LoRA Loader node** — Loads and filters LoRAs
+  - Episodes: Ep26
+- **preprocessor** — Converts input image into control map ; Converts image for ControlNet
+  - Episodes: Ep01
+- **preview as text** — Converts value to text and displays it; adapter-like ; Displays used template/style names ; Displays API text output ; Displays the string response from QwenVL
+  - Episodes: Ep01, Ep03
+- **Preview element toggles / background control** — Turns off preview elements and changes the background
+  - Episodes: Ep34
+- **Preview image** — Previews image without saving to output folder ; Shows preprocessor control image ; Previews the 3D builder output during tests ; Saves or shows each image and can pause a run
+  - Episodes: Ep01, Ep11, Ep38
+- **Preview Image (Pixroma as transcribed)** — Previews a generated image without saving it to the output folder
+  - Episodes: Ep15
+- **preview image / preview nodes** — Shows result inside ComfyUI
+  - Episodes: Ep01
+- **Preview Image node** — Shows what the Load 3D node outputs ; Shows a single generated image in the standard workflow
+  - Episodes: Ep09, Ep21
+- **Preview image node ([22:43]–[22:51])** — Alternative point after which the image can be connected into the text overlay node ([22:43]–[22:51])
+  - Episodes: Ep18
+- **Preview image node / save image node behavior (preview node)** — Updated node that can act as preview or save image node; supports save to output/other folder, batch preview, arrow navigation, and selected image save
+  - Episodes: Ep16
+- **preview image Pixel Roma version (as transcribed)** — Pixaroma preview node that lets the user decide whether to save
+  - Episodes: Ep17
+- **Preview node** — Shows processed ControlNet image ; Shows the cropped image the AI sees, and the pre-stitch VAE decode output
+  - Episodes: Ep01, Ep22
+- **Preview or save node ([04:43]–[05:05])** — Outputs the image as preview or save, with the default controlled in settings ([04:43]–[05:05])
+  - Episodes: Ep18
+- **primitive** — Creates manual value (number, text, true/false) inside ComfyUI
+  - Episodes: Ep01
+- **primitive node** — Adapted to control steps or seed behavior
+  - Episodes: Ep01
+- **profile** — Check credits, sign out, manage subscription
+  - Episodes: Ep01
+- **Prompt** — Sets the same edit for every image
+  - Episodes: Ep38
+- **Prompt each** — Holds one prompt/style/edit per row
+  - Episodes: Ep38
+- **Prompt each Pix Aroma (as transcribed)** — Holds multiple prompts and generates all of them at once
+  - Episodes: Ep37
+- **Prompt enhancer / Text Generate node** — Uses a formula and the Qwen text encoder to generate a long prompt
+  - Episodes: Ep25
+- **Prompt examples note with copy button** — Note on the left with scrollable prompt examples; hover to reveal a copy button
+  - Episodes: Ep19
+- **Prompt field** — Receives the prompt and can be edited directly
+  - Episodes: Ep37
+- **Prompt from image node ([19:34]–[20:28])** — Reads the prompt from a ComfyUI-generated image, displays it without a connection, outputs it when the workflow runs, and has a copy button ([19:34]–[20:28])
+  - Episodes: Ep18
+- **Prompt from list** — Selects the prompt with the same number as the image
+  - Episodes: Ep38
+- **Prompt from list ([15:46]–[16:09])** — Outputs a chosen prompt from a list using an index ([15:46]–[16:35])
+  - Episodes: Ep18
+- **prompt ideas collapsed note** — Expanded note with practice prompts/images
+  - Episodes: Ep04
+- **Prompt multi** — Holds one edit/prompt per image, round, view, or panel
+  - Episodes: Ep38
+- **Prompt multi ([15:20]–[15:39])** — Holds multiple prompts and offers different modes for using them ([15:20]–[15:39])
+  - Episodes: Ep18
+- **Prompt multi labels ([18:05]–[18:07])** — Lets prompts be labelled for remembering which is which ([18:05]–[18:07])
+  - Episodes: Ep18
+- **Prompt multi mouseover help ([15:58]–[16:09])** — Explains where to connect depending on the active button ([15:58]–[16:09])
+  - Episodes: Ep18
+- **Prompt multi prompts output ([15:53]–[16:09])** — Output used when the list mode is active ([15:53]–[16:09])
+  - Episodes: Ep18
+- **Prompt multi Q text option ([16:09]–[16:12])** — Output used through the text output instead of the prompts output ([16:09]–[16:12]; [18:27]–[18:43])
+  - Episodes: Ep18
+- **Prompt pack** — Queues one run per prompt and can hold prompts separated by blank lines or one per line
+  - Episodes: Ep38
+- **Prompt pack ([12:31]–[12:46])** — Packs several prompts together and runs all of them one by one ([12:31]–[12:39])
+  - Episodes: Ep18
+- **Prompt pack paragraph and lines modes ([12:39]–[12:59])** — Reads one prompt per line in line mode and one prompt per blank-line-separated block in paragraph mode ([12:39]–[12:59])
+  - Episodes: Ep18
+- **Prompt pack PixelRoma node** — Runs the workflow once for each prompt in a list
+  - Episodes: Ep26
+- **Prompt Pix-A-Roma / Prompt Picker Aroma** — Names used for Prompt PixelRoma in narration
+  - Episodes: Ep28
+- **Prompt PixelRoma** — Stores/inserts tagged prompts and connects to prompt input
+  - Episodes: Ep28
+- **Prompt reader** — Reads prompts saved in images from ComfyUI, Automatic1111, Forge, or Civitai
+  - Episodes: Ep38
+- **Prompt stack** — Previous Pixaroma prompt tool ; Keeps each prompt part in its own switchable row
+  - Episodes: Ep28, Ep38
+- **Prompt stack ([10:43]–[11:06])** — Joins pieces of text into one long text with multiple enableable fields ([10:43]–[11:06])
+  - Episodes: Ep18
+- **Prompt stack drag handles ([11:06]–[11:18])** — Reorder rows and add another row at the end of the prompt ([11:06]–[11:18])
+  - Episodes: Ep18
+- **Properties panel** — Changes switch behavior, colors, filters, names, and restrictions
+  - Episodes: Ep08
+- **Publishing nodes documentation link** — Registry link with step-by-step instructions and a small video tutorial
+  - Episodes: Ep12
+- **purchase credits** — Buy credits with card, Google Pay, or business purchase
+  - Episodes: Ep01
+- **Python `.py` files** — Files containing node code
+  - Episodes: Ep12
+- **Python embedded** — Built-in Python inside portable ComfyUI folder
+  - Episodes: Ep01
+- **Qwen / Quen folder (as transcribed)** — Organized subfolder inside diffusion models
+  - Episodes: Ep02
+- **QwenVL custom node** — Runs QwenVL large language/vision models
+  - Episodes: Ep03
+- **QwenVL GGUF node** — Loads GGUF models
+  - Episodes: Ep03
+- **QwenVL node (normal/safetensors)** — Loads normal safetensors model and outputs a response
+  - Episodes: Ep03
+- **R key (refresh node definition)** — Refreshes node definitions so nodes can see downloaded models
+  - Episodes: Ep16
+- **R key refresh** — Refreshes node definitions to detect new models ; Refreshes node definitions after adding models ; Refreshes node definitions after model downloads ; Refreshes node definitions after model install ; Refreshes node definitions so new models appear ; Refreshes node definitions so the downloaded FP8 model appears ; Refreshes the node list if downloaded models are not visible ; Refresh models after download by pressing R ; Refreshes node definitions so downloaded models appear in the nodes ; Refreshes node definitions when a model is reported missing ; Refreshes node definitions after adding LoRA files
+  - Episodes: Ep01, Ep02, Ep04, Ep09, Ep10, Ep15, Ep19, Ep23, Ep24, Ep25, Ep26
+- **R key refresh ([01:34]–[01:42])** — Refreshes node definitions after adding the model; restarting ComfyUI also works ([01:34]–[01:42])
+  - Episodes: Ep18
+- **random** — Seed behavior: new starting noise each run
+  - Episodes: Ep01
+- **Random button** — Generates a new random seed on each workflow run
+  - Episodes: Ep22
+- **Random seed node** — Random seed used in the Boogu image workflow
+  - Episodes: Ep25
+- **Range and list inputs** — Range uses start, end, and number of steps; list uses comma-separated values
+  - Episodes: Ep21
+- **ratio and size inputs** — Show the square, size and ratio values in the new Load Image node
+  - Episodes: Ep17
+- **README file** — Appears on GitHub for the pack
+  - Episodes: Ep12
+- **Recover-last-seed behavior** — Lets the last used seed be recovered after random changes it
+  - Episodes: Ep22
+- **Recraft paid node** — Creative paid upscale with no settings
+  - Episodes: Ep05
+- **Red nodes** — Save outputs
+  - Episodes: Ep38
+- **Reddit / Facebook groups** — Unofficial ComfyUI resources
+  - Episodes: Ep01
+- **Reference audio input** — Receives the uploaded voice sample
+  - Episodes: Ep10
+- **Reference audio upload button** — Uploads a voice sample into the voice-clone workflow
+  - Episodes: Ep10
+- **reference latent** — Lets model follow reference image at latent level
+  - Episodes: Ep04
+- **Reference latent node** — Marks each image as a reference for positive and negative prompts; duplicated per image
+  - Episodes: Ep09
+- **Reference text node** — Holds the transcript of the reference voice
+  - Episodes: Ep10
+- **Refined foreground option** — Refines edges with a subtle one-pixel contour
+  - Episodes: Ep08
+- **Refresh / restart ComfyUI** — Used when saved voices or workflows do not appear
+  - Episodes: Ep07
+- **refresh button** — Reloads workflows if they do not appear ; Reloads workflows when some do not appear
+  - Episodes: Ep09, Ep17
+- **Refresh node definitions (R)** — Refreshes ComfyUI after model files are added ; Reloads models and nodes after files are downloaded
+  - Episodes: Ep36, Ep37
+- **Regenerate** — Creates another draft immediately
+  - Episodes: Ep38
+- **Regenerate button** — Assigns new random seed and regenerates prompt
+  - Episodes: Ep28
+- **Regex advanced options** — Advanced find and replace behavior explored through the node help
+  - Episodes: Ep21
+- **Remotion** — Code-to-video tool used to build the explainer animation
+  - Episodes: Ep37
+- **Remove background** — Cuts the subject out of each image
+  - Episodes: Ep38
+- **Remove background / auto remove on execute** — Removes background from selected layers or automatically during execution
+  - Episodes: Ep13
+- **Remove Background node** — Removes the image background and outputs a transparent PNG
+  - Episodes: Ep08
+- **Remove background Pixel Roma node (as transcribed)** — Removes the background to make a mask for background replacement
+  - Episodes: Ep22
+- **Remove background Pixema (as transcribed) ([23:51]–[23:57])** — Outputs an image without the background plus mask or inverted mask, with easier model access than ComfyUI's own node ([23:43]–[24:21])
+  - Episodes: Ep18
+- **Replace button** — Replaces the prompt in the node and runs it
+  - Episodes: Ep19
+- **Reroll button** — Generates a new local prompt and then a new image
+  - Episodes: Ep37
+- **reroute** — Extension cable / cable organizer; no data change
+  - Episodes: Ep01
+- **Reset prompt button** — Restores original LLM output before edits
+  - Episodes: Ep28
+- **Reset XY button** — Resets all XY plot values after confirmation
+  - Episodes: Ep21
+- **Resize crop node** — Sets dimensions for square, tall, and story outputs and crops from the middle
+  - Episodes: Ep38
+- **Resolution node** — Supplies custom width and height to Empty Latent while the reference image stays exact ; Linked to width and height for quick ratio and size selection ; Utility node — Custom workflow sets width/height manually instead of from image
+  - Episodes: Ep17, Ep24, Ep30
+- **Resolution Picks Aroma node (as transcribed)** — Resolution node with more ratios, custom ratio, swap sizes, and custom resolution limits
+  - Episodes: Ep16
+- **Resolution Pix Aroma node ([04:23]–[04:28])** — Selects the ratio and size for the generated image ([04:23]–[04:28])
+  - Episodes: Ep18
+- **Resolution PixelRoma node** — Selects size and ratio; can be removed for manual values
+  - Episodes: Ep25
+- **Resolution PixelRoma node / "resolution Pix-A-Roma" (as transcribed)** — Outputs width/height for popular ratios/sizes, custom sizes, snap multiples
+  - Episodes: Ep14
+- **Resolution selector node** — Built-in ComfyUI node for custom ratios and megapixel size
+  - Episodes: Ep09
+- **Restart ComfyUI** — Required after updates
+  - Episodes: Ep37
+- **RG3** — Custom node pack with group settings; installed by easy installer, otherwise from manager ; Example pack name shown in a node's top right corner
+  - Episodes: Ep01, Ep12
+- **RG3 image compare** — Before/after slider comparison ; Before/after image comparison node
+  - Episodes: Ep04, Ep05
+- **RG3 image compare node** — Slider comparison of before/after images
+  - Episodes: Ep08
+- **RG3 image comparer** — First comparison node shown in the workflow
+  - Episodes: Ep13
+- **RG3 node** — Provides node settings including Auto Nest Subdirectories
+  - Episodes: Ep26
+- **RG3 node collectors** — Tools used to make easy duration selection work
+  - Episodes: Ep06
+- **RG3 node label** — Comparable label whose pack-name title also cannot be removed
+  - Episodes: Ep11
+- **RG3 node pack** — Pack containing image compare ; Source of power Lora loader
+  - Episodes: Ep01
+- **RG3 node settings** — Enables “show toggles in group headers” and sets toggles to appear on hover
+  - Episodes: Ep08
+- **RG3 power LoRA loader** — LoRA loader able to combine multiple LoRA cards
+  - Episodes: Ep24
+- **RGBA/transparent-background prompt words** — Mandatory wording joined to the transparent-image prompt
+  - Episodes: Ep37
+- **right arrow image navigator** — Navigates uploaded images
+  - Episodes: Ep03
+- **right-click recreate node** — Restores the node to its default values
+  - Episodes: Ep17
+- **RMBG Load Image node** — Load image node with settings such as megapixel, scale, and resize mode
+  - Episodes: Ep08
+- **Role bank node** — Organizes roles for multi-voice dialogue
+  - Episodes: Ep07
+- **Roll button** — Generates another prompt seed without changing the image seed in some workflows
+  - Episodes: Ep36
+- **Rotate, aspect ratio, mirror, opacity, blending modes** — Extra controls in the advanced image blending node
+  - Episodes: Ep08
+- **Rotation node** — Rotates an image
+  - Episodes: Ep08
+- **run arrow / batch count** — Runs workflow N times sequentially
+  - Episodes: Ep01
+- **Run button** — Runs workflows; can be moved/docked ; Starts workflow from beginning or from Pause Text with Keep
+  - Episodes: Ep01, Ep28
+- **run instant** — Run button dropdown; keeps running until stopped ; Generates continuously until stopped
+  - Episodes: Ep01
+- **Run log** — Utility node — Shows history for each run
+  - Episodes: Ep29
+- **Run Log Pixaroma** — Logs run time and notes for current workflow
+  - Episodes: Ep27
+- **run Nvidia GPU (bat file)** — Alternative name for start bat in other versions
+  - Episodes: Ep01
+- **run on change** — Runs workflow when a value changes
+  - Episodes: Ep01
+- **Run on change mode** — Re-runs the workflow live while adjusting position or scale
+  - Episodes: Ep08
+- **Run once** — Runs the workflow over every selected picture
+  - Episodes: Ep38
+- **Run only nodes in group button** — Runs only that group, but needs an output node inside it to work
+  - Episodes: Ep23
+- **Run timer** — Minimalist clock showing workflow time ; Shows workflow generation time ; Utility node — Measures run duration ; Displays total run time
+  - Episodes: Ep25, Ep26, Ep29, Ep38
+- **Run timer / clock** — Timer that starts on Run and stops when the workflow completes
+  - Episodes: Ep24
+- **Run timer history** — Shows workflow runs and times; last 10 with TXT export
+  - Episodes: Ep26
+- **Run timer mute button** — Mutes run timer audio
+  - Episodes: Ep26
+- **Run Timer Settings** — Right-click options for completion sound, volume, decimals, colors, and reset ; Right-click settings for colors and decimals
+  - Episodes: Ep24, Ep25
+- **Running Hub** — Hosts cloud versions of the three workflows
+  - Episodes: Ep35
+- **Running Hub AI** — Cloud ComfyUI platform used in the demo
+  - Episodes: Ep06
+- **RunningHub (Running Hub as transcribed)** — Cloud ComfyUI service — Runs MiniMax workflows in cloud; free credits/subscription parallel runs
+  - Episodes: Ep31
+- **Sage Attention** — Install bat mentioned in add-ons ; SeedVR2 option mentioned for VRAM/performance ; Attention option; auto uses it if installed, described as theoretically fastest ; Started with ComfyUI to speed things up ; Optional attention install/bat shortcut for launching ComfyUI ; Startup/attention mode used to speed things up ; Optional add-on that speeds up video generation; installed with a bat file ; Optional speed improvement used in later re-tests ; Attention optimization — Optional speed-up; can be started via bat args or nodes
+  - Episodes: Ep01, Ep05, Ep07, Ep09, Ep14, Ep20, Ep23, Ep25, Ep29
+- **Sage attention / Sage focus** — Optional attention mode; black images can require switching to normal mode
+  - Episodes: Ep24
+- **Sage Attention BAT** — Starts ComfyUI with Sage Attention
+  - Episodes: Ep06
+- **Sage attention nodes** — Custom nodes — Should not be added when starting with attention args; either args or nodes
+  - Episodes: Ep32
+- **Sage Attention start bat files** — New bat files in the ComfyUI Easy Install folder that start ComfyUI with Sage Attention
+  - Episodes: Ep23
+- **SAM 3** — Segment Anything Model used to mask the character in video
+  - Episodes: Ep06
+- **SAM 3 segmentation node** — Selects objects by text prompt
+  - Episodes: Ep08
+- **Sampler** — Controls how noise is removed ; Node shown running inside the folded group during generation
+  - Episodes: Ep01, Ep23
+- **Sampler custom** — Used instead of a normal K sampler; more options and more control
+  - Episodes: Ep20
+- **Sampler name and scheduler selection** — Settings chosen from the workflow for XY plot comparisons
+  - Episodes: Ep21
+- **Save / Save to disk buttons** — Saves composed images into workflows or locally
+  - Episodes: Ep13
+- **Save 3D node (new)** — Saves a 3D model
+  - Episodes: Ep34
+- **Save 3D Pixaroma node** — Saves the model with center, snap-to-ground, and rotate settings
+  - Episodes: Ep34
+- **Save audio node** — Previews generated music; files are saved in the audio folder inside the output folder ; Saves to output folder / audio subfolder; subfolder and prefix can be renamed
+  - Episodes: Ep15, Ep19
+- **Save cells** — Saves each grid image individually as well as the grid
+  - Episodes: Ep21
+- **Save image** — Export step; saves to output folder ; No outputs; saves to disk, usually last node ; Saves final image; prefix and output folder configurable ; Required output for Nano Banana Pro workflow ; Downstream of image crop in full HD fix ; Saves generated image ; Saves upscaled image ; Saves the built image when it is wanted as output ; Saves results into the folder named in the workflow
+  - Episodes: Ep01, Ep02, Ep04, Ep05, Ep11, Ep38
+- **Save Image node** — Saves the processed image ; Saves the framed image to the outputs folder ; Standard node shown as the alternative to Preview Image ; Deleted and replaced with a pause image node in the crop workflow ; Standard output node replaced by XY plot for testing, and used with save output
+  - Episodes: Ep08, Ep12, Ep15, Ep20, Ep21
+- **Save Image node (original)** — Saved the image without giving more options
+  - Episodes: Ep17
+- **Save Image PixelRoma node** — Saves to any folder with configurable filename, preview, JPG/PNG, and help
+  - Episodes: Ep25
+- **Save image settings** — Right-click options including not including workflow in PNG metadata
+  - Episodes: Ep25
+- **Save image to disk / output folder** — Saves the compared or finished image
+  - Episodes: Ep22
+- **save MP4 node** — Receives a frame rate such as 16 frames per second
+  - Episodes: Ep17
+- **Save MP4 video node** — Saves/export video and also has download and full-screen buttons
+  - Episodes: Ep23
+- **Save node** — Receives processed images and optional file-name output
+  - Episodes: Ep22
+- **save option in the preview node** — Converts the preview node into one that always saves
+  - Episodes: Ep17
+- **Save output** — Writes the completed grid and, with save cells, the individual images
+  - Episodes: Ep21
+- **Save output toggle** — Saves generated video into the output folder
+  - Episodes: Ep06
+- **Save preview** — Saves video from the preview when save output was not enabled
+  - Episodes: Ep06
+- **save selected as template** — Saves node/group as reusable template ; Reusable node-group template
+  - Episodes: Ep01
+- **Save text** — Keeps prompt lists, captions, names, or generated text
+  - Episodes: Ep38
+- **Save Text Pix Aroma node (as transcribed)** — Custom node — Can collect generated prompts ; Custom node — Collects generated prompts
+  - Episodes: Ep30, Ep31
+- **Save to Disk** — Saves the previewed image to a different folder, e.g. a desktop folder with assets
+  - Episodes: Ep15
+- **Save to Output** — Saves the previewed image to the output folder like Save Image does
+  - Episodes: Ep15
+- **Save video node** — ComfyUI node for saving video output
+  - Episodes: Ep06
+- **Save voice locally node** — Saves the extracted voice locally
+  - Episodes: Ep07
+- **Saved voice selector** — Selects a previously saved voice for generation
+  - Episodes: Ep07
+- **Scale / resize nodes** — Maximum size, exact size, ratio-preserving megapixel scaling, and upscaling
+  - Episodes: Ep08
+- **scale by option** — Makes the image smaller or bigger while keeping the ratio
+  - Episodes: Ep17
+- **Scale value** — Makes the pasted subject smaller
+  - Episodes: Ep09
+- **scheduler** — Controls when noise is removed across steps
+  - Episodes: Ep01
+- **Screenshot button** — Screenshots the current ComfyUI window
+  - Episodes: Ep13
+- **screenshots and video recording buttons** — New buttons shown while the workflow is rendering
+  - Episodes: Ep17
+- **SD mat node** — Handles transparent objects such as glass or ice
+  - Episodes: Ep08
+- **SD15 folder** — Custom subfolder in checkpoints
+  - Episodes: Ep01
+- **SDPA** — Alternative attention option suggested when Sage attention is not installed
+  - Episodes: Ep07
+- **Seconds-per-image number** — Sets how long each image stays on screen in slideshow videos
+  - Episodes: Ep38
+- **Security level weak / normal** — Manager setting changed to weak for installation, then back to normal
+  - Episodes: Ep10
+- **seed** — Controls variation; fixed seed reproduces exact image
+  - Episodes: Ep01
+- **Seed compact size / Seed settings** — Right-click options for size and global defaults
+  - Episodes: Ep25
+- **Seed control** — Random or fixed seed; different seeds sound different ; Fixed seed by default; random option gives a new image each run
+  - Episodes: Ep10, Ep24
+- **Seed control (text generate workflow)** — Must be changed manually to generate a new prompt when formula/text unchanged
+  - Episodes: Ep16
+- **Seed control panel output** — Seed input that behaves like Seed Pixaroma with random/new fixed seed
+  - Episodes: Ep27
+- **Seed node** — Random-seed node used in prompt-only workflow
+  - Episodes: Ep28
+- **Seed node / "pixel flavor" seed (as transcribed)** — Can be set to random so a new query is made each time
+  - Episodes: Ep24
+- **Seed node history** — Shows last 10 seeds, reuse button, and TXT export
+  - Episodes: Ep26
+- **Seed Pixel Roma node (as transcribed)** — Holds the seed with random, fixed, and fixed-random modes
+  - Episodes: Ep22
+- **Seed PixelRoma node** — Seed node with compact/full size, global defaults, R/F/N buttons, hover copy
+  - Episodes: Ep25
+- **Seed setting** — Fixed seed so small prompt or lyric changes can be compared
+  - Episodes: Ep15
+- **SeedVR2 attention mode setting** — Can switch to SDPA if Sage Attention is absent/errors
+  - Episodes: Ep06
+- **SeedVR2 load video node** — Loads small video for upscaling
+  - Episodes: Ep06
+- **SeedVR2 node pack** — Provides model loader, VAE loader, and upscale node
+  - Episodes: Ep05
+- **Select all / none** — Selects or clears trigger words
+  - Episodes: Ep27
+- **Select all get links** — Right-click option on a set node that selects every linked get node
+  - Episodes: Ep23
+- **select tool** — Selects nodes
+  - Episodes: Ep01
+- **Separator setting** — Sets comma, pipe, or other separator between joined text
+  - Episodes: Ep28
+- **Set / get** — Passes a connection without a long wire by storing and reading named values
+  - Episodes: Ep38
+- **set group nodes to always** — Enables nodes inside a group
+  - Episodes: Ep01
+- **Set Pixel Roma node** — Transmits anything connected to it like Wi-Fi, without links; needs a name and can be colored
+  - Episodes: Ep23
+- **Settings** — Application settings
+  - Episodes: Ep01
+- **Settings / system info / add-ons tab** — Shows extra settings, system info, add-ons, and Easy Install GitHub link
+  - Episodes: Ep13
+- **Settings for sizes** — Allows replacing default size values with custom ones
+  - Episodes: Ep35
+- **settings search bar** — Search settings by word such as preview or spell
+  - Episodes: Ep01
+- **Settings size selector** — Chooses orientation and tested sizes, with more sizes addable in settings
+  - Episodes: Ep36
+- **Settings → About** — Shows installed ComfyUI version and dependency info
+  - Episodes: Ep02
+- **settings → user** — Location for sign-in option
+  - Episodes: Ep01
+- **settings → user → sign in** — Sign in for API credits
+  - Episodes: Ep05
+- **Shapes** — Crops every picture to a square or wide frame
+  - Episodes: Ep38
+- **Shapes (in Paint)** — Circles, triangles, rectangles and other shapes with fill and stroke controls
+  - Episodes: Ep11
+- **Shift key bypass (align tool)** — Temporarily ignores align tool while held
+  - Episodes: Ep16
+- **Show files button** — Reveals final trained LoRA file for download
+  - Episodes: Ep26
+- **show info** — Power Lora loader entry info command
+  - Episodes: Ep01
+- **show mini map** — Small map for navigating large workflows
+  - Episodes: Ep01
+- **Show one / show two** — Switches compare-node views to decide which image to save
+  - Episodes: Ep22
+- **Show Text node** — Displays the resulting text for inspection ; Displays the generated prompt ; Utility node — Previews generated prompt/text ; Utility node — Displays prompt/lyrics outputs
+  - Episodes: Ep21, Ep24, Ep25, Ep30, Ep31
+- **Show text node and copy button ([02:37]–[02:46])** — Shows the generated text and has a new copy button requested by viewers ([02:37]–[02:46])
+  - Episodes: Ep18
+- **Show Text Pixaroma node** — Displays text output from LoRA trigger words
+  - Episodes: Ep27
+- **Show text preview node** — Updated to allow copying content, text output support, and fixed resize problems
+  - Episodes: Ep16
+- **Shuffle / random / order list setting** — Controls list-category selection behavior
+  - Episodes: Ep28
+- **sign in / login button** — Signs into ComfyUI for API use
+  - Episodes: Ep01
+- **simple** — Scheduler used in sampler/scheduler experiment
+  - Episodes: Ep01
+- **Simple Show Text** — Smaller custom node used to preview width and height text outputs
+  - Episodes: Ep11
+- **Size selector** — Provides tested popular sizes and portrait/landscape choices
+  - Episodes: Ep37
+- **Size selector and size settings** — Changes render size and can add more sizes
+  - Episodes: Ep34
+- **Sketch Pixarroma node** — Adds annotated rectangles, circles, sketches, arrows, and prompts for editing
+  - Episodes: Ep36
+- **Skin beauty effect** — Softens/blurs skin
+  - Episodes: Ep08
+- **Skip pictures already done** — Skips images with existing results so only missing ones are processed
+  - Episodes: Ep38
+- **snap function** — Constrains sizes to multiples of 64, 32, 16 or 8
+  - Episodes: Ep17
+- **Snap to multiple** — Rounds sizes to a chosen multiple
+  - Episodes: Ep27
+- **Soft light effect node** — Adds a soft light effect
+  - Episodes: Ep08
+- **Softness setting** — Blurs the generated/original edge; minus one inherits the crop node value
+  - Episodes: Ep22
+- **Sort by input / output filter** — Filters nodes by matching input or output types
+  - Episodes: Ep09
+- **space-bar link navigation** — Hold a dragged link and press the space bar to navigate to the wanted node
+  - Episodes: Ep17
+- **Sparse attention node** — Speeds up generation inside the workflow
+  - Episodes: Ep35
+- **Speaker count** — Number of speakers, up to 10
+  - Episodes: Ep10
+- **Speaker voice inputs** — Loads one voice per speaker in the multi-speaker workflow
+  - Episodes: Ep10
+- **special loaders** — Some specific models require their own loaders
+  - Episodes: Ep01
+- **Square crop and black background** — Makes views easier for the AI model to read
+  - Episodes: Ep34
+- **square-and-arrow icon** — Click to enter a subgraph
+  - Episodes: Ep01
+- **Stable Audio 3 model list** — Model appears in the list for Stable Audio 3 after refresh
+  - Episodes: Ep19
+- **Standard cloud option** — Runs on 24 GB VRAM card
+  - Episodes: Ep06
+- **Standard ComfyUI nodes** — Default nodes shown on the left of the node search ; Image Grid ` `–` `; Save Image is implied by the shown saved workflow names ` `, ` ` ; Save Image is implied by the output-folder note ` `; Image Grid and Image Compare are used for comparison ` `–` ` ; Load Video is named in Video Tools steps ` `; Save Video is shown as the saved-video output node ` `; Load Audio is a Pixaroma node in this bundle ` ` ; VAE Decode is implied by the VAE placement guidance ` `–` `; Save Image is implied by the red save node ` ` ; No additional standard nodes are named beyond the implied loading, sampling, and saving nodes in the workflows ; Image Grid shows multiple tiles ` `–` `; Save Image has a Print resolution gear option ` `–` `; VAE Decode must use Seamless Tile's VAE ` `–` `
+  - Episodes: Ep12, Ep39, Ep40, Ep41, Ep42, Ep43, Ep44
+- **start Comfy UI (bat file)** — Starts ComfyUI
+  - Episodes: Ep01
+- **Start ComfyUI.bat** — Only launches ComfyUI; does not update
+  - Episodes: Ep01
+- **Start time / duration controls** — Selects a subsection of the reference voice
+  - Episodes: Ep10
+- **Starters / tips** — Info-note templates that set title, icon, color, and headings
+  - Episodes: Ep37
+- **steps** — K sampler parameter; how many steps photographer takes
+  - Episodes: Ep01
+- **Steps setting** — Sampling step count used as a grid axis in the final test
+  - Episodes: Ep21
+- **Stitch images** — Adds images to the right of a strip or comic
+  - Episodes: Ep38
+- **stitch node** — Stitches generated crop back onto original
+  - Episodes: Ep04
+- **Stitch node / in-paint stitch Pixel Roma (as transcribed)** — Stitches the cropped, generated portion back onto the original image
+  - Episodes: Ep22
+- **subgraphs** — Nodes containing other nodes; like Photoshop smart objects
+  - Episodes: Ep01
+- **SwarmUI** — Free interface for local models
+  - Episodes: Ep01
+- **swatches / color picker** — Selects the pad color, including an exact color choice
+  - Episodes: Ep17
+- **Switch** — Turns the Flux editing group on or off
+  - Episodes: Ep09
+- **Switch button (Resolution Picks Aroma)** — Swaps custom ratio sizes
+  - Episodes: Ep16
+- **Switch input labels ([10:02]–[10:20])** — Reads the input type, such as string, and lets the labels be renamed so cables are identifiable ([10:02]–[10:20])
+  - Episodes: Ep18
+- **switch node for width and height** — Switches between Load Image size, WH size and resolution size with A/B buttons
+  - Episodes: Ep17
+- **Switch Pix-A-Roma ([09:33]–[09:44])** — Routes one or several inputs of any type to a single output, matches the active input's format, and starts with one input that can grow to 32 ([09:21]–[09:44])
+  - Episodes: Ep18
+- **Switch source** — Flips all wires between job A and job B with one click
+  - Episodes: Ep38
+- **T Cache** — Custom node that failed to import after update at recording time
+  - Episodes: Ep01
+- **Tablet / Wacom pressure support** — Brush size/opacity respond to pressure and tilt
+  - Episodes: Ep13
+- **Tag library** — Manages text/list categories and tags
+  - Episodes: Ep28
+- **Tags button** — Opens the tag library
+  - Episodes: Ep28
+- **Task list** — Shows running cloud workflows and parallel capacity
+  - Episodes: Ep35
+- **Templates** — Browse templates ; Built-in ComfyUI workflows created by the ComfyUI team
+  - Episodes: Ep01
+- **templates → partner nodes** — Finds API/partner workflows
+  - Episodes: Ep01
+- **Text and code node** — Node where the positive prompt is set
+  - Episodes: Ep21
+- **text area widget spell check** — Settings option to underline misspelled/unknown words
+  - Episodes: Ep01
+- **Text categories** — Stores single longer prompts
+  - Episodes: Ep28
+- **Text concatenate node ([02:03]–[02:14])** — Has two fields and joins a formula and a prompt into one text ([02:03]–[02:14])
+  - Episodes: Ep18
+- **Text Encode Boogu Edit node** — Text encoding node specific to the Boogu edit model
+  - Episodes: Ep25
+- **Text encode Qwen node (as transcribed)** — Node that receives connected reference images in multi-image workflows
+  - Episodes: Ep36
+- **text encoder** — Receives the prompt from the text node
+  - Episodes: Ep17
+- **Text encoder (target workflow)** — Receives generated prompt text in Flux Klein or other workflows
+  - Episodes: Ep16
+- **text encoder node** — Receives generated prompt for image generation
+  - Episodes: Ep03
+- **Text encoders folder** — Newer destination for CLIP/text encoder models ; Folder location where Qwen 3.5 model is placed ; Location for the text encoder model
+  - Episodes: Ep02, Ep16, Ep36
+- **Text Generate node** — Gemma 4 node that writes a new, better prompt; output can be previewed and fed to text encode ; Generates the prompt with Gemma; its seed must change for a different prompt ; LLM node that generates the final prompt
+  - Episodes: Ep19, Ep20, Ep28
+- **Text generate node ([02:23]–[02:37])** — Takes the model, formula, image, or audio input and outputs text usable in other workflows ([02:23]–[02:37]; [06:21]–[06:32]; [07:31]–[07:35])
+  - Episodes: Ep18
+- **Text generate node / text generator node (as transcribed)** — Generates text/prompt from formula, text, seed, and optional image input
+  - Episodes: Ep16
+- **Text generation node** — Generates a longer prompt from a short hint and a formula
+  - Episodes: Ep24
+- **Text join** — Combines subject/style, old/new names, or captions with style words
+  - Episodes: Ep38
+- **Text Join node** — Combines formula/text with user prompt for Text Generate
+  - Episodes: Ep28
+- **Text Join nodes** — Join two, three, or four text fields with a separator
+  - Episodes: Ep27
+- **Text Join settings** — Renames labels/title and changes separator
+  - Episodes: Ep27
+- **Text node** — Sets a new base filename for renamed copies
+  - Episodes: Ep38
+- **Text overlay align buttons ([21:39]–[21:48])** — Aligns text to the bottom, to the right, and left or right for multiple lines ([21:39]–[21:48]; [22:11]–[22:28])
+  - Episodes: Ep18
+- **Text overlay coordinates and appearance settings ([21:35]–[21:39])** — Controls coordinates and how the text looks ([21:35]–[21:39])
+  - Episodes: Ep18
+- **Text overlay editor ([21:54]–[22:02])** — Opens the image to place text where wanted and save it ([21:54]–[22:02]; [23:03]–[23:17])
+  - Episodes: Ep18
+- **Text overlay node ([21:05]–[21:16])** — Overlays text over an image with basic placement controls ([21:05]–[21:39])
+  - Episodes: Ep18
+- **Text overlay text input ([22:29]–[22:36])** — Accepts text from a text node or another source to replace the text field ([22:29]–[22:36])
+  - Episodes: Ep18
+- **Text Pix Aroma (as transcribed)** — Outputs text or a string to feed into the find and replace node
+  - Episodes: Ep21
+- **text pixel aroma node (as transcribed)** — Adds text used as a prompt and as a file-name prefix
+  - Episodes: Ep17
+- **Text PixelRoma** — Previous prompt text node
+  - Episodes: Ep28
+- **Text PixRoma node ([06:14]–[06:23])** — Has new buttons for copying and pasting prompts and holds a larger editable formula ([06:14]–[06:23])
+  - Episodes: Ep18
+- **Text watermark** — Sets watermark text, corner, size, colors, and opacity
+  - Episodes: Ep38
+- **Theme** — Changes appearance
+  - Episodes: Ep01
+- **Three-dot download** — Downloads completed cloud video
+  - Episodes: Ep06
+- **tiled diffusion** — Splits image into tiles for large-image diffusion
+  - Episodes: Ep05
+- **Tiled VAE Decode Audio node** — Replacement for the standard decode node that works better with lower VRAM
+  - Episodes: Ep19
+- **toggle buttons** — Enable/disable LoRAs individually or all at once
+  - Episodes: Ep01
+- **Topaz Video AI** — Instructor's usual external tool for making videos bigger
+  - Episodes: Ep06
+- **torch options and tools** — Different torch options listed in the launcher menu
+  - Episodes: Ep17
+- **torch pack versions** — For advanced users needing specific versions for custom nodes
+  - Episodes: Ep01
+- **Transform controls (move, resize, rotate, flip, fit, reset transform)** — Positions and scales layers or painted images
+  - Episodes: Ep13
+- **Transform tool (image composer)** — Contains new blur slider
+  - Episodes: Ep16
+- **trigger words note** — Simple note for LoRA trigger words
+  - Episodes: Ep01
+- **Trigger-word storage node** — Added to store LoRA trigger words separately and edit prompts more easily
+  - Episodes: Ep24
+- **Trim to audio** — Cuts video to the audio duration
+  - Episodes: Ep06
+- **Triton** — Installed by Sage Attention setup
+  - Episodes: Ep06
+- **U-Net loader (GGUF)** — Loads GGUF diffusion model
+  - Episodes: Ep01
+- **UNet** — Main neural network in diffusion model predicting noise to remove
+  - Episodes: Ep01
+- **UNet loader GGUF** — Loads high/low GGUF diffusion models
+  - Episodes: Ep06
+- **unit loader / UNet loader (as transcribed)** — GGUF diffusion model loader
+  - Episodes: Ep01
+- **unload models button** — Unloads models before fair speed comparison
+  - Episodes: Ep01
+- **unpack subgraph** — Restores nodes from subgraph wrapper
+  - Episodes: Ep01
+- **Update ComfyUI and nodes.bat** — Updates ComfyUI and all installed custom nodes
+  - Episodes: Ep01
+- **Update ComfyUI bat file** — Updates ComfyUI to latest nodes/fixes ; Updates ComfyUI so it recognizes new models and updates the front end
+  - Episodes: Ep02, Ep23
+- **Update ComfyUI.bat** — Updates core ComfyUI code
+  - Episodes: Ep01
+- **Update Easy Installer BAT file** — Updates the easy installer itself ; Fast update script ; Bat file opened to install/update required things and dependencies
+  - Episodes: Ep02, Ep03, Ep07
+- **Update easy_install.bat** — Updates easy installer system itself
+  - Episodes: Ep01
+- **update folder** — For users with other ComfyUI versions
+  - Episodes: Ep01
+- **update_comfyui.bat** — Update only ComfyUI
+  - Episodes: Ep01
+- **update_comfyui_and_nodes.bat** — Update ComfyUI and all custom nodes
+  - Episodes: Ep01
+- **update_easy_install.bat** — Update easy install system and helper scripts
+  - Episodes: Ep01
+- **Updated image compare node** — Shows image one or image two, gives a left-to-right slider, and can save to output or copy the image directly
+  - Episodes: Ep20
+- **Upload audio file button** — Uploads the reference audio sample for voice cloning
+  - Episodes: Ep07
+- **Upload button** — Loads image/video/audio inputs into workflows
+  - Episodes: Ep06
+- **Upload button / input folder** — Loads a new model from the input folder or a saved model from the 3D output folder
+  - Episodes: Ep34
+- **Upload image ([20:41]–[20:55])** — Opens the output folder to pick an image and remembers that folder next time ([20:41]–[20:55])
+  - Episodes: Ep18
+- **Upsample triangle count** — Controls how many triangles the higher-quality workflow generates
+  - Episodes: Ep34
+- **upscale by model node** — Upscales using loaded neural-network upscaler
+  - Episodes: Ep05
+- **Upscale image** — Resizes input image before latent encoding ; Resizes images to the computed new width and height
+  - Episodes: Ep01, Ep38
+- **upscale image by** — Upscales image by numeric factor
+  - Episodes: Ep01
+- **upscale image by node** — Simple non-AI resize node
+  - Episodes: Ep05
+- **user panel / credits** — Purchase and check credits for API nodes
+  - Episodes: Ep03
+- **VAE** — Variational autoencoder; moves between pixel and latent space
+  - Episodes: Ep01
+- **VAE decode** — Converts latent to visible pixels ; Decodes latent back into pixels ; Upstream of image crop in full HD fix ; Decodes latent to image ; Supplies the generated image to image compare as image two ; Decodes the generated image in the Paint workflow ; Produces the generated cropped image that goes into the stitch node
+  - Episodes: Ep01, Ep02, Ep04, Ep11, Ep13, Ep22
+- **VAE decode ([22:43]–[22:51])** — Source of the image connected into the text overlay node ([22:43]–[22:51])
+  - Episodes: Ep18
+- **VAE decode (VAED code, as transcribed)** — Supplies the decoded image to the preview and compare nodes
+  - Episodes: Ep17
+- **VAE Decode Audio node** — Decodes audio; can stall on long durations
+  - Episodes: Ep19
+- **VAE decode node** — Node after which preview or save image normally sits, and where XY plot is used instead
+  - Episodes: Ep21
+- **VAE decode tiled** — Tiled VAE decoding for low VRAM
+  - Episodes: Ep05
+- **VAE Encode** — Encodes pixel image into latent space ; Encodes image into latent for reference latent ; Receives the built image for the edit workflow
+  - Episodes: Ep01, Ep04, Ep11
+- **VAE folder** — Destination for VAE files
+  - Episodes: Ep02
+- **VAE tiled decoding node** — Main difference in the low-VRAM workflow; helps avoid crashes
+  - Episodes: Ep24
+- **Version check node** — Shows ComfyUI and PixelRoma node versions ; Custom node — Shows ComfyUI and Pixel Roma node versions at recording ; Custom node — Checks ComfyUI and Pixel-a-Roma node versions ; Custom node — Shows ComfyUI and Pixel Roma node versions ; Shows the ComfyUI and Pixaroma nodes versions used at recording time ; Confirms matching ComfyUI and Pixaroma nodes versions ; Shows ComfyUI and Pixaroma-node versions needed for the workflows ; Shows installed ComfyUI/Pixeloma versions; works in older versions too
+  - Episodes: Ep26, Ep27, Ep28, Ep30, Ep31, Ep32, Ep33, Ep34, Ep35, Ep37, Ep38
+- **Version check Pixaroma ("Pixel Roma", as transcribed)** — New informative node showing ComfyUI version, front end, legacy versus nodes two and Pixaroma version; copy, refresh and legacy toggle buttons
+  - Episodes: Ep20
+- **Version check Pixaroma node** — Checks whether ComfyUI and Pixaroma-node versions are new enough
+  - Episodes: Ep36
+- **Version check Pixel Roma node** — Added by double-clicking the canvas and searched to show the installed ComfyUI version ; Custom node — Shows ComfyUI and Pixel Roma node versions at recording time
+  - Episodes: Ep23, Ep29
+- **Version check PixelRoma node** — Added to workflow to display the ComfyUI version
+  - Episodes: Ep25
+- **Version file** — Edited to make a new version appear in manager
+  - Episodes: Ep12
+- **version switcher** — add-ons/tools bat file to downgrade/upgrade ComfyUI version ; Downgrade or upgrade ComfyUI
+  - Episodes: Ep01
+- **Video combine node** — Preferred node for combining/saving video output
+  - Episodes: Ep06
+- **Video editor** — Generic editor for combining videos and adding effects, including in a video editor suggested at the image-generation stage
+  - Episodes: Ep15
+- **Video preview right-click menu** — Shows resolution/FPS and allows open/save/pause/resume
+  - Episodes: Ep06
+- **Video size** — Sets output size; square is shown for a post
+  - Episodes: Ep38
+- **View enable switch** — Selects which of the four views are used
+  - Episodes: Ep34
+- **View menu** — Enable/disable panels, zoom
+  - Episodes: Ep01
+- **Voice cloning node / workflow** — Clones a voice from uploaded audio and optional reference text
+  - Episodes: Ep07
+- **Voice design node** — Creates a custom voice from a written voice description instead of a preset speaker
+  - Episodes: Ep07
+- **Voice extraction node** — Extracts the voice after generation
+  - Episodes: Ep07
+- **VRAM cleanup node** — Added to some workflows to clean VRAM; can be bypassed
+  - Episodes: Ep07
+- **Wan image to video** — Dedicated node for Wan image-to-video generation
+  - Episodes: Ep06
+- **Wavefront OBJ export** — Saves the Blender arrangement as a 3D model file
+  - Episodes: Ep09
+- **WebP / JPG / PNG** — Output format choices for renaming/conversion
+  - Episodes: Ep38
+- **WH (width and height) node** — Manual width and height entry, for example a landscape ratio
+  - Episodes: Ep17
+- **Whole word option** — Restricts replacement to whole-word matches
+  - Episodes: Ep21
+- **Width and height outputs** — Feed the empty latent so generations keep the original aspect ratio
+  - Episodes: Ep22
+- **Width and height settings** — Image dimensions used as X and Y grid axes
+  - Episodes: Ep21
+- **Windows 10 long paths tool** — Enables long paths so ComfyUI can download models with long paths
+  - Episodes: Ep01
+- **Windows file name extensions** — Setting that must be enabled to rename text documents to `.py` files
+  - Episodes: Ep12
+- **Wired text input** — Accepts text from other nodes
+  - Episodes: Ep28
+- **Wood, gold and silver frames** — Frame styles requested in the prompt and planning answers
+  - Episodes: Ep12
+- **Workflow 2A ([05:38]–[05:51])** — Gemma workflow that creates a prompt from an image instead of improving a prompt ([05:38]–[05:51])
+  - Episodes: Ep18
+- **workflow 5A** — Z image turbo AIO workflow
+  - Episodes: Ep01
+- **workflow 5B** — Modular Z image turbo workflow
+  - Episodes: Ep01
+- **workflow 5C** — GGUF model workflow
+  - Episodes: Ep01
+- **workflow finish notifications** — Introduced in the opening list of new features
+  - Episodes: Ep17
+- **Workflow manager (Pixel Roma)** — Workflow UI/tool — Arrange/rename/search/add preview/note/favorites for workflows
+  - Episodes: Ep29
+- **Workflow note / note node** — Contains everything needed to run workflows; updated with icons, colors, buttons, folder suggestions, grid, help, and code view
+  - Episodes: Ep16
+- **Workflow note / round gray collapse button** — On-canvas instructions; collapse button hides the note
+  - Episodes: Ep07
+- **Workflow note for trigger words** — Stores LoRA trigger words needed in the prompt
+  - Episodes: Ep06
+- **Workflow notes** — Notes inside each workflow listing required models and nodes
+  - Episodes: Ep08
+- **Workflows folder** — Folder in the launcher and desktop Easy Installer for organizing workflows into subfolders ; Place downloaded free workflows there
+  - Episodes: Ep17, Ep25
+- **Workflows folder ([00:44]–[00:50])** — Folder reached from the workflows panel where the extracted workflows folder is placed ([00:44]–[00:50]; [00:59]–[01:08])
+  - Episodes: Ep18
+- **Workflows folder / refresh** — Place downloaded workflows in the workflows folder and refresh from the sidebar if ComfyUI was open
+  - Episodes: Ep19
+- **Workflows list** — Left-side ComfyUI list where downloaded workflows appear
+  - Episodes: Ep37
+- **workflows menu** — Menu where workflows appear and where the refresh button is used
+  - Episodes: Ep17
+- **Workflows panel** — Left-side ComfyUI list where episode 38 workflows appear
+  - Episodes: Ep38
+- **Workflows panel refresh ([01:05]–[01:08])** — Refreshes the workflow list when ComfyUI was already open ([01:05]–[01:08])
+  - Episodes: Ep18
+- **Workflows refresh button** — Makes newly copied workflows visible ; Refreshes workflows if ComfyUI was already open ; Refreshes added workflow folders in ComfyUI
+  - Episodes: Ep02, Ep04, Ep05, Ep06
+- **workflows.pixaroma.com (as transcribed)** — New workflow page with searchable episode list and zip downloads
+  - Episodes: Ep21
+- **XY plot** — Builds labeled grids with across and down cards
+  - Episodes: Ep38
+- **XY plot Pixel Roma (as transcribed)** — Creates a grid of generated images for multiple tested settings
+  - Episodes: Ep21
+- **XY plot PixelRoma node** — Plots multiple LoRA strength values in one run
+  - Episodes: Ep26
+- **YouTube** — Mentioned in the outro regarding the algorithm
+  - Episodes: Ep17
+- **YouTube header link / go to site** — Route to Discord invite
+  - Episodes: Ep02
+- **YouTube like and comment ([29:40]–[29:55])** — Closing request to leave a like and comment and thanks to subscribers ([29:40]–[29:55])
+  - Episodes: Ep18
+- **YouTube link button (note node)** — Inserts YouTube links
+  - Episodes: Ep14
+- **Z image folder** — Organized subfolder inside diffusion models
+  - Episodes: Ep02
+- **Z image workflow ([11:56]–[12:11])** — Demonstrates prompt stack and prompt pack outputs driving image generation ([11:56]–[12:11]; [13:44]–[13:47])
+  - Episodes: Ep18
+- **Z image workflow 5A** — Episode 1 image workflow used for prompt handoff
+  - Episodes: Ep03
+- **zip file / extract all** — Archive contains workflows only; extracted into workflows folder
+  - Episodes: Ep02
+- **zoom controls** — Zoom in/out without mouse wheel
+  - Episodes: Ep01
+- **“Kwen TTS node” (as transcribed)** — Main speech-generation node introduced at the start
+  - Episodes: Ep07
+- **“nodes two” (as transcribed)** — ComfyUI mode the pack does not work with; turned off in the ComfyUI menu
+  - Episodes: Ep11
+- **“X vector only” option** — Toggle tried to improve cloning speed/results
+  - Episodes: Ep07

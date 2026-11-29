@@ -1,0 +1,1478 @@
+# Model registry
+
+Models named in the evidence, deduplicated by name. Snapshot date: `2026-11-29`. Roles and notes are transcript-only unless marked `E2 OCR`. Prefer a named model for the role shown here; substitute newer models only through `upgrade_path.md`.
+
+Status: every row is `E1 transcript` unless marked otherwise. This is not an installed model list and not a live compatibility claim. See `evidence_status.md`; promote only after `E4 user-run verified`.
+
+- **"quite old and small" model**
+  - Role / use: Model used in first chapter
+  - Episodes: Ep01
+  - Notes: Described as fast, runs on smaller computers with little VRAM
+- **10 cent (as transcribed)**
+  - Role / use: Company with interesting 3D projects
+  - Episodes: Ep34
+  - Notes: License does not cover Europe, so the creator cannot use them.
+- **2x upscale model**
+  - Role / use: Example upscale model
+  - Episodes: Ep05
+  - Notes: Gives 2x with `scale by 1` [05:32]–[05:38]
+- **40-series-or-lower model**
+  - Role / use: Flux Mania model choice for older cards
+  - Episodes: Ep05
+  - Notes: Download this model for 40 series or lower [10:06]–[10:09]
+- **50-series Nvidia card model**
+  - Role / use: Flux Mania model choice for newer cards
+  - Episodes: Ep05
+  - Notes: Download this model if using 50-series Nvidia card [10:04]–[10:06]
+- **8x upscale model**
+  - Role / use: Example upscale model
+  - Episodes: Ep05
+  - Notes: Gives 8x with `scale by 1`, 4x with `0.5`, 2x with `0.25` [05:15]–[06:18]
+- **`ultrasharp` upscale model**
+  - Role / use: Example model install from Manager
+  - Episodes: Ep05
+  - Notes: Installed from Model Manager and found after refresh [04:36]–[04:48]
+- **ACE-Step ("A-Step" as transcribed)**
+  - Role / use: New text-to-music model shown in the last workflow
+  - Episodes: Ep15
+  - Notes: Described as free and "still far from Suno AI"; the music heard in the earlier examples was made with Suno AI.
+- **ACE-Step main model ("A-Step" as transcribed)**
+  - Role / use: Main diffusion model for music generation
+  - Episodes: Ep15
+  - Notes: Downloaded with "download model"; placed in a folder called A-Step (as transcribed) inside ComfyUI/models/diffusion models.
+- **AI (unnamed)**
+  - Role / use: Asked to add useful information to the new Load Image node, described as not trained for very large image sizes, and consulted about Audio React node bugs
+  - Episodes: Ep17
+  - Notes: No specific model name is stated in the transcript.
+- **AI background-removal model used by Image Composer**
+  - Role / use: Removes the background from an added image (the bunny)
+  - Episodes: Ep11
+  - Notes: Exact model name not stated; downloads the first time it is used; creator says GitHub explains what it uses and how; the command window shows the download and the button changes when it finishes.
+- **AI prompt Pixel Roma / local prompt model selections (various)**
+  - Role / use: Prompt generation
+  - Episodes: Ep31
+  - Notes: Local prompt/caption/lyrics generation via node formulas
+- **AIO / all-in-one**
+  - Role / use: Model packaging format
+  - Episodes: Ep01
+  - Notes: Great for beginners; includes needed components in one file
+- **AIO models**
+  - Role / use: All-in-one model format
+  - Episodes: Ep01
+  - Notes: Bundles main model, VAE, sometimes CLIP
+- **Anima Base**
+  - Role / use: Main anime-illustration diffusion model; described as a model for anime fans and as uncensored
+  - Episodes: Ep20
+  - Notes: Released by Circle Stone Labs (as transcribed). Goes in diffusion models; creator created an Anima folder for it. Described as similar to older SDXL models, and default Pixai sizes work well with it ([01:34]–[02:07]; [02:41]–[02:49]; [03:27]–[03:31]).
+- **API nodes**
+  - Role / use: External-service nodes
+  - Episodes: Ep01
+  - Notes: Let ComfyUI communicate with external services over internet
+- **Background-removal model**
+  - Role / use: Removes the background from an uploaded image ; Removes the background from a subject before compositing
+  - Episodes: Ep08, Ep09
+  - Notes: The exact model name is not stated; it downloads automatically the first time the workflow is used. ; Exact model name is not stated in the transcript.
+- **Background-removal model from the ComfyUI team ([24:25]–[24:37])**
+  - Role / use: Default model for removing backgrounds from an image ([24:25]–[24:37]; [25:26]–[25:35])
+  - Episodes: Ep18
+  - Notes: Described as good for everything and works even on a 6 GB VRAM card; placed in the background removal folder ([24:25]–[24:37]).
+- **Background-removal model required by the Remove Background Pixel Roma node (as transcribed)**
+  - Role / use: Produces the mask used to replace the background of a non-transparent image
+  - Episodes: Ep22
+  - Notes: Exact model name is not stated; the transcript says it is explained in more depth in episode 18.
+- **Background-removal models**
+  - Role / use: Remove backgrounds from the four input views and crop them to square with a black background
+  - Episodes: Ep34
+  - Notes: Listed in the workflow note; exact names are not stated in the transcript.
+- **Background-removal models (three named choices in UI, not transcribed by name)**
+  - Role / use: Remove backgrounds from composer layers
+  - Episodes: Ep13
+  - Notes: One small/fast but not smart, one medium, one best at around 20 seconds; first run downloads the model and shows details in the console.
+- **Beta**
+  - Role / use: Scheduler
+  - Episodes: Ep01
+  - Notes: Used with DPM++ SDE
+- **BF16 / FP16 data types (as transcribed "Bflat 16")**
+  - Role / use: Flux data type choice causing image errors if wrong
+  - Episodes: Ep02
+  - Notes: Newer PC worked with Bfloat16; older PC only with float16 [21:34]–[21:42]
+- **BF16 version (as transcribed)**
+  - Role / use: Second Z image model selected for comparison
+  - Episodes: Ep21
+  - Notes: Described as not being a Turbo model, so it needed more steps to become fully formed.
+- **Boogu / "Bubu" / "BooGoo" (as transcribed) image model**
+  - Role / use: INT8 text-to-image model
+  - Episodes: Ep25
+  - Notes: Tested first; first run 12 seconds, second 2 seconds on 24GB VRAM.
+- **Boogu edit model**
+  - Role / use: Separate INT8 model for image editing
+  - Episodes: Ep25
+  - Notes: Must be downloaded separately; the image model will not work for editing.
+- **Boogu turbo hotfix INT8 ConvRot**
+  - Role / use: Specific Boogu checkpoint used in the text-to-image workflow
+  - Episodes: Ep25
+  - Notes: ConvRot means convolution rotation, used to keep quality after quantization ([03:00]–[03:11]).
+- **Bunny mascot 3D model**
+  - Role / use: Actual custom 3D model added to 3D Builder
+  - Episodes: Ep13
+  - Notes: Creator compares it to Blender’s monkey mascot and says it was added for fun.
+- **ByteDance model**
+  - Role / use: Cheaper Nano-Banana-like API image model in template
+  - Episodes: Ep01
+  - Notes: Used in shoe/product workflow before video generation
+- **Cake style LoRA**
+  - Role / use: Small add-on LoRA trained on cake images
+  - Episodes: Ep01
+  - Notes: Requires trigger word; placed in `loras/SD15`
+- **Canny ControlNet model**
+  - Role / use: Edge-guidance ControlNet
+  - Episodes: Ep01
+  - Notes: Most popular/common; paired with Canny preprocessor
+- **Canny preprocessor**
+  - Role / use: ControlNet preprocessor
+  - Episodes: Ep01
+  - Notes: Captures edges; more accurate building shape
+- **Cartesia cloned voice**
+  - Role / use: Voice model/service used for the explainer video narration
+  - Episodes: Ep37
+  - Notes: The script is sent to Cartesia so the video speaks in the presenter’s cloned voice [16:59]–[17:04].
+- **CEA 2 / Crea 2 / Korea (as transcribed)**
+  - Role / use: Comparison text-to-image model; said to lack an edit model
+  - Episodes: Ep36
+  - Notes: Preferred by the presenter for text-to-image and able to create bigger 2K images [05:51]–[05:57]; said to be better at text-to-image while Qwen is better at editing [14:17]–[14:27].
+- **Chat GPT (as transcribed)**
+  - Role / use: External chat asked to write a desired file-prefix date format from a screenshot of the node info
+  - Episodes: Ep17
+  - Notes: Described as an option alongside reading the instructions in the info panel.
+- **Chat GPT / Gemini (as transcribed)**
+  - Role / use: External prompt-generation tools
+  - Episodes: Ep14
+  - Notes: Creator prefers them for creating prompts; not ComfyUI models.
+- **Chat GPT images 2 model (as transcribed)**
+  - Role / use: Comparison model
+  - Episodes: Ep14
+  - Notes: Used in same-prompt comparison.
+- **ChatGPT**
+  - Role / use: API text node / model family ; External prompt helper and paid API account source ; First coding AI tried for the Pixaroma nodes ; Model suggested for creating the different views; also used to explain node help text ; Good-enough alternative model for prompt creation ; Comparison service for logo/UI design and smarter results
+  - Episodes: Ep01, Ep03, Ep12, Ep34, Ep35, Ep37
+  - Notes: Used to generate prompts and describe images; also a vision model ; Used in another tab to avoid VRAM use [17:40]–[17:49] ; sign-in/user panel/credits [18:44]–[18:59] ; Used for a day or two before hitting a limit that reset in about two weeks; too long to wait for a smart coding model. ; Preferred with Nano Banana for views; help text can be pasted into it for explanation. ; Named alongside Claude and Gemini. ; Said to give cleaner logo results with fewer mistakes and to do app/website screens much better [11:56]–[12:31].
+- **ChatGPT ([02:14]–[02:19])**
+  - Role / use: Used to make the formula for the Gemma prompt workflow and to produce prompts with blank lines between them ([02:14]–[02:19]; [14:24]–[14:32])
+  - Episodes: Ep18
+  - Notes: The creator says the formula was made with ChatGPT ([02:14]–[02:19]).
+- **ChatGPT / Gemini**
+  - Role / use: External chats used to rewrite and improve prompts from screenshots
+  - Episodes: Ep09
+  - Notes: Suggested because an AI can write prompts in a form the image model understands.
+- **ChatGPT big model**
+  - Role / use: Larger OpenAI API model option
+  - Episodes: Ep01
+  - Notes: Costs about 2–8 credits depending on request and answer length
+- **ChatGPT mini**
+  - Role / use: Cheaper OpenAI API model option
+  - Episodes: Ep01
+  - Notes: Almost zero credits, but not exactly zero
+- **Checkpoint**
+  - Role / use: Main model type/filter
+  - Episodes: Ep01
+  - Notes: Main AI models; download goes to checkpoints folder
+- **Checkpoint merge**
+  - Role / use: Juggernaut model type
+  - Episodes: Ep01
+  - Notes: Main SD1.5 model mixed with other SD1.5 models
+- **Children's-drawings-style LoRA**
+  - Role / use: LoRA used in the extra-pass variant
+  - Episodes: Ep24
+  - Notes: Described as available from the PixelRoma node or Civitai.
+- **Civitai / Civitai website**
+  - Role / use: Beginner-friendly model source ; LoRA source
+  - Episodes: Ep01
+  - Notes: Organized filters, model types, base models; some countries blocked ; Filter LoRA by base model Z image turbo; login required; UK VPN needed
+- **Civitai LoRA example**
+  - Role / use: Example LoRA downloaded from Civitai
+  - Episodes: Ep27
+  - Notes: Used to show trigger-word detection and Civitai lookup.
+- **CKPT**
+  - Role / use: Older model format
+  - Episodes: Ep01
+  - Notes: Less recommended than SafeTensors
+- **Claude**
+  - Role / use: Used for complex nodes and bug fixing; creator's preferred coding model at recording time ; Used for tests with different settings included at the end of the first workflow ; Alternative for generating prompts with the formulas from the workflows archive ; External prompt helper and workflow-building assistant ; Assistant used to write scripts, operate ComfyUI, build videos, and research Remotion
+  - Episodes: Ep12, Ep34, Ep35, Ep36, Ep37
+  - Notes: Fixed a Pixaroma bug on the first try after hours of struggle; described as smarter for coding but more expensive, with limits hit very fast. ; Tests show what each setting does and what worked best for the creator. ; Mentioned as good enough for prompt creation. ; Formulas for Claude are included [04:42]–[04:47]; Claude is said to have built/tested the turbo workflow and chosen the advanced sampler [12:48]–[12:55]. ; Asked to create a short video about info nodes [15:00]–[15:10]; also asked to research Remotion and modern animation into a Claude file [18:02]–[18:11].
+- **Claude Opus 4.6 six (as transcribed)**
+  - Role / use: Smartest Claude model used with the Max subscription
+  - Episodes: Ep12
+  - Notes: Used for nearly everything with Max.
+- **Claude Sonnet**
+  - Role / use: Lower-credit option for Claude free or pro
+  - Episodes: Ep12
+  - Notes: Consumes five times fewer credits.
+- **CLIP / text encoder model**
+  - Role / use: Loaded by Load CLIP node
+  - Episodes: Ep27
+  - Notes: Download if not already present; place in `text encoders`.
+- **CLIP and VAE (Flux 2)**
+  - Role / use: Supporting models loaded alongside the diffusion model
+  - Episodes: Ep09
+  - Notes: Downloaded and placed in the same Flux 2 folder structure so the nodes auto-select them.
+- **CLIP L**
+  - Role / use: Second Flux text encoder
+  - Episodes: Ep02
+  - Notes: Strong at style and visual keywords [18:09]–[18:11] ; merged with T5 embeddings for accuracy/control [18:18]–[18:20]
+- **Clip loader GGUF**
+  - Role / use: Loads GGUF text encoder
+  - Episodes: Ep01
+  - Notes: Must use GGUF text encoder here
+- **CLIP model**
+  - Role / use: Supporting model loaded by one of the five model-loader nodes
+  - Episodes: Ep23
+  - Notes: Downloaded with the other models and selected after refreshing node definitions.
+- **Clip model for Crea 2 workflow (name not specified)**
+  - Role / use: Text encoder/clip
+  - Episodes: Ep30
+  - Notes: Used in workflow
+- **CLIP vision model**
+  - Role / use: Helps ComfyUI understand a reference image for style/content matching ; Supporting model loaded by one of the five model-loader nodes
+  - Episodes: Ep06, Ep23
+  - Notes: Goes in clip vision folder [17:53]–[17:55] ; Downloaded with the other models and selected after refreshing node definitions.
+- **Clip vision model (name not specified)**
+  - Role / use: Vision conditioning
+  - Episodes: Ep33
+  - Notes: Required for Trellis workflow
+- **CLIP vision model (Wan Scale)**
+  - Role / use: Reused from previous workflow
+  - Episodes: Ep06
+  - Notes: Goes in clip vision folder [22:11]–[22:15]
+- **ComfyUI team Krea 2 LoRA / vintage Tarot LoRA**
+  - Role / use: LoRA used in the second example
+  - Episodes: Ep24
+  - Notes: Download link added in the note; trigger word is "trigger in the style of vintage Tarot".
+- **ComfyUI-recommendations prompt model**
+  - Role / use: CLIP/text model used locally to write long JSON prompts
+  - Episodes: Ep37
+  - Notes: A model found in ComfyUI recommendations is used; smaller models will probably work too [08:17]–[08:29].
+- **Conditioning zero out**
+  - Role / use: Node replacing negative prompt
+  - Episodes: Ep01
+  - Notes: Prevents error while making conditioning contribute nothing
+- **Consistency Laura / LoRA (spoken as “consistency Laura” in the transcript)**
+  - Role / use: Helps keep subjects or scenes in place during edits
+  - Episodes: Ep36
+  - Notes: Used for style, clothes, colors, and consistency work [22:14]–[22:20]; not recommended for changing poses [22:14]–[22:16].
+- **Context (partner API node)**
+  - Role / use: Example of partner/API nodes in the new node search
+  - Episodes: Ep09
+  - Notes: Listed with Flux and Nano Banana.
+- **Control model**
+  - Role / use: ControlNet model for Wan Scale
+  - Episodes: Ep06
+  - Notes: Placed in ControlNet folder [22:29]–[22:36]
+- **ControlNet**
+  - Role / use: Model type/filter
+  - Episodes: Ep01
+  - Notes: Previously discussed model type
+- **ControlNet union model**
+  - Role / use: Z image ControlNet model patch
+  - Episodes: Ep01
+  - Notes: Combines depth, canny, pose in one model; stored in model patches folder; ~3GB
+- **Crea 2 edit LoRA (Laura as transcribed)**
+  - Role / use: Edit LoRA
+  - Episodes: Ep30
+  - Notes: Required for editing workflow; loaded at strength 1
+- **Crea 2 edit model (as transcribed)**
+  - Role / use: Intended edit model
+  - Episodes: Ep30
+  - Notes: Stated not released; workflow uses LoRA/nodes instead
+- **Crea 2 FP8 model (as transcribed)**
+  - Role / use: Diffusion/base model option
+  - Episodes: Ep30
+  - Notes: Download either INT8 or FP8; pick faster
+- **Crea 2 INT8 model (as transcribed)**
+  - Role / use: Diffusion/base model option
+  - Episodes: Ep30
+  - Notes: Download either INT8 or FP8; pick faster
+- **Create 2 (as transcribed)**
+  - Role / use: Comparison model preferred for realistic image generation
+  - Episodes: Ep37
+  - Notes: Presenter says Create 2 is still available for realistic images [23:00]–[23:03].
+- **Custom ChatGPT / experimental ChatGPT**
+  - Role / use: Specialized ComfyUI assistant
+  - Episodes: Ep01
+  - Notes: Helps answer ComfyUI/easy-install questions and diagnose screenshots
+- **Depth Anything preprocessor**
+  - Role / use: AIO preprocessor option
+  - Episodes: Ep01
+  - Notes: Used in recreated Z image ControlNet workflow
+- **Depth ControlNet model**
+  - Role / use: Depth-guidance ControlNet
+  - Episodes: Ep01
+  - Notes: Paired with depth preprocessor
+- **Diffusion models / LoRA strengths (generic)**
+  - Role / use: Suggested as things to test with same settings or different LoRA strengths
+  - Episodes: Ep21
+  - Notes: No specific diffusion model or LoRA names are stated in this segment.
+- **DPM++ SDE**
+  - Role / use: Sampler
+  - Episodes: Ep01
+  - Notes: Used in Z image turbo workflow
+- **Dual CLIP text encoders (two models)**
+  - Role / use: Two text-encoder models required by the dual clip node
+  - Episodes: Ep15
+  - Notes: Both models must be downloaded and go in the text encoders folder.
+- **DW pose**
+  - Role / use: Pose preprocessor/ControlNet option
+  - Episodes: Ep01
+  - Notes: Alternative to OpenPose
+- **DW pose preprocessor**
+  - Role / use: Pose preprocessor
+  - Episodes: Ep01
+  - Notes: Produces pose skeleton from yoga image
+- **Edit models that ComfyUI and Flux have**
+  - Role / use: Generic edit models usable for inpainting
+  - Episodes: Ep22
+  - Notes: The cropped image is described as a good size to work with most AI models used for inpainting.
+- **Ernie clip model (as transcribed)**
+  - Role / use: Text encoder component for Ernie workflow
+  - Episodes: Ep14
+  - Notes: Downloaded to text encoders folder.
+- **Ernie FP16 version (as transcribed)**
+  - Role / use: Larger GGUF/model variant tested
+  - Episodes: Ep14
+  - Notes: Double the size; creator saw no quality improvement.
+- **Ernie GGUF Q6 or Q4 version (as transcribed)**
+  - Role / use: Smaller GGUF alternatives for lower VRAM
+  - Episodes: Ep14
+  - Notes: Suggested if not enough VRAM for Q8.
+- **Ernie GGUF Q8 version (as transcribed)**
+  - Role / use: Downloaded diffusion model version used by the creator
+  - Episodes: Ep14
+  - Notes: Described as the best for the creator; selected in workflow.
+- **Ernie model / Ernie image turbo model (as transcribed)**
+  - Role / use: New image model tested in ComfyUI for text-to-image generation
+  - Episodes: Ep14
+  - Notes: Video tests quality, speed, prompt behavior, text, and resolution behavior.
+- **Ernie model for prompts (ComfyUI templates, as transcribed)**
+  - Role / use: Prompt helper/model offered in ComfyUI templates
+  - Episodes: Ep14
+  - Notes: Creator says it slows down generation for them.
+- **Ernie VAE (as transcribed)**
+  - Role / use: VAE component for Ernie workflow
+  - Episodes: Ep14
+  - Notes: Put in VAE folder; creator corrected folder label on-screen.
+- **Example Wan 2.2 LoRA with trigger word**
+  - Role / use: Eye-zoom LoRA test
+  - Episodes: Ep06
+  - Notes: Has trigger words stored in a workflow note; result zooms to the eye [13:30]–[14:25]
+- **Fal AI trained LoRA**
+  - Role / use: Generic LoRA produced by Fal AI that may be platform-only
+  - Episodes: Ep26
+  - Notes: Needs conversion for ComfyUI in some cases.
+- **Fish Audio S2**
+  - Role / use: Text-to-speech model being tested
+  - Episodes: Ep10
+  - Notes: Turns typed scripts with tags into natural-sounding speech.
+- **Fish S2 model that might work on 16 GB VRAM**
+  - Role / use: Unnamed lower-VRAM option
+  - Episodes: Ep10
+  - Notes: No model name is given in the transcript.
+- **Fish S2 Pro FP8**
+  - Role / use: Default-looking model selection in the workflow
+  - Episodes: Ep10
+  - Notes: Shown as FP8, but the dropdown initially only finds the auto-download version, causing an error.
+- **Fish S2 Pro FP8 with auto download in the name**
+  - Role / use: Model used to trigger the automatic download of the needed files
+  - Episodes: Ep10
+  - Notes: Selecting this runs successfully and downloads 11 files into the S2 Pro FP8 folder.
+- **Fish S2 Pro FP8 without auto download**
+  - Role / use: Model selected after refreshing node definitions once files are downloaded
+  - Episodes: Ep10
+  - Notes: After selecting this, no more errors occur.
+- **Flux**
+  - Role / use: Local AI image model named as an example
+  - Episodes: Ep01
+  - Notes: Named alongside Stable Diffusion and "Kwen"
+- **Flux (partner API node)**
+  - Role / use: Example of partner/API nodes in the new node search
+  - Episodes: Ep09
+  - Notes: Listed with Context and Nano Banana.
+- **Flux / Flux Dev**
+  - Role / use: Popular model family and base-model filter
+  - Episodes: Ep01
+  - Notes: Newer than SDXL; shares VAE with modular Z image workflow
+- **Flux 1 Dev model**
+  - Role / use: Base model behind Flux Mania
+  - Episodes: Ep05
+  - Notes: Mentioned as the model Flux Mania is modified from [10:24]–[10:27]
+- **Flux 2**
+  - Role / use: Model version with no Nunchaku version at recording time
+  - Episodes: Ep02
+  - Notes: Reason for showing version 1 Dev
+- **Flux 2 / Krita / Nano Banana Pro**
+  - Role / use: Edit models mentioned for more control
+  - Episodes: Ep01
+  - Notes: Future coverage; more accurate editing than ControlNet
+- **Flux 2 Klein 4B**
+  - Role / use: Text-to-image and image editing model
+  - Episodes: Ep04
+  - Notes: 4B = 4 billion parameters [01:55]–[01:58] ; fast, around 1 second on 24GB VRAM card [04:48]–[04:58]
+- **Flux 2 Klein 9B**
+  - Role / use: Text-to-image and image editing model
+  - Episodes: Ep04
+  - Notes: 9B = 9 billion parameters [05:18]–[05:22] ; smarter/better results but slower and more VRAM [02:03]–[02:10], [05:09]–[05:18] ; around 1.8 seconds on 24GB VRAM card [04:58]–[05:02] ; 9B model license not commercial, outputs usable commercially [02:19]–[02:27]
+- **Flux 2 Klein base versions**
+  - Role / use: Training/other-use versions
+  - Episodes: Ep04
+  - Notes: Not used; instructor says distilled versions were faster and better in tests [02:35]–[02:41]
+- **Flux 2 Klein distilled models**
+  - Role / use: Distilled 4B/9B versions used throughout
+  - Episodes: Ep04
+  - Notes: Work with four steps; base versions exist for training/other uses [02:33]–[02:41]
+- **Flux 2 VAE**
+  - Role / use: VAE for Flux 2 Klein workflows
+  - Episodes: Ep04
+  - Notes: Same VAE used by 4B and 9B workflows [04:11]–[04:13]
+- **Flux 2 VAE ("flux two VAE", as transcribed)**
+  - Role / use: VAE for the Lens workflow
+  - Episodes: Ep20
+  - Notes: Named as the VAE the Lens workflow uses ([13:17]–[13:21]).
+- **Flux 3**
+  - Role / use: Rumored future model discussed as a possible text-capable comparison
+  - Episodes: Ep37
+  - Notes: Presenter says rumors suggest release in a few weeks and that it may also be good with text [12:37]–[12:43].
+- **Flux 9B (as transcribed)**
+  - Role / use: Edit model reused from the episode-four image-edit workflow; described as “smarter”
+  - Episodes: Ep11
+  - Notes: Any edit model can be used instead, such as Qwen or image-to-image workflows.
+- **Flux client (as transcribed)**
+  - Role / use: Image editing model/tool used by creator ; Comparison for multiple reference images
+  - Episodes: Ep14, Ep36
+  - Notes: Named as used for image editing in ComfyUI; exact name uncertain as transcribed. ; Presenter says the Qwen six-reference result is “a little better” than this comparison model [28:40]–[28:44].
+- **Flux client (as transcribed) ([16:46]–[17:09])**
+  - Role / use: Used for a two-prompt multi-editing example that replaces a bunny with a panda and then changes the background to a bamboo forest ([16:46]–[17:09]; [17:12]–[17:24])
+  - Episodes: Ep18
+  - Notes: Transcript says “flux client”; it is used with two separate clip text encode prompts ([16:57]–[17:09]).
+- **flux client model (as transcribed)**
+  - Role / use: Model used by the workflow to edit an image
+  - Episodes: Ep17
+  - Notes: Named while the workflow was rendering.
+- **Flux edit model / Flux Klein workflow**
+  - Role / use: AI editing group used to add shadows, caps, labels, warning lights, and flower color changes
+  - Episodes: Ep08
+  - Notes: Reuses the episode 4 Flux editing workflow.
+- **Flux first version**
+  - Role / use: Comparison for folder organization
+  - Episodes: Ep04
+  - Notes: Reason given for creating separate Flux 2 folder
+- **Flux Klein**
+  - Role / use: Edit model used for the inpainting examples and the batch workflow; the one used in episode 4 ; AI render workflow used to turn a 3D model into a clean final image
+  - Episodes: Ep22, Ep34
+  - Notes: A normal Flux Klein workflow is modified by replacing Load Image with Load Images From Folder and adding in-paint crop/stitch nodes. ; Spoken as "flux cline" in some places (as transcribed); also named as a way to create the different input views.
+- **Flux Klein (also “flux client”, “flux climb”, “Cline” as transcribed)**
+  - Role / use: Main image generation and editing model across the batch workflows
+  - Episodes: Ep38
+  - Notes: “Flux Klein models” are listed in Download models [08:38]–[08:43]; the transcript varies between Flux Klein, flux client, flux climb, and Cline (as transcribed) [08:33]–[08:43], [26:08]–[26:10], [27:21]–[27:22].
+- **Flux Klein (as transcribed)**
+  - Role / use: Image model workflow used for text-to-image generation and as the target workflow receiving generated prompts
+  - Episodes: Ep16
+  - Notes: Simple text-to-image workflow like in episode four, with new nodes added [01:48]–[01:57].
+- **Flux Klein / Flux client (as transcribed)**
+  - Role / use: Image-edit workflow used with Paint node and Image Composer
+  - Episodes: Ep13
+  - Notes: Described as a one-image-edit 9B version; creator warns the canvas should stay below full HD because 2K is too large for it.
+- **Flux Klein 9B**
+  - Role / use: Main workflow model family
+  - Episodes: Ep27
+  - Notes: Used for all outpainting examples.
+- **Flux Klein 9B FP8**
+  - Role / use: Alternate model file
+  - Episodes: Ep27
+  - Notes: Download option; user selects the desired version.
+- **Flux Klein 9B INT8**
+  - Role / use: Editing and image-generation model ; Model used by presenter
+  - Episodes: Ep25, Ep27
+  - Notes: Described as a favorite for editing; faster than FP8 in the presenter's test, sometimes with better quality. ; Faster on presenter's PC.
+- **Flux Klein 9B outpaint LoRA**
+  - Role / use: Trained LoRA that enables gray-bar outpainting
+  - Episodes: Ep27
+  - Notes: Goes in `LoRA/Klein 9B`.
+- **Flux VAE**
+  - Role / use: Shared VAE used with Flux and Z image ; VAE used by Boogu and Flux workflows
+  - Episodes: Ep02, Ep25
+  - Notes: Advantage of split models: same VAE can be reused if compatible [18:33]–[18:43] ; Described as the same Flux version of VAE as the previous workflow.
+- **Flux workflows**
+  - Role / use: Example workflow folder naming by base model
+  - Episodes: Ep01
+  - Notes: - none mentioned
+- **FLUX.2 Klein 9B (episode 4 version)**
+  - Role / use: Earlier non-KV version used as the comparison baseline
+  - Episodes: Ep09
+  - Notes: The episode 4 workflow is reused as the starting point for the episode 9 workflows.
+- **FLUX.2 Klein 9B KV**
+  - Role / use: Fast reference-based image editing in ComfyUI
+  - Episodes: Ep09
+  - Notes: The KV variant caches reference images once and reuses them; it is described as an efficiency change, not a general intelligence upgrade. The model is around 9 GB.
+- **FP16**
+  - Role / use: Common Stable Diffusion format ; Model precision format
+  - Episodes: Ep01
+  - Notes: Best balance quality/VRAM; safest recommendation ; Best starting point for most users; stores knowledge efficiently, does not make model smarter
+- **FP16 AIO all-in-one**
+  - Role / use: Z image FP16 bundled checkpoint
+  - Episodes: Ep01
+  - Notes: Double FP8 size; slightly clearer/less desaturated in some tests; both good quality
+- **FP32**
+  - Role / use: Highest-precision model format
+  - Episodes: Ep01
+  - Notes: Mostly training; high memory; rare for image generation
+- **FP4 Nunchaku variants**
+  - Role / use: Chosen for RTX 50 series or newer cards
+  - Episodes: Ep02
+  - Notes: INT4 should also work on 50 series, but FP4 should be faster [16:50]–[16:55]
+- **FP8**
+  - Role / use: Lower-memory, faster format ; Lower-memory precision format
+  - Episodes: Ep01
+  - Notes: Newer GPUs; possible slight stability/detail loss ; Useful if GPU supports it; eight-bit floating point; scaled variant is calibrated
+- **FP8 / FP16 / BF16 formats**
+  - Role / use: Comparison formats discussed against INT8
+  - Episodes: Ep25
+  - Notes: INT8 said to be closer to FP16 quality, often better than FP8 and faster.
+- **FP8 scaled**
+  - Role / use: Calibrated FP8 modular variant
+  - Episodes: Ep01
+  - Notes: Compared with FP8 and GGUF; similar results; keep faster one on system
+- **FP8 scaled version of Scale Two**
+  - Role / use: Model variant chosen by the creator
+  - Episodes: Ep23
+  - Notes: Almost all versions are big; the creator went with FP8 because the Guff version found online was much slower.
+- **Gemini**
+  - Role / use: Text-output comparison mention ; Suggested as another way to get node help text explained
+  - Episodes: Ep03, Ep34
+  - Notes: QwenVL output described as similar to ChatGPT or Gemini ; Alternative to ChatGPT.
+- **Gemini 3 Pro image**
+  - Role / use: Model behind Nano Banana Pro
+  - Episodes: Ep01
+  - Notes: Actual model name shown for Nano Banana Pro
+- **Gemini “3.1” pro model (as transcribed)**
+  - Role / use: Selected model for code work
+  - Episodes: Ep12
+  - Notes: Chosen by looking for something with code or math in the name or description; may have a bigger number in the future.
+- **Gemma 3 4B / 3.5 4B variants (as transcribed)**
+  - Role / use: Prompt/caption-lyrics model
+  - Episodes: Ep31
+  - Notes: Music prompt node tested with 2B/9B/4B; 3.5 4B gave stable results; formula built around it
+- **Gemma 4**
+  - Role / use: Generates a new, better audio prompt from a simple prompt or an image
+  - Episodes: Ep19
+  - Notes: Uses a formula similar to the previous episode but creates an audio prompt instead of an image prompt; takes another ~8 GB, so more VRAM is needed to run both the audio model and Gemma 4.
+- **Gemma 4 (as transcribed)**
+  - Role / use: Prompt-generation model used with a formula to turn short prompts into model-formatted prompts ; Generates a more detailed prompt from a short idea ; Vision/prompt model ; Prompt model
+  - Episodes: Ep20, Ep21, Ep30, Ep31
+  - Notes: Discussed in episode 18; ChatGPT or Gemini can also be used; the formula was made by giving ChatGPT the model page and asking it to copy the prompting style ([04:38]–[04:52]). ; Used to expand "cute cartoon bunny" into a long prompt; changing seed and text generate produces more prompts. ; Mentioned for getting prompts from video/audio in AI prompt workflows ; Mentioned for prompts from video/audio in settings
+- **Gemma 4 / Gemma 4B ([01:21]–[01:44])**
+  - Role / use: Generates detailed prompts from short prompts, images, audio, and video ([00:02]–[00:07]; [02:46]–[02:56]; [05:44]–[05:51]; [07:20]–[07:25]; [07:51]–[07:55])
+  - Episodes: Ep18
+  - Notes: ComfyUI supports it without extra nodes; the load clip node uses a Gemma 4B model adapted by the ComfyUI team; no smaller model had been released at recording time ([01:10]–[01:14]; [01:21]–[01:34]; [03:16]–[03:22]).
+- **Gemma text encoder**
+  - Role / use: Text encoder used in LTX2 workflow
+  - Episodes: Ep06
+  - Notes: Loaded with the upscale model [33:11]–[33:15]
+- **GGUF**
+  - Role / use: Low-memory model format from language-model world ; Quantized low-memory format
+  - Episodes: Ep01
+  - Notes: Optimized for low memory; CPU/low-VRAM systems ; Best when memory very limited; GPT generated unified format (as transcribed)
+- **GGUF models**
+  - Role / use: Comparison model format and loader analogy
+  - Episodes: Ep02
+  - Notes: Nunchaku loader compared to GGUF loaders [06:29]–[06:33] ; R numbers compared to Q numbers [07:13]–[07:15] ; mentioned among formats to test [09:43]–[09:49]
+- **GGUF models ([03:16]–[03:24])**
+  - Role / use: Mentioned as models that do not work with the Gemma nodes ([03:16]–[03:24])
+  - Episodes: Ep18
+  - Notes: Stated at the time of recording ([03:16]–[03:24]).
+- **GGUF quantized models (general)**
+  - Role / use: Quantized model format for lower VRAM/smaller size
+  - Episodes: Ep03
+  - Notes: Instructor prefers GGUF in this episode [03:16]–[03:21], [08:10]–[08:16]
+- **GGUF text encoder**
+  - Role / use: Lower-memory text encoder
+  - Episodes: Ep01
+  - Notes: Replace standard CLIP loader with CLIP loader GGUF; set type Lumina 2
+- **GGUF UNet loader / unit loader (as transcribed)**
+  - Role / use: Loads GGUF diffusion model
+  - Episodes: Ep01
+  - Notes: Replaces load diffusion model in GGUF workflow
+- **GLB 3D models**
+  - Role / use: Custom 3D model input for 3D Builder
+  - Episodes: Ep13
+  - Notes: GLB files up to 50 MB; a free GLB file found online was used; GLB comes with model and textures and gives a nice preview.
+- **Google Gemini**
+  - Role / use: Free/similar alternative mentioned for Nano Banana ; Generates structured video prompts through free gems ; External prompt generator used through a Gem
+  - Episodes: Ep01, Ep35, Ep37
+  - Notes: Instructor says similar results may be possible for free ; Can be stubborn and try to generate a video unless asked clearly for only a prompt; stop and ask again if that happens. ; Can generate JSON-format prompts [06:24]–[06:37]; Flash is called smarter and “flashlight” should also work (as transcribed) [06:15]–[06:22].
+- **Google Gemini (free)**
+  - Role / use: Suggested starting point for beginners
+  - Episodes: Ep12
+  - Notes: Free tier recommended when getting started.
+- **Google Gemini / Gemini Gem**
+  - Role / use: External prompt helper for long detailed prompts
+  - Episodes: Ep36
+  - Notes: Presenter includes a link to a free Gemini Gem and formulas for Gemini [04:37]–[04:49].
+- **Google Gemini Pro subscription**
+  - Role / use: Paid tier with higher limits
+  - Episodes: Ep12
+  - Notes: About $20 per month; creator rarely hit the limit with it.
+- **GPT-5 Nano**
+  - Role / use: Paid API model used via ComfyUI node when local VRAM is insufficient
+  - Episodes: Ep03
+  - Notes: Under one credit, displayed zero but actually zero something [18:34]–[18:41] ; cost one credit by later check [19:56]–[20:05] ; first prompt about 16s [19:13]–[19:16]
+- **GPT-OSS (as transcribed)**
+  - Role / use: Clip / text encoder for the Lens workflow
+  - Episodes: Ep20
+  - Notes: Placed in the text encoders folder ([13:12]–[13:14]).
+- **Guff version (as transcribed; GGUF)**
+  - Role / use: Alternative Scale Two version found online
+  - Episodes: Ep23
+  - Notes: Much slower than FP8; with too little VRAM the workflow will be really slow or will not work.
+- **High-resolution background-removal alternative / HR model ([24:49]–[25:03])**
+  - Role / use: Alternative background-removal model that works internally at a bigger size and gives more detailed edges on bigger images ([24:38]–[24:49]; [25:37]–[25:52])
+  - Episodes: Ep18
+  - Notes: Takes more time and might need more VRAM; the node recognizes it from HR in the model name ([25:00]–[25:26]).
+- **Hugging Face**
+  - Role / use: Source of automatically downloaded preprocessor models ; Model source ; LoRA source
+  - Episodes: Ep01
+  - Notes: Download can make first run slow ; Models tab, model cards, files and versions; some need sign-in/terms/licenses ; LoRAs trained by people online can be found here
+- **Ideogram**
+  - Role / use: Mentioned as a model viewers requested
+  - Episodes: Ep24
+  - Notes: Not covered because it was free for personal use only.
+- **InfiniteTalk 1.2.1 model**
+  - Role / use: Base diffusion model for InfiniteTalk workflow
+  - Episodes: Ep06
+  - Notes: Folder named `1.2.1` `(as transcribed)` under diffusion models [25:35]–[25:42]
+- **InfiniteTalk audio encoder**
+  - Role / use: Audio encoder for InfiniteTalk
+  - Episodes: Ep06
+  - Notes: Label says Chinese but instructor says it is the right model and can do English [26:06]–[26:14]
+- **InfiniteTalk FP16 model patch**
+  - Role / use: InfiniteTalk model patch
+  - Episodes: Ep06
+  - Notes: Goes in model patches folder [26:03]–[26:05]
+- **InfiniteTalk LoRA**
+  - Role / use: LoRA used with InfiniteTalk base model
+  - Episodes: Ep06
+  - Notes: Instructor reuses a LoRA from previous workflows [25:46]–[25:57]
+- **InfiniteTalk text encoder**
+  - Role / use: Text encoder for InfiniteTalk workflow
+  - Episodes: Ep06
+  - Notes: Goes in text encoders folder [26:22]–[26:26]
+- **InfiniteTalk VAE**
+  - Role / use: VAE for InfiniteTalk workflow
+  - Episodes: Ep06
+  - Notes: Goes in VAE folder; instructor already had it [26:26]–[26:32]
+- **INT4 / IN4 (as transcribed) Nunchaku variants**
+  - Role / use: Chosen for RTX 40, 30, or older cards
+  - Episodes: Ep02
+  - Notes: Instructor uses INT4 on a 40-series card [07:28]–[07:34], [17:01]–[17:03], [18:53]–[18:56]
+- **Juggernaut ControlNet models**
+  - Role / use: SD1.5 ControlNet models
+  - Episodes: Ep01
+  - Notes: depth, canny, pose; use load ControlNet model node
+- **Juggernaut model**
+  - Role / use: Older model trained on 512-pixel images ; SD1.5 community checkpoint
+  - Episodes: Ep01
+  - Notes: Larger images treated like stitched smaller images ; Multiple versions; Reborn used earlier; checkpoint merge
+- **Juggernaut Reborn**
+  - Role / use: First ready-made workflow / checkpoint-based workflow opened ; Main model used for this chapter's image generation ; Recommended settings provided from previous workflow ; Trained mainly on 512x512 pixel images ; Specific version used
+  - Episodes: Ep01
+  - Notes: Workflow called "Juggernaut Reborn" in "getting started" folder ; Described as old but good for practice; only model installed so far ; Steps 35, CFG 7, DPM++ 2M sampler, Karras scheduler ; Larger sizes cause deformations ; Older SD1.5 model version
+- **Juggernaut text-to-image workflow**
+  - Role / use: Workflow opened for subgraph demonstration
+  - Episodes: Ep01
+  - Notes: Workflow name, not a separate model; uses Juggernaut
+- **Klein 1 image edit workflow model**
+  - Role / use: Used in the episode 4 workflow for practical image-editing examples
+  - Episodes: Ep17
+  - Notes: Models should already be present from earlier episodes; if not, download them with the Pixaroma node.
+- **Krea 2 / "Crea 2" / "Korea 2" (as transcribed) INT8**
+  - Role / use: Tested INT8 text-to-image model
+  - Episodes: Ep25
+  - Notes: Workflows covered in episode 24, here with INT8; presenter's favorite for quality.
+- **Krea 2 / "Creal 2" (as transcribed)**
+  - Role / use: Free text-to-image model used for all workflows
+  - Episodes: Ep24
+  - Notes: Not an editing model; described as the presenter's favorite of the models tested so far ([10:27]–[10:31]).
+- **Krea 2 / "create two" (as transcribed)**
+  - Role / use: Example text-to-image workflow model
+  - Episodes: Ep28
+  - Notes: Used to demonstrate prompt library and prompt enhancer.
+- **Krea 2 / Crea 2 / Korea 2 / Creality (as transcribed)**
+  - Role / use: Main model family used for LoRA training and testing
+  - Episodes: Ep26
+  - Notes: Presenter wants to create Krea 2 art styles.
+- **Krea 2 FP8**
+  - Role / use: Main downloaded checkpoint
+  - Episodes: Ep24
+  - Notes: Recommended as the right balance of quality and speed.
+- **Krea 2 FP8 model**
+  - Role / use: Model option in the workflow
+  - Episodes: Ep26
+  - Notes: Download link added for users who prefer FP8.
+- **Krea 2 GGUF**
+  - Role / use: Tried alternative checkpoint format
+  - Episodes: Ep24
+  - Notes: Described as much slower than FP8.
+- **Krea 2 INT8 model**
+  - Role / use: Model used by the presenter
+  - Episodes: Ep26
+  - Notes: Chosen because INT8 is faster on his PC.
+- **Kwen (as transcribed)**
+  - Role / use: Local AI image model named as an example ; Popular text-to-image model category example
+  - Episodes: Ep01
+  - Notes: Likely a transcription of "Qwen"; kept as transcribed ; Listed on Hugging Face text-to-image sort
+- **Kwen / Flux**
+  - Role / use: Future model topics
+  - Episodes: Ep01
+  - Notes: Mentioned as models not yet covered in series
+- **Kwen 3 VL 4B (as transcribed)**
+  - Role / use: Vision/prompt model
+  - Episodes: Ep31
+  - Notes: Example formula/model pairing for Krea workflows
+- **LaMa / “llama” remover (as transcribed)**
+  - Role / use: Large mask inpainting model for removing objects from a masked area
+  - Episodes: Ep08
+  - Notes: Transcript explains “llama” as large mask in-painting.
+- **larger / more accurate models**
+  - Role / use: Future models mentioned as better with fewer deformations
+  - Episodes: Ep01
+  - Notes: Larger, need more VRAM
+- **Larger Krea 2 variant**
+  - Role / use: Optional larger version mentioned
+  - Episodes: Ep24
+  - Notes: Presenter says there are more versions to try.
+- **Larger Qwen text encoder version**
+  - Role / use: Optional version for users with a lot of video memory
+  - Episodes: Ep24
+  - Notes: No further detail given.
+- **Lens BF16**
+  - Role / use: Microsoft image model used for generation up to 1440 pixels
+  - Episodes: Ep20
+  - Notes: Placed in diffusion models inside a Lens folder. Bigger than the Anima models and therefore needs more VRAM ([12:55]–[13:09]).
+- **Load clip / CLIP loader**
+  - Role / use: Text encoder loader
+  - Episodes: Ep01
+  - Notes: Has type option to match diffusion model
+- **Load diffusion model**
+  - Role / use: Modular model loader
+  - Episodes: Ep01
+  - Notes: Loads main diffusion model separately
+- **Load VAE**
+  - Role / use: VAE loader
+  - Episodes: Ep01
+  - Notes: Connects to VAE decode/encode
+- **LoRA / Laura (as transcribed)**
+  - Role / use: Small add-on model filter ; Add-on model
+  - Episodes: Ep01
+  - Notes: Previously discussed model type ; Adds extra training to main model; character/style/object/functional LoRAs
+- **LoRA model**
+  - Role / use: Supporting model for the Scale Two workflow
+  - Episodes: Ep23
+  - Notes: Goes in the LoRAs folder inside the 1 2.1 (as transcribed) subfolder.
+- **LoRA: character design sheets**
+  - Role / use: Civit.ai LoRA example
+  - Episodes: Ep01
+  - Notes: Base Z image turbo; used with trigger words; generates character sheets; bypass test proves influence
+- **LoRA: girl with white hair**
+  - Role / use: Instructor-created character LoRA
+  - Episodes: Ep01
+  - Notes: Saved in `models/LoRAs/Z image`; trigger word used in prompt; consistent character
+- **LoRAs**
+  - Role / use: Outpaint LoRA for expanded frames ` `–` `; optional fast model described as “without base” ` `–` ` ; MOSS speed LoRA ` `–` `; edit LoRAs are noted as existing but not usable in the shown ComfyUI release ` `–` ` ; H3 speed LoRA ` `–` `; Character Swap LoRA ` `; Head Swap LoRA ` `; sharpness LoRA ` `–` `; VFX Edit LoRA ` `; Style Transfer LoRA ` `; Regenerate-to-2K LoRA ` `–` ` ; P-H3 Image LoRA in `loras/h3` ` `; style transfer LoRA for workflow 17 ` `; H3 video model/files for the bonus ` `–` ` ; No additional LoRA is named for H3 Image in this episode; the comparison mentions the Episode 42 P-H3 LoRA but does not use it as a workflow here ` `–` `, ` ` ; No LoRAs are named in this episode
+  - Episodes: Ep39, Ep40, Ep41, Ep42, Ep43, Ep44
+  - Notes: -
+- **LTX distilled model**
+  - Role / use: Possible reason for variable LTX results
+  - Episodes: Ep06
+  - Notes: Instructor says results may be influenced because it is distilled [35:54]–[35:59]
+- **LTX2**
+  - Role / use: Search example in Discord
+  - Episodes: Ep01
+  - Notes: Used as example for Discord search
+- **LTX2 / LTX version 2 checkpoint**
+  - Role / use: Main model for LTX2 workflows
+  - Episodes: Ep06
+  - Notes: Goes in checkpoints/LTX2, not diffusion models [31:34]–[32:57]
+- **LTX2 audio text encoder**
+  - Role / use: Model loaded for audio text encoding
+  - Episodes: Ep06
+  - Notes: Same LTX model is loaded here [33:04]–[33:11]
+- **LTX2 audio VAE encoder**
+  - Role / use: Model loaded for audio VAE encoding
+  - Episodes: Ep06
+  - Notes: Same LTX model is loaded here [33:04]–[33:09]
+- **LTX2 latent upscale model**
+  - Role / use: Latent upscaler used by LTX2 workflow
+  - Episodes: Ep06
+  - Notes: Goes in latent upscale models folder, not VAE folder [32:19]–[32:33]
+- **LTX2 text encoder**
+  - Role / use: Text encoder for LTX2
+  - Episodes: Ep06
+  - Notes: Goes in text encoders folder [32:02]–[32:07]
+- **Lumina 2**
+  - Role / use: Z image CLIP/text-encoder type
+  - Episodes: Ep01
+  - Notes: Newer/clearer prompt understanding, “light at end of tunnel” explanation
+- **Matting background-removal alternative ([24:49]–[25:03])**
+  - Role / use: Alternative background-removal model that left the ground and only removed the background in the test image ([25:59]–[26:08])
+  - Episodes: Ep18
+  - Notes: Might need more VRAM; the node recognizes it from “matting” in the model name ([25:00]–[25:26]).
+- **Ming image version 0.1**
+  - Role / use: Free main diffusion model for visual design, text-heavy graphics, and editing
+  - Episodes: Ep37
+  - Notes: Under 6 GB [02:49]–[02:54]; downloaded into a Ming folder inside the diffusion models folder [02:54]–[02:59].
+- **Ming large text encoder**
+  - Role / use: Text encoder needed by Ming; presenter says it is probably why Ming is good with text
+  - Episodes: Ep37
+  - Notes: Described as large; image editing may need around 12 GB VRAM [03:02]–[03:10].
+- **Ming VAE**
+  - Role / use: VAE required by the workflows
+  - Episodes: Ep37
+  - Notes: Listed as the last required model [03:10]–[03:12].
+- **MiniMax FastH3**
+  - Role / use: Faster local MiniMax H3 video generation from text or images
+  - Episodes: Ep35
+  - Notes: Main model; called fast H3 in the transcript; uses eight steps in the K sampler.
+- **MiniMax H3**
+  - Role / use: Parent model family named by the MiniMax H3 node and the video titles
+  - Episodes: Ep35
+  - Notes: FastH3 is described as a faster version of it.
+- **MiniMax H3 (MiniMax H3 as transcribed)**
+  - Role / use: Video generation model
+  - Episodes: Ep29, Ep32
+  - Notes: Main model for text-to-video, image-to-video, last-frame/reference workflows ; Base model being accelerated
+- **MiniMax H3 pruned INT8 first-last-frame to video model (as transcribed)**
+  - Role / use: Recommended first/last-frame video diffusion model
+  - Episodes: Ep29
+  - Notes: Recommended for all users; selected in downloaded workflow
+- **MiniMax H3 pruned INT8 reference-to-video model (as transcribed)**
+  - Role / use: Reference-to-video diffusion model
+  - Episodes: Ep29
+  - Notes: Recommended reference version; used for reference workflows
+- **MiniMax H3 speed LoRA (Laura as transcribed)**
+  - Role / use: Speed LoRA
+  - Episodes: Ep32
+  - Notes: Reduces steps from 20 to 4 or 8
+- **MiniMax H3 text encoder (not named explicitly)**
+  - Role / use: Text encoder for MiniMax workflows
+  - Episodes: Ep29
+  - Notes: Downloaded and used by MiniMax workflows
+- **Minimax model (Min Max as transcribed)**
+  - Role / use: Target video model for prompts
+  - Episodes: Ep30
+  - Notes: Prompt generator designed with Min Max in mind; free VRAM recommended before Minimax workflow
+- **MiniMax Music 3 (Min Max music as transcribed)**
+  - Role / use: Music generation model
+  - Episodes: Ep31
+  - Notes: Main music generation workflow/model family
+- **MiniMax Music 3 diffusion model (small, FP16 alternative mentioned)**
+  - Role / use: Music diffusion model
+  - Episodes: Ep31
+  - Notes: Small diffusion model; FP16 alternative available; INT8 preferred when available
+- **MiniMax Music 3 text encoder (larger, unnamed)**
+  - Role / use: Text encoder
+  - Episodes: Ep31
+  - Notes: Larger; cannot generate prompts; not connectable to AI prompt nodes
+- **model / checkpoint**
+  - Role / use: Terminology: model and checkpoint usually mean the same thing
+  - Episodes: Ep01
+  - Notes: Full analogy follows in next chapter
+- **Model that can see pictures**
+  - Role / use: Vision model used for captions, AI names, product edit scenes, yes/no sorting, and category sorting
+  - Episodes: Ep38
+  - Notes: Listed in Download models [28:03]–[28:08]; captioning/renaming reuse the same seeing model [28:52]–[28:54]; sorting also uses the same seeing model and runs locally [32:39]–[32:42].
+- **Nanchaku / Nunchaku (as transcribed) models**
+  - Role / use: Episode 2 image workflows mentioned as compatible with QwenVL prompts
+  - Episodes: Ep03
+  - Notes: "Nanchaku ones from episode 2" (as transcribed)
+- **Nano Banana**
+  - Role / use: Cheaper image-editing API model ; Comparison model mentioned for multiple-image editing ; Used in Google Flow to generate training images ; Model suggested for creating the different views ; Comparison model for prompt intelligence ; Comparison model for design intelligence and interface generation
+  - Episodes: Ep01, Ep25, Ep26, Ep34, Ep36, Ep37
+  - Notes: Costs 8 credits; accepts images; cheaper alternative mentioned as similar to Google Gemini ; Said to be better than Flux Klein for multiple images. ; Used to generate consistent style images and other poses for a character. ; Preferred together with ChatGPT because it is described as smarter. ; Presenter says Qwen is smart but “not as smart as Nano Banana” and still makes mistakes [05:25]–[05:30]. ; Said to do app/website screens much better than Ming [12:24]–[12:31].
+- **Nano banana (as transcribed)**
+  - Role / use: Comparison point for image generation quality
+  - Episodes: Ep13
+  - Notes: Creator says Flux client (as transcribed) is “not the smartest model like Nano banana (as transcribed)” and suggests generating a few times.
+- **Nano Banana / Nano Banana 2**
+  - Role / use: Partner API node and quality comparison
+  - Episodes: Ep09
+  - Notes: Listed among partner nodes; the result is described as possibly not as good as Nano Banana 2.
+- **Nano Banana 2**
+  - Role / use: Used to create example realistic results from Qwen-generated prompts; also used with Adobe Illustrator to create SVG vector icons
+  - Episodes: Ep16
+  - Notes: Described as able to create more realistic results than Flux Klein [10:57]–[11:06].
+- **Nano Banana 2 (as transcribed)**
+  - Role / use: Comparison/paid tool model
+  - Episodes: Ep14
+  - Notes: Used in prompt comparison; paid in ComfyUI but free in Google flow (as transcribed).
+- **Nano Banana Pro**
+  - Role / use: More powerful image-editing API model ; Paid API upscale model
+  - Episodes: Ep01, Ep05
+  - Notes: Costs 28 credits at 1K/2K-class settings, 51 credits at 4K; understands prompts/images better; model is Gemini 3 Pro image ; About 51 credits/run, 4K output [14:31]–[14:37] ; good quality but expensive [17:35]–[17:37]
+- **Normal Z image model (non-Nunchaku)**
+  - Role / use: Cannot be used with Nunchaku loader
+  - Episodes: Ep02
+  - Notes: Must be converted specifically to Nunchaku INT4/FP4 [10:04]–[10:09]
+- **Notes**
+  - Role / use: License restricts paid work to companies below `5 million dollars` yearly revenue ` `–` `; Run Times gives per-card timing ` `–` ` ; Use the SFT model file, not the base files made for LoRA training ` `–` `; Apache 2.0 permits paid work ` `–` ` ; H3 speed LoRA reduces steps from twenty to four ` `; Regenerate-to-2K LoRA is `8.8 GB` ` ` ; MiniMax H3 license applies, including country restrictions ` `–` `; P-H3-specific text encoder and VAE are different from Episode 41 files ` `–` ` ; H3 Image has its own license separate from H3 video and may require asking MiniMax, especially in Europe ` `–` `; FIBO 2 is free for personal/non-commercial use only and needs a Bria license for commercial work ` `–` ` ; Krea 2 and FLUX 3 Klein have paid-work limits ` `–` `, ` `; Z-Image Turbo license allows any use ` `; FLUX 2 Klein is non-commercial ` `; FLUX 3 Klein requires Hugging Face approval ` `–` `
+  - Episodes: Ep39, Ep40, Ep41, Ep42, Ep43, Ep44
+  - Notes: -
+- **Nunchaku Flux Mania model**
+  - Role / use: Diffusion upscale model in workflow 4
+  - Episodes: Ep05
+  - Notes: Modified Flux 1 Dev model [10:24]–[10:27]
+- **Nunchaku Flux model / Flux 1 Dev**
+  - Role / use: Flux workflow model shown because no Nunchaku Flux 2 existed yet
+  - Episodes: Ep02
+  - Notes: Flux 2 existed but no Nunchaku version at recording [16:05]–[16:13] ; INT4 selected [18:53]–[18:56] ; 7–8s/image [19:52]–[20:00] ; second fastest [21:12]–[21:14]
+- **Nunchaku models (general)**
+  - Role / use: Special models that only work with Nunchaku node ; 4-bit optimized, less VRAM, faster, good quality
+  - Episodes: Ep02
+  - Notes: "new chak models" (as transcribed) in outro ; compressed-video vs RAW analogy [00:31]–[00:38] ; Nunchaku loads only INT4 and FP4 types [06:33]–[06:36]
+- **Nunchaku Qwen image model**
+  - Role / use: Qwen image converted for Nunchaku
+  - Episodes: Ep02
+  - Notes: Uses Nunchaku Qwen image loader [11:29]–[11:34] ; "quenantint 4" (as transcribed) selected [14:13]–[14:15] ; eight-step version selected [14:18]–[14:21] ; slowest in speed ranking [21:12]–[21:19]
+- **Nunchaku Z image model**
+  - Role / use: Main test model with Nunchaku Z image loader
+  - Episodes: Ep02
+  - Notes: Downloaded largest INT4 R256 because card can handle it [07:38]–[07:44] ; first run slower, later <4s [08:36]–[08:57] ; fastest workflow in episode [21:12]–[21:14] ; better realism than Qwen [14:53]–[14:56]
+- **OBJ 3D models**
+  - Role / use: Custom 3D model input for 3D Builder
+  - Episodes: Ep13
+  - Notes: OBJ files up to 50 MB; materials are not included by default, so MTL and image textures must be selected too.
+- **Official paid workflow models**
+  - Role / use: Other paid API models tested
+  - Episodes: Ep05
+  - Notes: Instructor says most are not worth it because they do similar upscales to free models [17:49]–[17:53]
+- **OpenAI API models**
+  - Role / use: Text generation through ComfyUI API nodes
+  - Episodes: Ep01
+  - Notes: Available through ChatGPT node; credit cost depends on model and answer length
+- **OpenPose ControlNet model**
+  - Role / use: Pose-guidance ControlNet
+  - Episodes: Ep01
+  - Notes: Used for pose image/skeleton control
+- **Other MiniMax models**
+  - Role / use: Supporting models needed by the workflows besides FastH3
+  - Episodes: Ep35
+  - Notes: Already present if MiniMax was used before.
+- **Paid models**
+  - Role / use: Comparison for tag handling and speed
+  - Episodes: Ep10
+  - Notes: Tag handling problems also happened with paid models; paid platforms can generate 2 minutes of audio in the time this setup takes for short clips.
+- **Pixal3D / Pixel3D (as transcribed)**
+  - Role / use: Image-to-3D model/tool
+  - Episodes: Ep33
+  - Notes: Second workflow family mentioned
+- **Pixal3D multiview**
+  - Role / use: Generates more accurate 3D models conditioned on multiple image views
+  - Episodes: Ep34
+  - Notes: Described as a different model specialized in multiview; first builds a lower-quality 3D blob, then refines shapes in stages two and three before final geometry.
+- **Pixaroma bunny 26 LoRA**
+  - Role / use: Cartoon bunny character LoRA
+  - Episodes: Ep26
+  - Notes: Trained from 17 bunny images used in previous YouTube covers.
+- **Pixer girl / Pixar girl (as transcribed) character LoRA**
+  - Role / use: Trained character LoRA
+  - Episodes: Ep26
+  - Notes: Used 16 images with varied poses and outfits to isolate the face as the pattern.
+- **Poussin LoRA `(as transcribed)`**
+  - Role / use: Improves and controls video generation
+  - Episodes: Ep06
+  - Notes: Name uncertain from transcription [17:08]–[17:14]
+- **Primary model(s)**
+  - Role / use: Flux 3 Klein generation/edit model ` `–` ` ; MOSS Image text-to-image model from OpenMOSS ` `–` ` ; MiniMax H3 video model with sound ` `–` ` ; P-H3 Image, Pruna's image-model conversion of MiniMax H3 using one LoRA ` `–` ` ; MiniMax H3 Image, MiniMax's own image model, described as slightly better than the Episode 42 P-H3 LoRA and capable of 4K output ` `–` `; FIBO 2 by Bria AI, trained on long structured JSON descriptions ` `–` ` ; Krea 2 ` `, Z-Image Turbo ` `, FLUX 2 Klein ` `, FLUX 3 Klein ` `
+  - Episodes: Ep39, Ep40, Ep41, Ep42, Ep43, Ep44
+  - Notes: -
+- **Q2 / Q4 / Q6 / Q8**
+  - Role / use: GGUF quantization levels
+  - Episodes: Ep01
+  - Notes: Lower Q = smaller/faster/limited hardware, lower quality
+- **Quad GPT (as transcribed)**
+  - Role / use: Research project described as closer to the desired good-topology 3D generation
+  - Episodes: Ep34
+  - Notes: No code released yet, so it could not be tested; previews look close to what is wanted.
+- **Quenedit (as transcribed)**
+  - Role / use: One of the models suggested for creating the different views
+  - Episodes: Ep34
+  - Notes: Exact spelling is uncertain from the transcript.
+- **Quest Paint 26 / Quest Paint 2 6 (as transcribed) style LoRA**
+  - Role / use: Trained digital-painting style LoRA
+  - Episodes: Ep26
+  - Notes: Trigger word includes the year 26; style LoRA was shared.
+- **Qwen**
+  - Role / use: Alternative edit model mentioned as usable in place of the episode-four workflow model
+  - Episodes: Ep11
+  - Notes: Named only as an option; not demonstrated.
+- **Qwen / Kwen FP4**
+  - Role / use: Alternate text encoder version for RTX 50 series
+  - Episodes: Ep28
+  - Notes: Suggested for RTX 50-series cards.
+- **Qwen / Kwen FP8**
+  - Role / use: Alternate text encoder version
+  - Episodes: Ep28
+  - Notes: Can be tried for speed comparison.
+- **Qwen / Kwen image model (as transcribed)**
+  - Role / use: Slower image generation model used in comparison
+  - Episodes: Ep03
+  - Notes: Described as not best for realism, more for illustrations [19:30]–[19:37]
+- **Qwen / Kwen INT8**
+  - Role / use: Text encoder version used by presenter
+  - Episodes: Ep28
+  - Notes: Faster on presenter's PC.
+- **Qwen / Kwen text encoder**
+  - Role / use: LLM/text encoder used by Text Generate
+  - Episodes: Ep28
+  - Notes: Presenter says it does not refuse prompts like the default model.
+- **Qwen / “Kwen” (as transcribed)**
+  - Role / use: Comparison model for hands and text quality
+  - Episodes: Ep09
+  - Notes: Said to do better hands and text but to struggle with realism.
+- **Qwen 3 4B text encoder**
+  - Role / use: Text encoder for 4B workflow
+  - Episodes: Ep04
+  - Notes: Used with Flux 2 Klein 4B [02:45]–[02:51]
+- **Qwen 3 8B text encoder**
+  - Role / use: Text encoder for 9B workflow
+  - Episodes: Ep04
+  - Notes: 8 billion parameters; chosen for 9B workflow [02:51]–[02:55], [05:51]–[05:58] ; contributes to more accurate results [05:18]–[05:26]
+- **Qwen 3.5**
+  - Role / use: Vision language LLM used to generate prompts/full text responses from images or prompts in ComfyUI
+  - Episodes: Ep16
+  - Notes: Loaded through a clip-style node even though it is actually a vision language LLM; placed in the text encoders folder [04:53]–[05:09].
+- **Qwen edit (as transcribed)**
+  - Role / use: Referenced as a type of Qwen model
+  - Episodes: Ep16
+  - Notes: Mentioned as an example of different Qwen model types [08:16]–[08:26].
+- **Qwen Edit / Queen Edit (as transcribed)**
+  - Role / use: Alternative edit model for better hands
+  - Episodes: Ep04
+  - Notes: Handles hands better but slower [17:03]–[17:10] ; sometimes reduces realism [21:03]–[21:07]
+- **Qwen Image 2.1 (spoken as “Quen Image 2.1” in the transcript)**
+  - Role / use: Main diffusion model for generation and editing
+  - Episodes: Ep36
+  - Notes: Presenter uses an int8 version [01:41]–[01:47]; main model goes into the diffusion model folder, ideally in a Qwen folder [02:23]–[02:31].
+- **Qwen image 2512**
+  - Role / use: Newer Qwen image version, not Nunchaku at recording time
+  - Episodes: Ep02
+  - Notes: Probably to be checked in future episodes
+- **Qwen image model (as transcribed)**
+  - Role / use: Referenced as a type of Qwen model and as the model that originally generated the bunny example months back
+  - Episodes: Ep16
+  - Notes: Mentioned to distinguish Qwen model types; same model family likely gives more similar results [09:28]–[09:34].
+- **Qwen image text encoder**
+  - Role / use: Different text encoder/type for Qwen workflow
+  - Episodes: Ep02
+  - Notes: CLIP node type "luminina 2" (as transcribed) for Z image vs type "Image" (as transcribed) for Qwen [11:47]–[11:53] ; small version chosen because another was quite big [13:20]–[13:26] ; page says clip but folder changed [13:26]–[13:43]
+- **Qwen image VAE**
+  - Role / use: Qwen-specific VAE ; VAE used by the workflow
+  - Episodes: Ep02, Ep24
+  - Notes: Download and save in `models/VAE` ; wrong VAE listed as a potential error source [21:47]–[21:53] ; Placed in the VAE folder.
+- **Qwen model**
+  - Role / use: Mentioned in Sage Attention troubleshooting
+  - Episodes: Ep06
+  - Notes: Some users get black image generation with Sage Attention; use normal ComfyUI start if this happens [03:29]–[03:39]
+- **Qwen model (clip / text encoder)**
+  - Role / use: Text encoder for the Anima workflow
+  - Episodes: Ep20
+  - Notes: Placed in the text encoders folder ([01:44]–[01:48]).
+- **Qwen text encoder**
+  - Role / use: Text encoder used for prompt enhancement and image-to-prompt
+  - Episodes: Ep25
+  - Notes: Used as the "brain" in Text Generate; sometimes failed to generate prompts ([19:02]–[19:07]).
+- **Qwen text encoder (specific filename not stated)**
+  - Role / use: Text encoding for prompts and local prompt generation
+  - Episodes: Ep36
+  - Notes: Downloaded into the text encoders folder [02:34]–[02:39]; also used by the AI prompt Pixaroma node to generate long prompts [08:49]–[08:56].
+- **Qwen text encoder model**
+  - Role / use: Required text encoder for Krea 2
+  - Episodes: Ep24
+  - Notes: Placed in the text encoders folder.
+- **Qwen VAE**
+  - Role / use: VAE for the Anima workflow
+  - Episodes: Ep20
+  - Notes: Placed in the VAE folder ([01:51]–[01:54]).
+- **Qwen VAE (specific filename not stated)**
+  - Role / use: VAE for the workflow
+  - Episodes: Ep36
+  - Notes: Downloaded with the other required models before refreshing node definitions [02:36]–[02:49].
+- **Qwen VL**
+  - Role / use: Used through a node or chat to write detailed image prompts from screenshots
+  - Episodes: Ep09
+  - Notes: Named alongside ChatGPT and Gemini as prompt-writing options.
+- **Qwen VL3**
+  - Role / use: Vision-language model turning images/text into prompts/descriptions
+  - Episodes: Ep03
+  - Notes: Main subject of episode ; takes image(s), optional text, outputs text
+- **Qwen/Kwen image diff synth ControlNet (as transcribed)**
+  - Role / use: Z image ControlNet apply node/model family
+  - Episodes: Ep01
+  - Notes: Search “Qwen image” as one word; strength set to 0.8
+- **Qwen3-TTS / “Kwen TTS” (as transcribed)**
+  - Role / use: Main TTS model family and node shown for custom voices, voice design, voice cloning, saved voices, and dialogue
+  - Episodes: Ep07
+  - Notes: Title names Qwen3-TTS; transcript says “Kwen TTS node” and later “Quan TTS folder” (as transcribed).
+- **Qwen3-TTS 0.6B**
+  - Role / use: Faster TTS model choice
+  - Episodes: Ep07
+  - Notes: Described as faster but lower quality.
+- **Qwen3-TTS 1.7B**
+  - Role / use: Higher-quality TTS model choice
+  - Episodes: Ep07
+  - Notes: Described as better quality.
+- **QwenVL 2B safetensors / normal model**
+  - Role / use: First tested model; auto-downloaded by non-GGUF node
+  - Episodes: Ep03
+  - Notes: 2B = 2 billion parameters [02:16]–[02:23] ; safetensors file over 4GB [06:49]–[06:57] ; around 6s after download/load [04:43]–[04:50]
+- **QwenVL 4B GGUF F16**
+  - Role / use: Largest GGUF option
+  - Episodes: Ep03
+  - Notes: F16 is biggest; Q8 medium; Q4 smaller [06:09]–[06:15] ; default in one workflow caused slow run before switching to Q8 [11:28]–[11:40]
+- **QwenVL 4B GGUF Q4**
+  - Role / use: Small quantized GGUF model
+  - Episodes: Ep03
+  - Notes: Just over 2GB ; smarter and smaller than normal model, loads faster [07:02]–[07:12]
+- **QwenVL 4B GGUF Q8**
+  - Role / use: Medium quantized GGUF model used by instructor
+  - Episodes: Ep03
+  - Notes: Over 4GB [07:23]–[07:25] ; better results than Q4 but a little slower [07:26]–[07:33] ; about three times faster than safetensors model in test [08:01]–[08:15]
+- **QwenVL instruct model**
+  - Role / use: Model type used for clear prompts/descriptions
+  - Episodes: Ep03
+  - Notes: Chosen over thinking for this episode
+- **QwenVL thinking model**
+  - Role / use: Model type for slower/deeper reasoning and complex analysis
+  - Episodes: Ep03
+  - Notes: Not used in main examples
+- **R-number variants (R32, R128, R256)**
+  - Role / use: Nunchaku model size/quality variants
+  - Episodes: Ep02
+  - Notes: Higher R number = better quality, more VRAM ; like GGUF Q numbers [07:13]–[07:15] ; instructor chose Z image R256 [07:38]–[07:42]
+- **Recraft model**
+  - Role / use: Paid API creative upscale model
+  - Episodes: Ep05
+  - Notes: More creative; used when wanting something more creative [15:56]–[16:07], [17:41]–[17:44]
+- **Remove background model (name not specified)**
+  - Role / use: Background removal
+  - Episodes: Ep33
+  - Notes: Helps model see object clearly
+- **Replacement CLIP / text encoder model**
+  - Role / use: Text encoder that does not refuse some prompts
+  - Episodes: Ep28
+  - Notes: Presenter replaced the default CLIP model.
+- **SafeTensors**
+  - Role / use: Model file format
+  - Episodes: Ep01
+  - Notes: Safe/efficient; recommended over CKPT
+- **SAM 3**
+  - Role / use: Prompt-based segmentation for selecting specific objects to remove or isolate
+  - Episodes: Ep08
+  - Notes: Described as created by Facebook or Meta; saved in the SAM 3 folder on first run.
+- **Scale Two video model ("Scail 2" in the video title; "Scale Two" as transcribed)**
+  - Role / use: Takes the motion from one video and applies it to a character image
+  - Episodes: Ep23
+  - Notes: Described as a "1 2.1 version model (as transcribed)" with more than 16 GB; probably needs around 16 GB of VRAM; creator has 24 GB and it runs without problems.
+- **SD 1.5**
+  - Role / use: Base model
+  - Episodes: Ep01
+  - Notes: First workflow used SD1.5; older/newer comparison
+- **SD 1.5 ControlNet**
+  - Role / use: Base-model-specific ControlNet type
+  - Episodes: Ep01
+  - Notes: Only works with SD1.5 base models
+- **SD mat model**
+  - Role / use: Helps preserve transparency for glass, ice, or other see-through objects
+  - Episodes: Ep08
+  - Notes: The first run downloads the model; transcript says there are two models to try.
+- **SDXL**
+  - Role / use: Base model
+  - Episodes: Ep01
+  - Notes: Newer than SD1.5; older than Flux
+- **SDXL ControlNet**
+  - Role / use: Base-model-specific ControlNet type
+  - Episodes: Ep01
+  - Notes: Needed when using SDXL
+- **SDXL LoRA**
+  - Role / use: LoRA architecture example
+  - Episodes: Ep01
+  - Notes: Must be paired with SDXL base model
+- **SDXL workflows**
+  - Role / use: Example workflow folder naming by base model
+  - Episodes: Ep01
+  - Notes: - none mentioned
+- **SeedVR2 3B model**
+  - Role / use: SeedVR2 model variant
+  - Episodes: Ep05
+  - Notes: Gave less-sharp results [18:30]–[18:32]
+- **SeedVR2 custom node / model pack**
+  - Role / use: Custom node pack and upscaler workflow
+  - Episodes: Ep05
+  - Notes: Installed by easy installer update [00:34]–[00:41] ; includes model load, VAE load, and upscale nodes [11:39]–[11:45]
+- **SeedVR2 model list**
+  - Role / use: Selectable models for VRAM levels
+  - Episodes: Ep05
+  - Notes: Bigger or smaller model depending on VRAM [11:51]–[11:53] ; models auto-download first time [11:57]–[12:01]
+- **SeedVR2 VAE**
+  - Role / use: VAE required by SeedVR2
+  - Episodes: Ep06
+  - Notes: Downloaded automatically [38:05]–[38:09]
+- **SeedVR2 video model**
+  - Role / use: Video upscaler model
+  - Episodes: Ep06
+  - Notes: Multiple sizes listed; auto-downloads selected model on first use [37:39]–[38:05]
+- **Shape VAE file (name not specified)**
+  - Role / use: VAE
+  - Episodes: Ep33
+  - Notes: One of two VAE files for Trellis workflow
+- **Small background-removal model**
+  - Role / use: Removes backgrounds from every image in a folder
+  - Episodes: Ep38
+  - Notes: One small model listed in Download models [05:37]–[05:42].
+- **Small writer model**
+  - Role / use: Turns short ideas into full prompts and splits stories into scenes
+  - Episodes: Ep38
+  - Notes: Found with Flux Klein in Download models [16:31]–[16:35]; the storyboard workflow reuses the same writer model as the ideas workflow [17:07]–[17:11].
+- **Stable Audio 3 (medium)**
+  - Role / use: Generates music (instrumentals) and sound effects from text
+  - Episodes: Ep19
+  - Notes: Around 8 GB in size; download into the checkpoints folder; can be organized in a folder called "stable audio 3".
+- **Stable Diffusion**
+  - Role / use: Local AI image model named as an example ; Teased for next chapter: generate an image from text ; Example of latent-space diffusion model that runs on consumer GPUs
+  - Episodes: Ep01
+  - Notes: "such as Stable Diffusion, Flux, Kwen, and many others" ; "build a bigger workflow that uses stable diffusion to generate an image from text" ; Latent space makes generation faster and less memory/compute heavy
+- **Stable Diffusion (text-to-image)**
+  - Role / use: Used in next chapter to generate image from text
+  - Episodes: Ep01
+  - Notes: "build a bigger workflow that uses stable diffusion to generate an image from text"
+- **Stable Diffusion 1.5 / SD15**
+  - Role / use: Model base for the checkpoint used in first workflow
+  - Episodes: Ep01
+  - Notes: Placed inside a created SD15 subfolder in checkpoints
+- **Stable Diffusion 1.5 LoRA**
+  - Role / use: LoRA architecture example
+  - Episodes: Ep01
+  - Notes: Must be paired with SD1.5 base model
+- **Suno AI**
+  - Role / use: Text-to-music comparison; source of the example music
+  - Episodes: Ep15
+  - Notes: Used as the benchmark against ACE-Step; the same prompt and lyrics were compared in Suno AI.
+- **Support models**
+  - Role / use: Z-Image Turbo realism pass ` `–` `; BFL prompt upsampler ` `–` `; text encoder and VAE ` `–` ` ; Text encoder, small Flux 2 VAE, upscale model ` `–` `, ` `–` ` ; Flux Klein ` `; text encoder, video VAE, sound VAE ` `–` `; upscale model ` `; pose models/Control Net ` `; H3 latent upscale model ` `–` ` ; P-H3-specific text encoder and VAE ` `–` `; prompt upsampler for workflow 2 ` `; H3 video files from Episode 41 for workflow 18 ` `–` ` ; MiniMax prompt expander ` `; FIBO 2 JSON helper text encoder ` `–` `, ` `–` `; FLUX 2 VAE reused for FIBO 2 ` ` ; Krea 2 text encoder reused by AI Prompt Pixaroma ` `–` `; Seamless Material uses no model ` `
+  - Episodes: Ep39, Ep40, Ep41, Ep42, Ep43, Ep44
+  - Notes: -
+- **T5 / dual CLIP Q8 text encoder**
+  - Role / use: First Flux text encoder, Q8 chosen
+  - Episodes: Ep02
+  - Notes: GGUF dual clip loader used so smaller Q versions can be chosen [17:29]–[17:36] ; Q8 used with enough VRAM [17:38]–[17:43] ; smaller Q = less capable [17:46]–[17:51] ; T5 strong at deeper language/long prompts [18:11]–[18:20]
+- **T5 Gemma**
+  - Role / use: Text encoder used by the Stable Audio 3 workflow
+  - Episodes: Ep19
+  - Notes: Smaller model; goes into the text encoders folder; selected in the Load Clip node under "stable audio" rather than "stable diffusion".
+- **Text encoder (Wan Scale)**
+  - Role / use: Reused from previous workflow
+  - Episodes: Ep06
+  - Notes: Goes in text encoders folder [22:11]–[22:18]
+- **Text encoder recommended by ASD (as transcribed) from Discord**
+  - Role / use: CLIP/text encoder for modular workflow
+  - Episodes: Ep01
+  - Notes: Different from AIO text encoder, causing comparison differences
+- **Texture VAE file (name not specified)**
+  - Role / use: VAE
+  - Episodes: Ep33
+  - Notes: One of two VAE files for Trellis workflow
+- **Trellis 2 (Trellis 2 as transcribed)**
+  - Role / use: Image-to-3D model
+  - Episodes: Ep33
+  - Notes: Main 3D workflow
+- **Trellis model (downloaded file, name not specified)**
+  - Role / use: Diffusion/model file
+  - Episodes: Ep33
+  - Notes: Placed in diffusion_models/3D folder
+- **Turbo Laura / LoRA (spoken as “Laura” in the transcript)**
+  - Role / use: Speeds image generation with fewer steps
+  - Episodes: Ep36
+  - Notes: Turbo version can reduce quality slightly [12:38]–[12:44], takes around 1 second instead of around 6 seconds in tests [13:00]–[13:09], and uses 6 steps instead of 25 [13:07]–[13:23].
+- **Turbo Z image model**
+  - Role / use: Model variant that worked well with the few steps set in the workflow
+  - Episodes: Ep21
+  - Notes: Selected while searching for Z models in the XY plot model test.
+- **Two CLIP models**
+  - Role / use: Text encoders for workflow 4
+  - Episodes: Ep05
+  - Notes: Download both clip models [10:09]–[10:11]
+- **Union ControlNet**
+  - Role / use: All-in-one newer ControlNet model family
+  - Episodes: Ep01
+  - Notes: Includes everything in one model
+- **Upscale model**
+  - Role / use: Model used by the upscale node after pause image ; Makes every folder image four times bigger and adds detail
+  - Episodes: Ep20, Ep38
+  - Notes: Different models can be chosen depending on VRAM; creator points to episode 5 for more detail ([10:04]–[10:14]). ; One small model listed in Download models [07:30]–[07:34].
+- **Upscale model used in workflow 2**
+  - Role / use: 4x `.pth` upscale model
+  - Episodes: Ep05
+  - Notes: Placed in upscale models folder [04:09]–[04:12] ; 4x factor [05:06]–[05:10]
+- **VAE**
+  - Role / use: VAE model for workflows ; Supporting model loaded by one of the five model-loader nodes ; Required model for the workflow
+  - Episodes: Ep05, Ep23, Ep27
+  - Notes: Download VAE for workflow 4 [10:11]–[10:14] ; SeedVR2 has its own VAE loader [11:42]–[11:45] ; Downloaded with the other models and selected after refreshing node definitions. ; Placed in the `VAE` folder.
+- **VAE model**
+  - Role / use: Required by template workflow example ; VAE for the ACE-Step music workflow
+  - Episodes: Ep01, Ep15
+  - Notes: ComfyUI templates list required model folders and names ; Goes in the VAE folder.
+- **VAE model (name not specified)**
+  - Role / use: VAE
+  - Episodes: Ep30
+  - Notes: Required for workflow
+- **Video models**
+  - Role / use: API video generation models in partner templates
+  - Episodes: Ep01
+  - Notes: Around 103 credits each; large VRAM needs avoided by running remotely
+- **Wan 2.2 high-noise GGUF model**
+  - Role / use: First diffusion model required by Wan 2.2 image-to-video
+  - Episodes: Ep06
+  - Notes: High and low noise models both required; Q6 used in workflow [05:45]–[06:21]
+- **Wan 2.2 LoRA pair**
+  - Role / use: Optional high/low LoRAs for Wan 2.2
+  - Episodes: Ep06
+  - Notes: Most come as high and low pair; example used only high LoRA and bypassed low node [12:58]–[13:30]
+- **Wan 2.2 low-noise GGUF model**
+  - Role / use: Second diffusion model required by Wan 2.2 image-to-video
+  - Episodes: Ep06
+  - Notes: Save in same diffusion-model folder as high-noise model [07:01]–[07:03]
+- **Wan 2.2 text encoder**
+  - Role / use: Converts prompt text for Wan 2.2
+  - Episodes: Ep06
+  - Notes: Goes in text encoders folder [07:10]–[07:14]
+- **Wan 2.2 VAE**
+  - Role / use: Decoder model for Wan 2.2 workflow
+  - Episodes: Ep06
+  - Notes: Goes in VAE folder [07:16]–[07:19]
+- **Wan Animate FP8 animation model**
+  - Role / use: Character/background animation model
+  - Episodes: Ep06
+  - Notes: FP8 recommended by instructor; bigger model can be used with lots of VRAM [16:26]–[16:33]
+- **Wan Animate lighting LoRA**
+  - Role / use: Allows generation with very low steps
+  - Episodes: Ep06
+  - Notes: One of five speed/quality LoRAs [17:03]–[17:08]
+- **Wan Animate relight LoRA**
+  - Role / use: Keeps lighting more consistent and nicer
+  - Episodes: Ep06
+  - Notes: One of five LoRAs placed in LoRAs/Wan 2.2 folder [16:42]–[17:03]
+- **Wan Animate reward LoRA**
+  - Role / use: Nudges toward preferred composition, clearer subjects, and pleasing frames
+  - Episodes: Ep06
+  - Notes: One of five LoRAs [17:15]–[17:25]
+- **Wan Animate speed LoRA**
+  - Role / use: Helps generate faster with fewer steps while keeping decent quality
+  - Episodes: Ep06
+  - Notes: Specific name not stated [17:25]–[17:34]
+- **Wan Animate text encoder**
+  - Role / use: Turns prompt words into something the video model can understand
+  - Episodes: Ep06
+  - Notes: Goes in text encoders folder [17:57]–[18:05]
+- **Wan Animate VAE**
+  - Role / use: Decoder that turns model data into clean video frames
+  - Episodes: Ep06
+  - Notes: Goes in VAE folder [17:39]–[17:44]
+- **Wan Scale FP8 model**
+  - Role / use: Cartoon/animation model
+  - Episodes: Ep06
+  - Notes: FP8 used by instructor; BF16 can be used with lots of VRAM [21:47]–[21:52]
+- **Wan Scale LoRA**
+  - Role / use: LoRA used by the Wan Scale workflow
+  - Episodes: Ep06
+  - Notes: Placed in LoRAs/Wan 2.2 folder [22:03]–[22:18]
+- **Z Image**
+  - Role / use: Workflow that can accept generated prompts
+  - Episodes: Ep28
+  - Notes: Named as compatible with prompt-only output.
+- **Z image / Z image Turbo (as transcribed)**
+  - Role / use: Comparison/local image generation model
+  - Episodes: Ep14
+  - Notes: Used for speed/quality/text/real-people comparisons; creator still uses it for full HD generation and says better for real people.
+- **Z image / Z image turbo 5A**
+  - Role / use: Downstream image-generation workflow fed by QwenVL prompts
+  - Episodes: Ep03
+  - Notes: Example episode 1 workflow that accepts generated prompt [10:41]–[10:54] ; produced realistic result [19:50]–[19:56]
+- **Z Image / Zimage model**
+  - Role / use: Diffusion upscale workflow model
+  - Episodes: Ep05
+  - Notes: Used in episode 1 [06:35]–[06:37] ; creates a new bigger image through K sampler [07:36]–[08:06]
+- **Z image FP8 model (workflow 5B)**
+  - Role / use: Comparison model using `load diffusion model`
+  - Episodes: Ep02
+  - Notes: Same size and prompt as Nunchaku test ; second run around 6s [09:14]–[09:19] ; slightly lower quality possible [09:31]–[09:38]
+- **Z image text encoder / CLIP model**
+  - Role / use: Required adjacent model for Z image workflow
+  - Episodes: Ep02
+  - Notes: Download from Hugging Face link, save in `models/text encoders`
+- **Z image turbo**
+  - Role / use: Example text-to-image workflow in templates ; Popular text-to-image model; main newer model used
+  - Episodes: Ep01
+  - Notes: Template workflow that reported missing models ; Newer model from Tongyi team from Alibaba; efficient, few steps, strong prompt understanding
+- **Z Image Turbo ([03:42]–[03:54])**
+  - Role / use: Text-to-image model used to generate images from the Gemma 4 prompts ([03:42]–[03:58]; [04:14]–[04:38]; [11:56]–[12:11]; [22:36]–[22:43])
+  - Episodes: Ep18
+  - Notes: Used since episode 1; its workflow note was updated with what it needs to run ([03:42]–[03:54]).
+- **Z image Turbo (as transcribed)**
+  - Role / use: Image-generation workflow used in the find-and-replace and XY plot examples ; Text-to-image model target
+  - Episodes: Ep21, Ep31
+  - Notes: Combined with Gemma 4; said to have been explained in a previous episode, so not explained again. ; Example workflow using different 4B clip/prompt model
+- **Z image turbo BF16**
+  - Role / use: Larger all-in-one version
+  - Episodes: Ep01
+  - Notes: Use if card can run it
+- **Z image turbo FP8 AIO**
+  - Role / use: Small all-in-one version ; Z image FP8 bundled checkpoint
+  - Episodes: Ep01
+  - Notes: FP8 small used for low VRAM; BF16 larger option if GPU supports ; Compared with FP16, FP8 scaled, GGUF Q8; half FP16 size; close quality; fast
+- **Z image turbo FP8 scaled E5M2 KJ SafeTensors**
+  - Role / use: Modular FP8 diffusion model filename parts
+  - Episodes: Ep01
+  - Notes: FP8, scaled calibration, E5M2 encoding, KJ builder tag, SafeTensors format
+- **Z Image Turbo INT8**
+  - Role / use: INT8 version of Z Image Turbo
+  - Episodes: Ep25
+  - Notes: Similar workflow to episode 1, now using INT8.
+- **Z Image Turbo model**
+  - Role / use: Diffusion model in workflow 3
+  - Episodes: Ep05
+  - Notes: Used by K sampler to generate new image [07:39]–[08:06]
+- **Z image turbo Q4 GGUF**
+  - Role / use: Low-quantization GGUF variant
+  - Episodes: Ep01
+  - Notes: Lower quality than Q8 in instructor test, smaller, loaded faster first, then >5s; may be faster on older cards
+- **Z image turbo Q4_K_S GGUF**
+  - Role / use: Low-quantization GGUF model
+  - Episodes: Ep01
+  - Notes: Q4 4-bit, K quant method, S small/standard, GGUF format
+- **Z image turbo Q8 GGUF**
+  - Role / use: Larger quantization ; High-quantization GGUF variant
+  - Episodes: Ep01
+  - Notes: Around 7 GB; clearer/fewer mistakes in comparison ; Better details/fewer errors than Q4, more complete bolts; 7GB; under 4s after first load on instructor system
+- **Z image VAE**
+  - Role / use: Required VAE from episode 1
+  - Episodes: Ep02
+  - Notes: Save in `models/VAE`
+- **Z image workflow (as transcribed)**
+  - Role / use: Example image workflow used to demonstrate Preview Image
+  - Episodes: Ep15
+  - Notes: Named only as a workflow example; no model settings are given.
+- **“Flex model” (as transcribed)**
+  - Role / use: Subject of a hands-related generation problem
+  - Episodes: Ep09
+  - Notes: Transcript says “this flex model”; context indicates the Flux model being tested.
+- **“nano banana” (as transcribed)**
+  - Role / use: Suggested for generating a UI mockup image to show the AI
+  - Episodes: Ep12
+  - Notes: Used only as an idea reference for how buttons and sliders should look.
