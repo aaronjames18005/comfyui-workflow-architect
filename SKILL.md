@@ -31,6 +31,7 @@ Use only for explicit ComfyUI work: workflow design, model/node choice, ComfyUI 
   - New or unknown model or run-result promotion: `module_router.md`, `intake_contract.md`, `evidence_status.md`, `upgrade_path.md`, `verification_contract.md`, and only the closest cited note.
 - Add `prompt_patterns.md` only when drafting a non-verbatim prompt. Add `node_registry.md` only when the selected note or supplied JSON does not provide an exact node label. Add `troubleshooting.md` only for a troubleshooting request or a known caveat that affects the selected graph.
 - Search large indexes by section, model, node, or episode. Do not load unrelated episode notes or whole index files to enrich the answer.
+- For comparative “fastest”, “lowest VRAM”, or “best” requests, use only the candidate rows already named in the relevant `fast_lookup.md` section: open at most three candidate episode notes, plus the one selected note. Do not open `episode_index.md`, `upgrade_path.md`, `troubleshooting.md`, or `node_registry.md` for breadth alone.
 - If a reference outside the route is needed, state the exact missing fact and load only that section.
 - Positive triggers: `ComfyUI`, `Easy Installer`, `.json` workflow files, named ComfyUI nodes, ComfyUI model folders, or a request to pick from the documented playlist workflows.
 - Negative triggers: generic “make an image”, Midjourney, ordinary Stable Diffusion questions, model release gossip, or social-media content planning.
@@ -59,7 +60,7 @@ Use only for explicit ComfyUI work: workflow design, model/node choice, ComfyUI 
 - **Steps** — numbered run procedure for the user.
 - **Verification contract** — mandatory status line, preflight checks, and the smallest run report needed.
 - **Warnings and fallbacks** — troubleshooting and alternate model/workflow.
-- **User action request** — only if a missing fact would change the graph or move verification forward.
+- **User action request** — include whenever a missing fact would change the graph or move verification forward, such as the exact installed model file, inventory, workflow JSON, or run result; do not bury the request only in warnings.
 - **Workflow JSON patches** — include only when the user explicitly asks for a JSON patch or a modified JSON; otherwise omit this section entirely, with no “Not provided” placeholder. See `references/wiring_format.md` when included.
 
 Omit optional and non-applicable sections entirely; do not add placeholder sections.

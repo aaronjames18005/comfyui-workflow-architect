@@ -31,7 +31,7 @@ Use this skill only for explicit ComfyUI work. Positive signals: `ComfyUI`, `Eas
 
 ## Scope control
 
-The big files are indexes, not reading assignments. `workflow_catalog.md`, `node_registry.md`, `model_registry.md`, and `troubleshooting.md` should be searched by episode, model, node, or section heading instead of loaded wholesale when a narrow reference can answer the question. Do not load unrelated episode notes or whole index files to enrich the answer.
+The big files are indexes, not reading assignments. `workflow_catalog.md`, `node_registry.md`, `model_registry.md`, and `troubleshooting.md` should be searched by episode, model, node, or section heading instead of loaded wholesale when a narrow reference can answer the question. Do not load unrelated episode notes or whole index files to enrich the answer. For comparative “fastest”, “lowest VRAM”, or “best” requests, use only the candidate rows already named in the relevant `fast_lookup.md` section: open at most three candidate episode notes, plus the one selected note. Do not open `episode_index.md`, `upgrade_path.md`, `troubleshooting.md`, or `node_registry.md` for breadth alone; name the exact missing fact first.
 
 Use these gates before adding a reference:
 
