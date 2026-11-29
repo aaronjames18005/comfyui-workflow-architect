@@ -7,7 +7,11 @@ Use a structured specification when the user asks for a machine-readable workflo
 - `schemas/workflow_spec.schema.json` — structural contract for the specification.
 - `schemas/validation_report.schema.json` — structural contract for `graph_validator.py` output.
 - `validators/manifest.py` — creates a template and checks tier gates.
+- `schemas/hardware_fit_request.schema.json` — contract for hardware, workload, and candidate input.
+- `schemas/hardware_fit_report.schema.json` — contract for fit-tier output.
+- `validators/hardware_fit.py` — creates a request template and checks fit tiers and planning bands.
 - `knowledge/model_compatibility.json` — loader extension and required-input rules.
+- `knowledge/hardware_fit_rules.json` — size bands and workload pressure adjustments.
 
 ## Commands
 
@@ -15,6 +19,10 @@ Use a structured specification when the user asks for a machine-readable workflo
 python3 validators/manifest.py new --out path/to/workflow-spec.json
 python3 validators/manifest.py check --file path/to/workflow-spec.json
 python3 validators/manifest.py check --file path/to/workflow-spec.json --json
+python3 validators/hardware_fit.py template --out path/to/hardware-fit.json
+python3 validators/hardware_fit.py check \
+  --file path/to/hardware-fit.json \
+  --json --out path/to/hardware-fit-report.json
 ```
 
 `new` writes a valid placeholder manifest with `E0`, `V0`, `X0`, and `documented-variant`. Fill the fields from supplied evidence. A structurally valid placeholder is not a verified workflow.
@@ -70,10 +78,15 @@ Write every connection as an exact `SourceNode.output -> TargetNode.input`. Mark
 
 Run `graph_validator.py --json` with the workflow and any supplied evidence, then copy the report path and check summary into `validation.sources` and `validation.checks`. See `validation_status.md` and `object_info_usage.md`.
 
+## Hardware fit report
+
+Run `hardware_fit.py --json` for hardware or candidate-selection requests. Keep the report separate from the manifest. If a fit result informs a spec, record the exact filenames, hardware facts, and report path in `model.hardware`, `compatibility.caveats`, or `validation.checks` as appropriate. Do not encode `F` tiers into `evidence`, `validation`, or `execution` tiers. See `hardware_fit.md`.
+
 ## Rules
 
 - Keep the supplied workflow file unchanged.
 - Do not invent exact filenames, node versions, settings, links, or run results.
-- Do not write “verified”, “tested”, or “works” from a parsed file, registry row, snapshot, or generated manifest.
+- Do not write “verified”, “tested”, or “works” from a parsed file, registry row, snapshot, generated manifest, or fit report.
 - Do not change a tier by editing JSON alone; tiers follow the evidence described in `evidence_status.md` and `validation_status.md`.
+- Do not promote a fit estimate to a measurement. Only the user can supply `F3` with observed peak VRAM.
 - Do not include secrets, API keys, or private credentials in the manifest.

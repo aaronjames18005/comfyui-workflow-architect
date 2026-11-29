@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "ComfyUI hardware fit report",
+  "type": "object",
+  "required": ["file", "status", "fit_tier", "errors", "warnings", "assessment"],
+  "properties": {
+    "file": {"type": "string"},
+    "status": {"type": "string", "enum": ["checked", "invalid"]},
+    "fit_tier": {"type": "string", "enum": ["F0", "F1", "F2"]},
+    "errors": {"type": "array", "items": {"type": "string"}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "assessment": {
+      "type": ["object", "null"],
+      "properties": {
+        "fit_tier": {"type": "string", "enum": ["F0", "F1", "F2"]},
+        "fit_status_line": {"type": "string"},
+        "hardware": {"type": "object"},
+        "workload_pressure": {"type": "object"},
+        "candidates": {"type": "array", "items": {"type": "object"}},
+        "ranking": {"type": "array", "items": {"type": "string"}},
+        "selection_basis": {"type": "string"},
+        "next_user_facts": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

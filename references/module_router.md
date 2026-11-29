@@ -19,6 +19,7 @@ Use this skill only for explicit ComfyUI work. Positive signals: `ComfyUI`, `Eas
 | New or unknown model | `evidence_status.md`, `upgrade_path.md`, `verification_contract.md` | `model_registry.md` for the closest role | priority family list as authority |
 | Validate supplied workflow JSON | `workflow_format.md`, `validation_status.md`, supplied JSON | `object_info_usage.md` and saved node definitions if checking nodes; `wiring_format.md` if a graph table is requested | guessed full JSON, loaded references outside the route |
 | Structured spec or manifest | `structured_spec.md`, `schemas/workflow_spec.schema.json`, `validation_status.md`, `evidence_status.md`, `verification_contract.md` | `schemas/validation_report.schema.json`, `object_info_usage.md`, supplied JSON | promoted status from generated values |
+| Hardware fit or VRAM estimate | `hardware_fit.md`, `schemas/hardware_fit_request.schema.json`, `schemas/hardware_fit_report.schema.json`, `knowledge/hardware_fit_rules.json` | named rows from `fast_lookup.md` or `model_registry.md`, `evidence_status.md`, `verification_contract.md` | broad model search, measured-VRAM claims, `workflow_catalog.md` |
 | User-supplied workflow JSON | `workflow_format.md`, `wiring_format.md`, supplied JSON | selected note for settings, `validation_status.md` if validation is requested | guessed full JSON |
 | Run result or promotion | `verification_contract.md`, `validation_status.md`, `evidence_status.md` | cited registry/catalog row | new workflow search unless the run failed |
 
@@ -31,8 +32,9 @@ Use this skill only for explicit ComfyUI work. Positive signals: `ComfyUI`, `Eas
 5. Use `fast_lookup.md` to pick the workflow family for note-based planning only.
 6. Open only the selected workflow entry in `workflow_catalog.md` and its `notes/epNN.md`.
 7. Add model, prompt, or troubleshooting references only for the chosen branch.
-8. Add `structured_spec.md` only for a machine-readable spec or manifest request.
-9. End with `verification_contract.md` and the independent E/V/X status line from `validation_status.md`.
+8. For hardware fit, use `hardware_fit.md` and `hardware_fit.py`; report the F-tier, estimate basis, and fit-only candidate order without quality or speed claims.
+9. Add `structured_spec.md` only for a machine-readable spec or manifest request.
+10. End with `verification_contract.md` and the independent E/V/X status line from `validation_status.md`.
 
 ## Scope control
 
@@ -46,8 +48,9 @@ Use these gates before adding a reference:
 - `upgrade_path.md`: only for a new or unknown model, or a run-result promotion request.
 - `object_info_usage.md`: only when a node snapshot is supplied, requested, or needed to explain a validator result.
 - `structured_spec.md`: only when a machine-readable spec or manifest is requested.
+- `hardware_fit.md`: only for a hardware fit, VRAM, or candidate-selection request; use only named candidate rows.
 - `model_registry.md` and `workflow_catalog.md`: skip for pure JSON validation unless a specific missing fact requires them.
 
 If a reference outside the route is needed, name the exact missing fact before loading it. If the request spans two areas, state the two modules and load them in sequence.
 
-Output sections follow the root `SKILL.md` list. Include `Workflow JSON patches` only when the user explicitly asks for a JSON patch or a modified JSON; include `Validation report` only when validation was run; include `Structured specification` only when a machine-readable spec or manifest was requested. Otherwise omit those sections with no placeholder.
+Output sections follow the root `SKILL.md` list. Include `Workflow JSON patches` only when the user explicitly asks for a JSON patch or a modified JSON; include `Validation report` only when validation was run; include `Structured specification` only when a machine-readable spec or manifest was requested; include `Hardware fit report` only when a hardware fit check was run. Otherwise omit those sections with no placeholder.

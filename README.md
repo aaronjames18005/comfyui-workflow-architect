@@ -29,6 +29,7 @@ It is a planner. It does not launch ComfyUI, install models, generate media, sub
 | `references/fast_lookup.md` | Intent-to-workflow index |
 | `references/workflow_catalog.md` | Catalog of documented workflows and their constraints |
 | `references/model_registry.md` | Model families, roles, placement, licence and VRAM notes |
+| `references/hardware_fit.md` | F0–F3 fit tiers, VRAM planning bands, and fit-only ranking rules |
 | `references/node_registry.md` | Custom and core node labels seen in real graphs |
 | `references/prompt_patterns.md` | Prompt wording and layout rules |
 | `references/troubleshooting.md` | Failure modes, artifacts, version and licence caveats |
@@ -40,9 +41,9 @@ It is a planner. It does not launch ComfyUI, install models, generate media, sub
 | `references/evidence_status.md` | The E0–E4 evidence tiers |
 | `references/verification_contract.md` | Status tags and the promotion rule |
 | `references/upgrade_path.md` | How to add a newer model without breaking a verified fallback |
-| `validators/` | Read-only parsers, graph validator, and manifest checker |
-| `schemas/` | Structured spec and validation report schemas |
-| `knowledge/` | Model-loader compatibility rules |
+| `validators/` | Read-only parsers, graph validator, manifest checker, and hardware fit checker |
+| `schemas/` | Structured spec, validation report, and hardware fit schemas |
+| `knowledge/` | Model-loader compatibility rules and hardware fit planning bands |
 | `tests/` | Validator regression tests and fixtures |
 | `notes/` | Numbered field notes, one per workflow session |
 | `watch-reports/` | Long-form session logs behind the field notes |
@@ -79,6 +80,17 @@ python3 validators/graph_validator.py \
 
 The validator reads local files only. It does not submit prompts, install nodes, or run ComfyUI.
 
+To compare candidate models against a machine, fill a hardware fit request and check it locally:
+
+```bash
+python3 validators/hardware_fit.py template --out hardware-fit.json
+python3 validators/hardware_fit.py check \
+  --file hardware-fit.json \
+  --json --out hardware-fit-report.json
+```
+
+The fit report ranks candidates by memory fit only. Planning bands are not measurements, compatibility claims, speed claims, or quality claims.
+
 ## Evidence discipline
 
 Every fact carries a tier:
@@ -90,6 +102,8 @@ Every fact carries a tier:
 - `E4` — confirmed by your own successful run
 
 Structural validation is tracked separately as `V0`–`V3`, and execution as `X0`–`X2`. A parser pass or saved node snapshot is not a run, and a server response is not output quality confirmation.
+
+Hardware fit uses its own `F0`–`F3` tiers. `F1` is a planning band, `F2` is a supplied requirement, and `F3` requires the user's run report with observed peak VRAM. A fit tier never raises `E`, `V`, or `X`.
 
 Model-family names are kept separate from exact filenames, workflow names from model names, and snapshot observations from current-version claims. The words "verified", "tested" and "works" are reserved for a user run with confirmed output quality.
 

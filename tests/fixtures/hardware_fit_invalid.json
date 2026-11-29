@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "request_id": "fit-invalid",
+  "hardware": {
+    "gpu_name": 42,
+    "vram_gb": 0,
+    "available_vram_gb": 12,
+    "system_ram_gb": -1,
+    "os": null,
+    "install_type": null,
+    "precision_support": "fp16",
+    "installed_loaders": [1],
+    "evidence": "E9",
+    "source": null
+  },
+  "workload": {
+    "task": "unknown-task",
+    "width": "1024",
+    "height": 1024,
+    "batch_size": 0,
+    "frames": null,
+    "tiled_vae": "no",
+    "tiled_diffusion": false
+  },
+  "candidates": [
+    {
+      "id": "",
+      "name": 5,
+      "family": null,
+      "size_class": "huge",
+      "format": null,
+      "loader": null,
+      "required_precision": null,
+      "vram_required_gb": -1,
+      "vram_recommended_gb": 0.5,
+      "installed": "yes",
+      "evidence": "E9",
+      "source": null
+    }
+  ]
+}

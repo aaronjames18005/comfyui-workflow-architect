@@ -29,6 +29,7 @@ Use only for explicit ComfyUI work: workflow design, model/node choice, ComfyUI 
   - Planning from notes: `module_router.md`, `intake_contract.md`, `fast_lookup.md`, the selected `workflow_catalog.md` entry, the selected `notes/epNN.md`, selected `model_registry.md` rows, `wiring_format.md` when a graph is requested, `evidence_status.md`, and `verification_contract.md`.
   - User-supplied workflow JSON: `module_router.md`, `intake_contract.md`, `workflow_format.md`, `validation_status.md`, `wiring_format.md`, `evidence_status.md`, `verification_contract.md`, and the supplied JSON. Add `object_info_usage.md` when a node snapshot is supplied or requested. Add `structured_spec.md` when a machine-readable spec is requested. Do not load catalog, model, prompt, troubleshooting, or node-registry references unless a specific missing fact requires it.
   - Install or troubleshooting: `module_router.md`, `intake_contract.md`, the relevant `fast_lookup.md` section, the relevant `troubleshooting.md` entries, and only the cited episode notes. Skip `workflow_catalog.md` and `model_registry.md` unless the cited fix names them.
+  - Hardware fit or VRAM estimate: `module_router.md`, `intake_contract.md`, `hardware_fit.md`, `schemas/hardware_fit_request.schema.json`, `schemas/hardware_fit_report.schema.json`, `knowledge/hardware_fit_rules.json`, and only the named candidate rows from `fast_lookup.md` or `model_registry.md`; add `evidence_status.md` and `verification_contract.md` for the status line.
   - New or unknown model or run-result promotion: `module_router.md`, `intake_contract.md`, `evidence_status.md`, `upgrade_path.md`, `verification_contract.md`, and only the closest cited note.
 - Add `prompt_patterns.md` only when drafting a non-verbatim prompt. Add `node_registry.md` only when the selected note or supplied JSON does not provide an exact node label. Add `troubleshooting.md` only for a troubleshooting request or a known caveat that affects the selected graph.
 - Search large indexes by section, model, node, or episode. Do not load unrelated episode notes or whole index files to enrich the answer.
@@ -44,14 +45,15 @@ Use only for explicit ComfyUI work: workflow design, model/node choice, ComfyUI 
 3. For note-based planning, match intent in `references/fast_lookup.md`, open only the selected `workflow_catalog.md` entry and its episode note, and select only the matching `references/model_registry.md` rows.
 4. For a supplied workflow JSON, detect UI or API format with `references/workflow_format.md`, preserve the original file, and parse only from the supplied content.
 5. If node definitions are supplied or requested, follow `references/object_info_usage.md`; never call `POST /prompt` to obtain them.
-6. Run `validators/graph_validator.py` when validation is requested or the required evidence is supplied; report the result with `references/validation_status.md` and do not claim `V2` or `V3` without the matching inputs.
-7. Apply `references/evidence_status.md` and keep evidence, validation, and execution statuses separate; keep unverified values missing rather than filling them from memory.
-8. Build the graph with `references/wiring_format.md` only when a graph or wiring table is requested: exact node labels, explicit `source.output -> target.input` connections, and status tags.
-9. Use `references/prompt_patterns.md` only when wording a new prompt is part of the request.
-10. Use `references/troubleshooting.md` only for troubleshooting or a caveat that the selected note does not already cover; include licence, VRAM, artifact, and version caveats from the cited note.
-11. Use `references/structured_spec.md` when a machine-readable spec or manifest is requested; do not promote a placeholder manifest to a verified workflow.
-12. End every plan with `references/verification_contract.md`; include the E/V/X status line and the older overall line, and never write `verified`.
-13. For any newer or unknown model, follow `references/upgrade_path.md`; never invent compatibility or promote without the user's run result and recorded exact settings.
+6. For hardware fit or VRAM questions, use `references/hardware_fit.md` and `validators/hardware_fit.py`; report fit-only ordering, name the F-tier and estimate basis, and do not claim a measured or compatibility result.
+7. Run `validators/graph_validator.py` when validation is requested or the required evidence is supplied; report the result with `references/validation_status.md` and do not claim `V2` or `V3` without the matching inputs.
+8. Apply `references/evidence_status.md` and keep evidence, validation, and execution statuses separate; keep unverified values missing rather than filling them from memory.
+9. Build the graph with `references/wiring_format.md` only when a graph or wiring table is requested: exact node labels, explicit `source.output -> target.input` connections, and status tags.
+10. Use `references/prompt_patterns.md` only when wording a new prompt is part of the request.
+11. Use `references/troubleshooting.md` only for troubleshooting or a caveat that the selected note does not already cover; include licence, VRAM, artifact, and version caveats from the cited note.
+12. Use `references/structured_spec.md` when a machine-readable spec or manifest is requested; do not promote a placeholder manifest to a verified workflow.
+13. End every plan with `references/verification_contract.md`; include the E/V/X status line and the older overall line, and never write `verified`.
+14. For any newer or unknown model, follow `references/upgrade_path.md`; never invent compatibility or promote without the user's run result and recorded exact settings.
 
 ## Output format
 
@@ -69,6 +71,7 @@ Use only for explicit ComfyUI work: workflow design, model/node choice, ComfyUI 
 - **Workflow JSON patches** — include only when the user explicitly asks for a JSON patch or a modified JSON; otherwise omit this section entirely, with no “Not provided” placeholder. See `references/wiring_format.md` when included.
 - **Validation report** — include only when validation was run; show the V0–V3 tier, required evidence inputs, and unresolved `fail` or `warn` checks. See `references/validation_status.md`.
 - **Structured specification** — include only when a machine-readable spec or manifest is requested; cite the manifest path and tier gates. See `references/structured_spec.md`.
+- **Hardware fit report** — include only when a fit check was run; show the F-tier, estimate basis, fit-only candidate order, and next user facts. See `references/hardware_fit.md`.
 
 Omit optional and non-applicable sections entirely; do not add placeholder sections.
 
@@ -93,6 +96,7 @@ Snapshot only, `E1/E2` as of `2026-11-29`. See `references/evidence_status.md`; 
 - Apply tiers from `references/evidence_status.md`: `E0` unverified, `E1` transcript, `E2` visual/OCR or user docs, `E3` local inventory, `E4` user-run verified.
 - Keep independent validation tiers from `references/validation_status.md`: `V0` not checked, `V1` syntax/schema, `V2` local node definitions, `V3` server response. A pass at `V1` or `V2` does not prove an execution.
 - Keep independent execution tiers: `X0` not executed, `X1` successful execution, `X2` quality confirmed. A server response does not set `X1`.
+- Keep independent hardware fit tiers from `references/hardware_fit.md`: `F0` not assessed, `F1` heuristic planning band, `F2` supplied requirement, `F3` user-run confirmed. A fit tier never changes `E`, `V`, or `X`, and only the user can supply `F3`.
 - Use only facts present in the notes and referenced transcripts unless the user supplies new material with a source.
 - Mark uncertain or garbled model/node names exactly as the notes do; do not silently correct them.
 - Distinguish a workflow name from a model name, and a model family from an exact filename.

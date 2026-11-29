@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "request_id": "fit-8gb-image",
+  "hardware": {
+    "gpu_name": "Example 8 GB GPU",
+    "vram_gb": 8,
+    "available_vram_gb": 7,
+    "system_ram_gb": 16,
+    "os": "Windows",
+    "install_type": "desktop",
+    "precision_support": ["fp16"],
+    "installed_loaders": ["UNETLoader", "CLIPLoader", "VAELoader"],
+    "evidence": "E3",
+    "source": "user-supplied system information"
+  },
+  "workload": {
+    "task": "text-to-image",
+    "width": 1024,
+    "height": 1024,
+    "batch_size": 1,
+    "frames": null,
+    "tiled_vae": false,
+    "tiled_diffusion": false
+  },
+  "candidates": [
+    {
+      "id": "z-image-int8",
+      "name": "Z-Image Turbo INT8",
+      "family": "Z-Image Turbo",
+      "size_class": "small",
+      "format": "int8",
+      "loader": "UNETLoader",
+      "required_precision": "fp16",
+      "vram_required_gb": 6,
+      "vram_recommended_gb": 8,
+      "installed": true,
+      "evidence": "E2",
+      "source": "selected note"
+    },
+    {
+      "id": "large-unknown",
+      "name": "Large model, exact file not supplied",
+      "family": null,
+      "size_class": "large",
+      "format": "safetensors",
+      "loader": "UNETLoader",
+      "required_precision": null,
+      "vram_required_gb": null,
+      "vram_recommended_gb": null,
+      "installed": false,
+      "evidence": "E0",
+      "source": null
+    }
+  ]
+}

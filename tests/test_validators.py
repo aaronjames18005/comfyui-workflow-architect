@@ -9,6 +9,11 @@ FIXTURES = ROOT / "tests" / "fixtures"
 sys.path.insert(0, str(ROOT / "validators"))
 
 from graph_validator import validate_graph
+from hardware_fit import (
+    check_request as check_hardware_fit,
+    new_request as new_hardware_fit,
+    template as hardware_fit_template,
+)
 from manifest import check_manifest, new_manifest, template
 from object_info import load_object_info, node_spec, widget_order
 from workflow_format import detect_format, parse_workflow
@@ -135,6 +140,49 @@ class ManifestTests(unittest.TestCase):
         self.assertIn("V3 requires validation.object_info_source", errors)
         self.assertIn("V3 requires validation.server_response", errors)
         self.assertIn("default promotion requires execution.tier X2", errors)
+
+
+class HardwareFitTests(unittest.TestCase):
+    def test_template_defaults(self):
+        data = hardware_fit_template()
+        self.assertEqual(data["hardware"]["vram_gb"], None)
+        self.assertEqual(data["hardware"]["evidence"], "E0")
+        self.assertEqual(data["workload"]["task"], "text-to-image")
+        self.assertEqual(data["candidates"], [])
+
+    def test_new_request_must_be_filled(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "hardware-fit.json"
+            new_hardware_fit(str(path))
+            report = check_hardware_fit(str(path))
+            self.assertEqual(report["status"], "invalid")
+            self.assertIn("hardware.vram_gb must be a positive number", report["errors"])
+            self.assertIn("candidates must be a non-empty array", report["errors"])
+
+    def test_valid_fixture_ranks_by_fit(self):
+        report = check_hardware_fit(str(FIXTURES / "hardware_fit_valid.json"))
+        self.assertEqual(report["status"], "checked")
+        self.assertEqual(report["fit_tier"], "F2")
+        self.assertEqual(report["errors"], [])
+        assessment = report["assessment"]
+        self.assertEqual(assessment["ranking"], ["z-image-int8", "large-unknown"])
+        self.assertEqual(assessment["workload_pressure"]["level"], "standard")
+        self.assertEqual(assessment["candidates"][0]["verdict"], "tight")
+        self.assertEqual(assessment["candidates"][0]["fit_tier"], "F2")
+        self.assertEqual(assessment["candidates"][1]["verdict"], "over-budget")
+        self.assertEqual(assessment["candidates"][1]["fit_tier"], "F1")
+        self.assertIn("planning band only", " ".join(assessment["candidates"][1]["notes"]))
+        self.assertTrue(any("not confirmed installed" in warning for warning in report["warnings"]))
+
+    def test_invalid_fixture_blocks_assessment(self):
+        report = check_hardware_fit(str(FIXTURES / "hardware_fit_invalid.json"))
+        self.assertEqual(report["status"], "invalid")
+        self.assertIsNone(report["assessment"])
+        errors = "\n".join(report["errors"])
+        self.assertIn("hardware.vram_gb", errors)
+        self.assertIn("hardware.evidence", errors)
+        self.assertIn("workload.task", errors)
+        self.assertIn("candidate .size_class is not supported", errors)
 
 
 if __name__ == "__main__":

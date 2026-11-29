@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "basis": "planning heuristic",
+  "size_bands": {
+    "small": {"low": 6, "high": 8},
+    "medium": {"low": 8, "high": 12},
+    "large": {"low": 12, "high": 20},
+    "video": {"low": 16, "high": 24},
+    "upscale": {"low": 8, "high": 16}
+  },
+  "pressure_adjustments": {
+    "light": {"low": 0, "high": 0},
+    "standard": {"low": 0, "high": 2},
+    "heavy": {"low": 2, "high": 4},
+    "very-heavy": {"low": 4, "high": 8}
+  },
+  "task_defaults": {
+    "text-to-image": "standard",
+    "image-edit": "standard",
+    "upscale": "heavy",
+    "video": "very-heavy",
+    "other": "standard"
+  }
+}
