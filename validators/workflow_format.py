@@ -84,15 +84,64 @@ def parse_ui_link(item: Any) -> Optional[Dict[str, Any]]:
     }
 
 
+def looks_like_node_id(value: Any, known_ids: Optional[set] = None) -> bool:
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, int):
+        return True
+    if not isinstance(value, str):
+        return False
+    text = value.strip()
+    if known_ids and text in known_ids:
+        return True
+    if text.startswith("-"):
+        return text[1:].isdigit()
+    return text.isdigit()
+
+
+def api_link_shape(value: Any, known_ids: Optional[set] = None) -> bool:
+    if isinstance(value, (list, tuple)):
+        if len(value) == 2:
+            return looks_like_node_id(value[0], known_ids)
+        return (
+            len(value) == 1
+            and isinstance(value[0], str)
+            and looks_like_node_id(value[0], known_ids)
+        )
+    if isinstance(value, dict):
+        return any(key in value for key in ("source", "node", "slot", "source_slot"))
+    return False
+
+
+def api_link_parts(value: Any) -> Tuple[Optional[Any], Optional[int]]:
+    if isinstance(value, (list, tuple)) and len(value) == 2:
+        source = value[0]
+        slot = to_int(value[1])
+        if isinstance(source, bool) or not isinstance(source, (str, int)):
+            return None, None
+        if slot is None or slot < 0:
+            return None, None
+        return source, slot
+    if isinstance(value, dict):
+        has_source = "source" in value or "node" in value
+        has_slot = "slot" in value or "source_slot" in value
+        if not has_source and not has_slot:
+            return None, None
+        source = value.get("source", value.get("node"))
+        slot = to_int(value.get("slot", value.get("source_slot")))
+        if isinstance(source, bool) or not isinstance(source, (str, int)):
+            return None, None
+        if slot is None or slot < 0:
+            return None, None
+        return source, slot
+    return None, None
+
+
 def parse_api_link(item: Any) -> Optional[Dict[str, Any]]:
-    if isinstance(item, (list, tuple)) and len(item) >= 2:
-        return {"source": item[0], "source_slot": to_int(item[1]) or 0}
-    if isinstance(item, dict):
-        return {
-            "source": item.get("source", item.get("node")),
-            "source_slot": to_int(item.get("slot", item.get("source_slot", 0))) or 0,
-        }
-    return None
+    source, slot = api_link_parts(item)
+    if source is None or slot is None:
+        return None
+    return {"source": str(source), "source_slot": slot}
 
 
 def slot_names(items: Any) -> Tuple[List[str], Dict[int, str]]:
@@ -654,34 +703,41 @@ def parse_ui(data: Dict[str, Any], errors: List[str]) -> Dict[str, Any]:
 def parse_api(data: Dict[str, Any], errors: List[str]) -> Dict[str, Any]:
     nodes: List[Dict[str, Any]] = []
     links: List[Dict[str, Any]] = []
+    known_ids = {str(raw_id) for raw_id in data}
     for raw_id, raw in data.items():
         if not isinstance(raw, dict):
             errors.append("api node {0} is not an object".format(raw_id))
             continue
-        inputs = {
-            key: value
-            for key, value in (raw.get("inputs") or {}).items()
-            if isinstance(value, (dict, list, tuple))
-        }
-        input_names = []
-        for name, value in inputs.items():
-            parsed = parse_api_link(value)
-            if not parsed:
-                errors.append("api node {0} input {1} has an invalid link".format(raw_id, name))
+        raw_inputs = raw.get("inputs") or {}
+        if not isinstance(raw_inputs, dict):
+            errors.append("api node {0} inputs is not an object".format(raw_id))
+            raw_inputs = {}
+        input_names: List[str] = []
+        widget_values: Dict[str, Any] = {}
+        for name, value in raw_inputs.items():
+            if api_link_shape(value, known_ids):
+                parsed = parse_api_link(value)
+                if not parsed:
+                    errors.append(
+                        "api node {0} input {1} has a malformed link reference".format(raw_id, name)
+                    )
+                    widget_values[name] = value
+                    continue
+                links.append(
+                    {
+                        "id": "api:{0}:{1}".format(raw_id, name),
+                        "source": str(parsed["source"]),
+                        "source_slot": parsed["source_slot"],
+                        "source_input": None,
+                        "target": str(raw_id),
+                        "target_slot": None,
+                        "target_input": name,
+                        "type": None,
+                    }
+                )
+                input_names.append(name)
                 continue
-            links.append(
-                {
-                    "id": "api:{0}:{1}".format(raw_id, name),
-                    "source": str(parsed["source"]),
-                    "source_slot": parsed["source_slot"],
-                    "source_input": None,
-                    "target": str(raw_id),
-                    "target_slot": None,
-                    "target_input": name,
-                    "type": None,
-                }
-            )
-            input_names.append(name)
+            widget_values[name] = value
         class_type = raw.get("class_type")
         nodes.append(
             {
@@ -693,16 +749,8 @@ def parse_api(data: Dict[str, Any], errors: List[str]) -> Dict[str, Any]:
                 "output_names": [],
                 "input_slot_names": {},
                 "output_slot_names": {},
-                "widget_values": {
-                    key: value
-                    for key, value in (raw.get("inputs") or {}).items()
-                    if not isinstance(value, (dict, list, tuple))
-                },
-                "widget_names": [
-                    key
-                    for key, value in (raw.get("inputs") or {}).items()
-                    if not isinstance(value, (dict, list, tuple))
-                ],
+                "widget_values": widget_values,
+                "widget_names": list(widget_values),
                 "ui": {"properties": raw.get("_meta")},
                 "complex_role": None,
                 "synthetic": False,

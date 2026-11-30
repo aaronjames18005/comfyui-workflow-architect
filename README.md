@@ -81,7 +81,7 @@ python3 validators/graph_validator.py \
   --json --out path/to/validation_report.json
 ```
 
-The validator reads local files only. It does not submit prompts, install nodes, or run ComfyUI.
+The validator reads local files only. It does not submit prompts, install nodes, or run ComfyUI. Its report separates hard failures from `skipped_nodes`, naming skipped roles, synthetic graph nodes, UI-generated nodes, and reduced checks so they are never mistaken for verified graph structure.
 
 To compare candidate models against a machine, fill a hardware fit request and check it locally:
 
@@ -92,7 +92,7 @@ python3 validators/hardware_fit.py check \
   --json --out hardware-fit-report.json
 ```
 
-The fit report ranks candidates by memory fit only. Planning bands are not measurements, compatibility claims, speed claims, or quality claims.
+The fit report ranks candidates by memory fit only. It records the backend profile (`auto`, `cuda`, `mps`, `rocm`, `cpu`, `other`, or `unknown`) and whether it was requested or inferred from GPU name and OS. On Apple Silicon, `mps` treats VRAM as shared unified memory and widens only `F1` planning bands; it never edits a supplied `F2` requirement. Planning bands are not measurements, compatibility claims, speed claims, or quality claims.
 
 ## Evidence discipline
 

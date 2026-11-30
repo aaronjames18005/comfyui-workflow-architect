@@ -9,6 +9,12 @@ EVIDENCE_TIERS = {"E0", "E1", "E2", "E3", "E4"}
 FIT_TIERS = {"F0", "F1", "F2"}
 TASKS = {"text-to-image", "image-edit", "upscale", "video", "other"}
 PRESSURE_LEVELS = ["light", "standard", "heavy", "very-heavy"]
+BACKEND_PROFILES = {"auto", "cuda", "mps", "rocm", "cpu", "other", "unknown"}
+MPS_MARKERS = ("apple m1", "apple m2", "apple m3", "apple m4", "apple m5", "apple m")
+MACOS_MARKERS = ("macos", "mac os")
+CUDA_MARKERS = ("nvidia", "geforce", "rtx", "gtx", "quadro", "cuda")
+ROCM_MARKERS = ("amd", "radeon", "rocm")
+CPU_MARKERS = ("cpu only", "cpu-only", "cpu")
 VERDICT_RANK = {"fits": 0, "tight": 1, "unknown": 2, "over-budget": 3, "incompatible": 4}
 
 
@@ -23,6 +29,8 @@ def template() -> Dict[str, Any]:
             "system_ram_gb": None,
             "os": None,
             "install_type": None,
+            "backend_profile": "auto",
+            "peak_vram_gb": None,
             "precision_support": [],
             "installed_loaders": [],
             "evidence": "E0",
@@ -58,6 +66,51 @@ def is_positive_number(value: Any) -> bool:
     return is_number(value) and value > 0
 
 
+def resolve_backend_profile(hardware: Dict[str, Any]) -> Tuple[str, str]:
+    requested = hardware.get("backend_profile", "auto")
+    if requested not in ("auto", None) and requested in BACKEND_PROFILES:
+        return str(requested), "request"
+    gpu_name = str(hardware.get("gpu_name") or "").lower()
+    operating_system = str(hardware.get("os") or "").lower()
+    if any(marker in gpu_name for marker in MPS_MARKERS) or any(
+        marker in operating_system for marker in MACOS_MARKERS
+    ):
+        return "mps", "inferred"
+    if any(marker in gpu_name for marker in CUDA_MARKERS):
+        return "cuda", "inferred"
+    if any(marker in gpu_name for marker in ROCM_MARKERS):
+        return "rocm", "inferred"
+    if any(marker in gpu_name or marker in operating_system for marker in CPU_MARKERS):
+        return "cpu", "inferred"
+    return "unknown", "inferred"
+
+
+def backend_details(profile: str, rules: Dict[str, Any]) -> Dict[str, Any]:
+    configured = rules.get("backend_profiles", {})
+    details = configured.get(profile) if isinstance(configured, dict) else None
+    if not isinstance(details, dict):
+        details = {}
+    adjustments = details.get("vram_adjustments", {})
+    if not isinstance(adjustments, dict):
+        adjustments = {}
+    low = adjustments.get("low", 0)
+    high = adjustments.get("high", 0)
+    if not is_number(low):
+        low = 0
+    if not is_number(high):
+        high = 0
+    notes = details.get("notes", [])
+    if not isinstance(notes, list) or any(not isinstance(note, str) for note in notes):
+        notes = []
+    return {
+        "profile": profile,
+        "label": details.get("label", profile),
+        "memory_model": details.get("memory_model", "unknown"),
+        "vram_adjustments": {"low": float(low), "high": float(high)},
+        "notes": list(notes),
+    }
+
+
 def validate_request(data: Any) -> Tuple[List[str], List[str]]:
     errors: List[str] = []
     warnings: List[str] = []
@@ -79,10 +132,13 @@ def validate_request(data: Any) -> Tuple[List[str], List[str]]:
         hardware = {}
     if not is_positive_number(hardware.get("vram_gb")):
         errors.append("hardware.vram_gb must be a positive number")
-    for field in ("available_vram_gb", "system_ram_gb"):
+    for field in ("available_vram_gb", "system_ram_gb", "peak_vram_gb"):
         value = hardware.get(field)
         if value is not None and not is_positive_number(value):
             errors.append(f"hardware.{field} must be a positive number or null")
+    backend_profile = hardware.get("backend_profile", "auto")
+    if backend_profile not in BACKEND_PROFILES:
+        errors.append("hardware.backend_profile must be a supported backend profile")
     available = hardware.get("available_vram_gb")
     vram = hardware.get("vram_gb")
     if is_positive_number(available) and is_positive_number(vram) and available > vram:
@@ -231,7 +287,10 @@ def assess_workload(workload: Dict[str, Any], rules: Dict[str, Any], warnings: L
 
 
 def heuristic_band(
-    size_class: Optional[str], level: str, rules: Dict[str, Any]
+    size_class: Optional[str],
+    level: str,
+    rules: Dict[str, Any],
+    backend_profile: str = "auto",
 ) -> Optional[Tuple[float, float]]:
     size_bands = rules.get("size_bands", {})
     adjustments = rules.get("pressure_adjustments", {})
@@ -243,9 +302,13 @@ def heuristic_band(
     high = base.get("high")
     low_adjustment = adjustment.get("low", 0)
     high_adjustment = adjustment.get("high", 0)
+    backend_adjustment = backend_details(backend_profile, rules)["vram_adjustments"]
     if not all(is_number(value) for value in (low, high, low_adjustment, high_adjustment)):
         return None
-    return float(low) + float(low_adjustment), float(high) + float(high_adjustment)
+    return (
+        float(low) + float(low_adjustment) + backend_adjustment["low"],
+        float(high) + float(high_adjustment) + backend_adjustment["high"],
+    )
 
 
 def assess_candidate(
@@ -253,6 +316,7 @@ def assess_candidate(
     pressure_level: str,
     available_vram: float,
     rules: Dict[str, Any],
+    backend_profile: str = "auto",
 ) -> Dict[str, Any]:
     identifier = str(candidate.get("id"))
     required_precision = candidate.get("required_precision")
@@ -303,7 +367,7 @@ def assess_candidate(
             "notes": notes,
         }
 
-    band = heuristic_band(candidate.get("size_class"), pressure_level, rules)
+    band = heuristic_band(candidate.get("size_class"), pressure_level, rules, backend_profile)
     if band is None:
         return {
             "id": identifier,
@@ -333,9 +397,11 @@ def assess_candidate(
     }
 
 
-def next_user_facts(data: Dict[str, Any], assessments: List[Dict[str, Any]], warnings: List[str]) -> List[str]:
+def next_user_facts(data: Dict[str, Any], assessments: List[Dict[str, Any]], warnings: List[str], backend_profile: str = "auto") -> List[str]:
     facts: List[str] = []
     hardware = data.get("hardware", {})
+    if backend_profile == "mps" and not is_positive_number(hardware.get("peak_vram_gb")):
+        facts.append("Confirm peak unified-memory pressure during a real ComfyUI run")
     if hardware.get("evidence") not in ("E3", "E4"):
         facts.append("Confirm GPU name and total VRAM from local system information")
     if hardware.get("available_vram_gb") is None:
@@ -362,13 +428,21 @@ def assess_request(data: Dict[str, Any], rules: Dict[str, Any], warnings: List[s
     if not is_positive_number(available):
         available = hardware.get("vram_gb")
     available_vram = float(available)
+    profile, profile_source = resolve_backend_profile(hardware)
+    backend = backend_details(profile, rules)
+    backend["profile_source"] = profile_source
+    if profile == "mps" and is_positive_number(hardware.get("system_ram_gb")):
+        if is_positive_number(hardware.get("vram_gb")) and float(hardware["vram_gb"]) > float(hardware["system_ram_gb"]):
+            warnings.append("mps vram_gb exceeds system_ram_gb; unified-memory accounting is required")
     pressure = assess_workload(workload, rules, warnings)
     precision_support = hardware.get("precision_support", [])
     assessments: List[Dict[str, Any]] = []
     for candidate in data.get("candidates", []):
         prepared = dict(candidate)
         prepared["_precision_support"] = precision_support
-        assessments.append(assess_candidate(prepared, pressure["level"], available_vram, rules))
+        assessments.append(
+            assess_candidate(prepared, pressure["level"], available_vram, rules, profile)
+        )
 
     ranked = sorted(
         enumerate(assessments),
@@ -386,10 +460,15 @@ def assess_request(data: Dict[str, Any], rules: Dict[str, Any], warnings: List[s
         "fit_status_line": f"Fit estimate: {fit_tier} supplied-requirement" if fit_tier == "F2" else (
             f"Fit estimate: {fit_tier} heuristic-planning-band" if fit_tier == "F1" else "Fit estimate: F0 not assessed"
         ),
+        "backend": backend,
         "hardware": {
             "gpu_name": hardware.get("gpu_name"),
             "vram_gb": hardware.get("vram_gb"),
             "available_vram_gb": available_vram,
+            "system_ram_gb": hardware.get("system_ram_gb"),
+            "peak_vram_gb": hardware.get("peak_vram_gb"),
+            "backend_profile": profile,
+            "backend_profile_source": profile_source,
             "evidence": hardware.get("evidence"),
             "source": hardware.get("source"),
         },
@@ -397,7 +476,7 @@ def assess_request(data: Dict[str, Any], rules: Dict[str, Any], warnings: List[s
         "candidates": assessments,
         "ranking": [item[1]["id"] for item in ranked],
         "selection_basis": "VRAM fit only; speed and output quality are not assessed",
-        "next_user_facts": next_user_facts(data, assessments, warnings),
+        "next_user_facts": next_user_facts(data, assessments, warnings, profile),
     }
 
 
@@ -414,16 +493,19 @@ def check_request(path: str, rules_path: Optional[str] = None) -> Dict[str, Any]
         data = json.loads(Path(path).read_text(encoding="utf-8"))
     except Exception as error:
         report["errors"].append(f"cannot read request: {error}")
+        report["rendered"] = render_report(report)
         return report
     errors, warnings = validate_request(data)
     report["errors"].extend(errors)
     report["warnings"].extend(warnings)
     if errors:
+        report["rendered"] = render_report(report)
         return report
     rules = load_rules(rules_path)
     report["assessment"] = assess_request(data, rules, report["warnings"])
     report["fit_tier"] = report["assessment"]["fit_tier"]
     report["status"] = "checked"
+    report["rendered"] = render_report(report)
     return report
 
 
@@ -437,6 +519,13 @@ def render_report(report: Dict[str, Any]) -> str:
     assessment = report.get("assessment")
     if isinstance(assessment, dict):
         lines.append(assessment["fit_status_line"])
+        backend = assessment.get("backend", {})
+        if isinstance(backend, dict) and backend.get("profile"):
+            lines.append(
+                "Backend profile: {0} ({1}; {2})".format(
+                    backend["profile"], backend.get("profile_source", "unknown"), backend.get("memory_model", "unknown")
+                )
+            )
         lines.append(
             "Available VRAM: {0} GB".format(assessment["hardware"]["available_vram_gb"])
         )

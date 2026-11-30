@@ -24,6 +24,13 @@ KNOWN_TYPES = {
 NUMERIC_TYPES = {"INT", "FLOAT"}
 STRUCTURAL_CHECKS = {"format", "parse", "complex_graph_support", "links", "required_inputs", "graph_integrity"}
 SCHEMA_CHECKS = {"node_existence", "input_types", "type_compatibility", "widget_values", "model_compatibility"}
+SKIPPED_NODE_CHECKS = (
+    "node_existence",
+    "required_inputs",
+    "widget_values",
+    "model_compatibility",
+)
+SKIPPED_LINK_CHECKS = ("input_types", "type_compatibility")
 
 
 def add_check(report: Dict[str, Any], check_id: str, name: str, result: str, detail: str) -> None:
@@ -72,6 +79,60 @@ def skipped_node(node: Dict[str, Any]) -> bool:
         "bypassed",
         "muted",
     )
+
+
+def skipped_node_reasons(node: Dict[str, Any]) -> List[str]:
+    reasons: List[str] = []
+    role = node.get("complex_role")
+    if role:
+        reasons.append(str(role))
+    if node.get("synthetic"):
+        reasons.append("synthetic")
+    if node.get("ui_generated"):
+        reasons.append("ui_generated")
+    mode = (node.get("ui") or {}).get("mode")
+    if mode == 4 and "bypassed" not in reasons:
+        reasons.append("bypassed")
+    if mode == 2 and "muted" not in reasons:
+        reasons.append("muted")
+    if not reasons:
+        reasons.append("skipped")
+    return reasons
+
+
+def build_skipped_node_report(graph: Dict[str, Any]) -> List[Dict[str, Any]]:
+    skipped_ids = {
+        str(node.get("id"))
+        for node in graph.get("nodes", [])
+        if skipped_node(node)
+    }
+    linked_ids = set()
+    for link in graph.get("links", []):
+        for key in ("source", "target"):
+            endpoint = str(link.get(key))
+            if endpoint in skipped_ids:
+                linked_ids.add(endpoint)
+    entries: List[Dict[str, Any]] = []
+    for node in graph.get("nodes", []):
+        if not skipped_node(node):
+            continue
+        node_id = str(node.get("id"))
+        checks_skipped = list(SKIPPED_NODE_CHECKS)
+        checks_reduced = ["graph_integrity"]
+        if node_id in linked_ids:
+            checks_skipped.extend(SKIPPED_LINK_CHECKS)
+            checks_reduced.append("links")
+        entries.append(
+            {
+                "id": node_id,
+                "type": node.get("type"),
+                "complex_role": node.get("complex_role"),
+                "reasons": skipped_node_reasons(node),
+                "checks_skipped": checks_skipped,
+                "checks_reduced": checks_reduced,
+            }
+        )
+    return entries
 
 
 def generic_widget_map(node: Dict[str, Any]) -> Dict[str, Any]:
@@ -326,8 +387,9 @@ def validate_graph(
     model_compat_path: Optional[str] = None,
 ) -> Dict[str, Any]:
     graph = load_workflow(workflow_path)
+    skipped_nodes = build_skipped_node_report(graph)
     report: Dict[str, Any] = {
-        "tool_version": "0.1.0",
+        "tool_version": "0.2.0",
         "status": "V0",
         "workflow": {"source": workflow_path, "format": graph["format"]},
         "sources": {
@@ -340,6 +402,7 @@ def validate_graph(
             "links": len(graph["links"]),
             "features": graph.get("features", {}),
         },
+        "skipped_nodes": skipped_nodes,
         "compatibility": {"known": [], "unknown": [], "incompatible": []},
         "checks": [],
         "errors": [],
@@ -360,6 +423,27 @@ def validate_graph(
         "pass" if not graph["errors"] else "fail",
         "no parser errors" if not graph["errors"] else "; ".join(graph["errors"]),
     )
+    if skipped_nodes:
+        details = []
+        for entry in skipped_nodes:
+            reasons = ", ".join(entry["reasons"])
+            checks = ", ".join(entry["checks_skipped"] + entry["checks_reduced"])
+            details.append(f"{entry['id']} ({reasons}): {checks}")
+        add_check(
+            report,
+            "skipped_nodes",
+            "Skipped node reporting",
+            "warn",
+            "; ".join(details),
+        )
+    else:
+        add_check(
+            report,
+            "skipped_nodes",
+            "Skipped node reporting",
+            "pass",
+            "no nodes excluded from checks",
+        )
     if graph["format"] not in ("ui", "api") or graph["errors"]:
         return report
 
@@ -815,6 +899,28 @@ def markdown_summary(report: Dict[str, Any]) -> str:
     for check in report["checks"]:
         detail = check["detail"].replace("|", "\\|")
         lines.append(f"| {check['name']} | {check['result']} | {detail} |")
+    skipped_nodes = report.get("skipped_nodes") or []
+    lines.extend(["", "Skipped nodes:"])
+    if not skipped_nodes:
+        lines.append("none")
+    else:
+        lines.extend(
+            [
+                "| Node | Type | Reasons | Checks skipped | Checks reduced |",
+                "|---|---|---|---|---|",
+            ]
+        )
+        for entry in skipped_nodes:
+            columns = [
+                str(entry.get("id") or ""),
+                str(entry.get("type") or ""),
+                ", ".join(entry.get("reasons") or []),
+                ", ".join(entry.get("checks_skipped") or []),
+                ", ".join(entry.get("checks_reduced") or []),
+            ]
+            lines.append(
+                "| " + " | ".join(column.replace("|", "\\|") for column in columns) + " |"
+            )
     return "\n".join(lines)
 
 

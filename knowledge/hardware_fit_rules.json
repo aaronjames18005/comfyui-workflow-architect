@@ -1,6 +1,53 @@
 {
-  "version": 1,
+  "version": 2,
   "basis": "planning heuristic",
+  "backend_profiles": {
+    "auto": {
+      "label": "Auto",
+      "memory_model": "inferred",
+      "vram_adjustments": {"low": 0, "high": 0},
+      "notes": ["Backend is inferred from supplied GPU name and OS when possible"]
+    },
+    "cuda": {
+      "label": "NVIDIA CUDA",
+      "memory_model": "dedicated VRAM",
+      "vram_adjustments": {"low": 0, "high": 0},
+      "notes": ["Dedicated VRAM accounting applies"]
+    },
+    "mps": {
+      "label": "Apple Metal / MPS",
+      "memory_model": "unified memory",
+      "vram_adjustments": {"low": 1, "high": 2},
+      "notes": [
+        "Apple Silicon unified memory is shared between CPU and GPU",
+        "MPS planning band only; not a measured or compatibility claim"
+      ]
+    },
+    "rocm": {
+      "label": "AMD ROCm",
+      "memory_model": "dedicated VRAM",
+      "vram_adjustments": {"low": 0, "high": 0},
+      "notes": ["Dedicated VRAM accounting applies"]
+    },
+    "cpu": {
+      "label": "CPU",
+      "memory_model": "system RAM",
+      "vram_adjustments": {"low": 0, "high": 0},
+      "notes": ["VRAM bands do not describe CPU-only memory use"]
+    },
+    "other": {
+      "label": "Other",
+      "memory_model": "unspecified",
+      "vram_adjustments": {"low": 0, "high": 0},
+      "notes": ["User-supplied backend; confirm how memory is accounted"]
+    },
+    "unknown": {
+      "label": "Unknown",
+      "memory_model": "unknown",
+      "vram_adjustments": {"low": 0, "high": 0},
+      "notes": ["Confirm GPU name and OS before relying on the band"]
+    }
+  },
   "size_bands": {
     "small": {"low": 6, "high": 8},
     "medium": {"low": 8, "high": 12},

@@ -25,6 +25,9 @@ Fill these fields before checking:
 
 - `hardware.vram_gb` — total VRAM, supplied by the user or local system information.
 - `hardware.available_vram_gb` — optional typical free VRAM at run time; if omitted, total VRAM is used.
+- `hardware.system_ram_gb` — optional total system RAM; required for honest Apple Silicon unified-memory warnings.
+- `hardware.peak_vram_gb` — optional measured peak from a user run; without it, MPS asks for peak unified-memory pressure.
+- `hardware.backend_profile` — `auto`, `cuda`, `mps`, `rocm`, `cpu`, `other`, or `unknown`. `auto` infers from GPU name and OS when possible; an explicit profile wins. The report records `profile_source` as `request` or `inferred`.
 - `hardware.evidence` — usually `E3` for local inventory, or `E4` if the user has a run report.
 - `hardware.precision_support` — precision modes confirmed by the user or local environment.
 - `hardware.installed_loaders` — loader nodes confirmed installed.
@@ -47,6 +50,7 @@ The report contains:
 
 - `fit_tier` — highest tier used by any candidate estimate.
 - `fit_status_line` — the F-tier line to copy into the plan.
+- `backend` — resolved profile, source, memory model, VRAM adjustments, and backend notes.
 - `workload_pressure` — `light`, `standard`, `heavy`, or `very-heavy`, with reasons.
 - `candidates` — verdict, estimate band, estimate basis, tier, and notes for each candidate.
 - `ranking` — fit-only order.
@@ -60,6 +64,8 @@ Verdicts are `fits`, `tight`, `unknown`, `over-budget`, and `incompatible`. Rank
 - If `vram_recommended_gb` is also supplied, available VRAM at or above the recommendation is `fits`; at or above the minimum but below the recommendation is `tight`; below the minimum is `over-budget`.
 - If no requirement is supplied but a `size_class` is present, use `knowledge/hardware_fit_rules.json` to produce an `F1` band.
 - Workload pressure widens the band for larger outputs, batches, frames, video, and upscale tasks.
+- Backend profile adjustments apply only to `F1` bands. They never alter a supplied `F2` requirement.
+- On `mps`, treat memory as Apple Silicon unified memory shared between CPU and GPU. The `F1` band uses the MPS adjustment, warns when `vram_gb` exceeds `system_ram_gb`, and asks for peak unified-memory pressure from a real run.
 - Tiling is recorded as a reason or warning, not as a guaranteed VRAM reduction.
 - Unknown precision support or an uninstalled loader becomes a warning; a required precision that is explicitly unsupported becomes `incompatible`.
 

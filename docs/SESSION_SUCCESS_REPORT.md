@@ -22,8 +22,19 @@ Skill may promote: no.
 - Phase 1 was shipped as `19efbe5 Add workflow validation and structured spec tooling`.
 - Phase 2A was shipped as `02c3dd1 Add hardware fit planning validator`.
 - Phase 2A added `knowledge/hardware_fit_rules.json`, `schemas/hardware_fit_request.schema.json`, `schemas/hardware_fit_report.schema.json`, `validators/hardware_fit.py`, `references/hardware_fit.md`, `tests/fixtures/hardware_fit_valid.json`, `tests/fixtures/hardware_fit_invalid.json`, and `HardwareFitTests` in `tests/test_validators.py`.
-- Phase 2A validation passed: 18 unit tests, validator compilation, JSON parsing, valid-fixture ranking, invalid-fixture exit code 1, and `git diff --check`.
+- Phase 2A validation originally passed 18 unit tests, validator compilation, JSON parsing, valid-fixture ranking, invalid-fixture exit code 1, and `git diff --check`.
 - The working copy, installed copy at `~/.claude/skills/comfyui-workflow-architect/`, and published repository copy were synced.
+
+### V2.1 external-review follow-up
+
+- `5384ceb Add complex workflow parsing and architecture validation` was pushed as the committed V2.1 engineering-prototype milestone.
+- A follow-up hardens API parsing so non-link dict and list widget values are preserved while malformed link references become explicit errors.
+- Validation reports now carry `skipped_nodes`, with skipped roles and synthetic/UI-generated nodes reported separately from hard failures; skipped links reduce checks without failing the graph by themselves.
+- Hardware fit now accepts explicit backend profiles (`auto`, `cuda`, `mps`, `rocm`, `cpu`, `other`, `unknown`) and otherwise infers a profile from supplied GPU name and OS.
+- Apple Metal / MPS uses unified-memory wording, widens only `F1` heuristic bands, never adjusts supplied `F2` requirements, warns when total VRAM exceeds system RAM, and asks for peak unified-memory pressure from a real run.
+- Added `tests/fixtures/hardware_fit_mps_valid.json` and regression tests for non-link widget values, malformed links, skipped-node reporting, explicit backend overrides, invalid backend profiles, and the MPS warning.
+- Current local checks pass: 31 unit tests, validator compilation, JSON parsing, and `git diff --check`.
+- These follow-up changes are still engineering-prototype work, not `E4`, `V3` via user-supplied artifacts, `X2`, or promotion evidence.
 
 ### Field notes
 

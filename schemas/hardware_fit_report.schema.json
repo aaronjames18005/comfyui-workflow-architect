@@ -9,12 +9,42 @@
     "fit_tier": {"type": "string", "enum": ["F0", "F1", "F2"]},
     "errors": {"type": "array", "items": {"type": "string"}},
     "warnings": {"type": "array", "items": {"type": "string"}},
+    "rendered": {"type": "string"},
     "assessment": {
       "type": ["object", "null"],
       "properties": {
         "fit_tier": {"type": "string", "enum": ["F0", "F1", "F2"]},
         "fit_status_line": {"type": "string"},
-        "hardware": {"type": "object"},
+        "backend": {
+          "type": "object",
+          "required": ["profile", "profile_source", "memory_model", "vram_adjustments", "notes"],
+          "properties": {
+            "profile": {"type": "string", "enum": ["auto", "cuda", "mps", "rocm", "cpu", "other", "unknown"]},
+            "profile_source": {"type": "string", "enum": ["request", "inferred"]},
+            "label": {"type": "string"},
+            "memory_model": {"type": "string"},
+            "vram_adjustments": {
+              "type": "object",
+              "required": ["low", "high"],
+              "properties": {"low": {"type": "number"}, "high": {"type": "number"}}
+            },
+            "notes": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "hardware": {
+          "type": "object",
+          "properties": {
+            "gpu_name": {"type": ["string", "null"]},
+            "vram_gb": {"type": ["number", "null"]},
+            "available_vram_gb": {"type": "number"},
+            "system_ram_gb": {"type": ["number", "null"]},
+            "peak_vram_gb": {"type": ["number", "null"]},
+            "backend_profile": {"type": "string"},
+            "backend_profile_source": {"type": "string"},
+            "evidence": {"type": ["string", "null"]},
+            "source": {"type": ["string", "null"]}
+          }
+        },
         "workload_pressure": {"type": "object"},
         "candidates": {"type": "array", "items": {"type": "object"}},
         "ranking": {"type": "array", "items": {"type": "string"}},

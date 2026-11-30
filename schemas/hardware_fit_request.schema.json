@@ -14,8 +14,13 @@
         "vram_gb": {"type": "number", "exclusiveMinimum": 0},
         "available_vram_gb": {"type": ["number", "null"], "exclusiveMinimum": 0},
         "system_ram_gb": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "peak_vram_gb": {"type": ["number", "null"], "exclusiveMinimum": 0},
         "os": {"type": ["string", "null"]},
         "install_type": {"type": ["string", "null"]},
+        "backend_profile": {
+          "type": "string",
+          "enum": ["auto", "cuda", "mps", "rocm", "cpu", "other", "unknown"]
+        },
         "precision_support": {"type": "array", "items": {"type": "string"}},
         "installed_loaders": {"type": "array", "items": {"type": "string"}},
         "evidence": {"type": "string", "enum": ["E0", "E1", "E2", "E3", "E4"]},

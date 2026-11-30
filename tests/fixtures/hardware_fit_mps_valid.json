@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "request_id": "fit-m2-image",
+  "hardware": {
+    "gpu_name": "Apple M2",
+    "vram_gb": 8,
+    "available_vram_gb": 6.5,
+    "system_ram_gb": 8,
+    "os": "macOS 13",
+    "install_type": "desktop",
+    "backend_profile": "auto",
+    "precision_support": ["fp16", "int8"],
+    "installed_loaders": ["UNETLoader", "VAELoader"],
+    "evidence": "E3",
+    "source": "user-supplied system information"
+  },
+  "workload": {
+    "task": "text-to-image",
+    "width": 1024,
+    "height": 1024,
+    "batch_size": 1,
+    "frames": null,
+    "tiled_vae": false,
+    "tiled_diffusion": false
+  },
+  "candidates": [
+    {
+      "id": "mps-int8-planning",
+      "name": "MPS INT8 planning candidate",
+      "family": "planning-only",
+      "size_class": "small",
+      "format": "int8",
+      "loader": "UNETLoader",
+      "required_precision": null,
+      "vram_required_gb": null,
+      "vram_recommended_gb": null,
+      "installed": true,
+      "evidence": "E2",
+      "source": "planning fixture"
+    }
+  ]
+}
