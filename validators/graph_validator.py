@@ -22,7 +22,7 @@ KNOWN_TYPES = {
     "BOOLEAN",
 }
 NUMERIC_TYPES = {"INT", "FLOAT"}
-STRUCTURAL_CHECKS = {"format", "parse", "links", "required_inputs", "graph_integrity"}
+STRUCTURAL_CHECKS = {"format", "parse", "complex_graph_support", "links", "required_inputs", "graph_integrity"}
 SCHEMA_CHECKS = {"node_existence", "input_types", "type_compatibility", "widget_values", "model_compatibility"}
 
 
@@ -65,6 +65,212 @@ def widget_value_map(node: Dict[str, Any], spec: Dict[str, Any]) -> Dict[str, An
         order = widget_order(spec)
         return {name: values[index] for index, name in enumerate(order[: len(values)])}
     return {}
+
+
+def skipped_node(node: Dict[str, Any]) -> bool:
+    return bool(node.get("synthetic") or node.get("ui_generated")) or node.get("complex_role") in (
+        "bypassed",
+        "muted",
+    )
+
+
+def generic_widget_map(node: Dict[str, Any]) -> Dict[str, Any]:
+    values = node.get("widget_values")
+    if isinstance(values, dict):
+        return dict(values)
+    if isinstance(values, list):
+        names = node.get("widget_names") or []
+        return {name: values[index] for index, name in enumerate(names[: len(values)])}
+    return {}
+
+
+def node_widget_values(node: Dict[str, Any], spec: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    if spec is not None:
+        return widget_value_map(node, spec)
+    return generic_widget_map(node)
+
+
+def model_filename_values(values: Dict[str, Any]) -> List[str]:
+    suffixes = (".safetensors", ".gguf", ".ckpt", ".bin", ".pt", ".onnx")
+    found: List[str] = []
+    for value in values.values():
+        if not isinstance(value, str):
+            continue
+        if value.lower().endswith(suffixes):
+            found.append(value)
+    return found
+
+
+def build_model_index(payload: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    index: Dict[str, Dict[str, Any]] = {}
+    for record in payload.get("models") or []:
+        if not isinstance(record, dict) or not record.get("model_id"):
+            continue
+        keys = [record["model_id"]] + list(record.get("aliases") or [])
+        for key in keys:
+            if key:
+                index[str(key).lower()] = record
+                index[Path(str(key)).name.lower()] = record
+    return index
+
+
+def find_model_record(index: Dict[str, Dict[str, Any]], filename: str) -> Optional[Dict[str, Any]]:
+    return index.get(filename.lower()) or index.get(Path(filename).name.lower())
+
+
+def check_architecture_compatibility(
+    graph: Dict[str, Any],
+    schema: Optional[Dict[str, Any]],
+    payload: Dict[str, Any],
+) -> Dict[str, Any]:
+    errors: List[str] = []
+    warnings: List[str] = []
+    known: List[Dict[str, Any]] = []
+    unknown: List[Dict[str, Any]] = []
+    incompatible: List[Dict[str, Any]] = []
+    selected: List[Dict[str, Any]] = []
+    model_index = build_model_index(payload)
+    loader_components = payload.get("loader_components") or {}
+    incompatibilities = payload.get("known_incompatibilities") or []
+
+    def record_error(message: str) -> None:
+        if message not in errors:
+            errors.append(message)
+            incompatible.append({"message": message})
+
+    for node in graph["nodes"]:
+        if skipped_node(node):
+            continue
+        loader = node.get("type")
+        component = loader_components.get(loader)
+        if not component:
+            continue
+        spec = node_spec(schema, loader) if schema else None
+        values = node_widget_values(node, spec)
+        for filename in model_filename_values(values):
+            record = find_model_record(model_index, filename)
+            if record is None:
+                message = f"{node['id']} {loader} has no architecture record for {filename}"
+                if message not in warnings:
+                    warnings.append(message)
+                    unknown.append({"node": node["id"], "filename": filename, "loader": loader})
+                continue
+            item = {
+                "node": node["id"],
+                "loader": loader,
+                "component": component,
+                "filename": filename,
+                "model_id": record.get("model_id"),
+                "architecture": record.get("architecture"),
+                "values": values,
+                "record": record,
+            }
+            selected.append(item)
+            known.append(
+                {
+                    "node": node["id"],
+                    "model_id": record.get("model_id"),
+                    "architecture": record.get("architecture"),
+                    "component": component,
+                }
+            )
+            if record.get("component") and record["component"] != component:
+                record_error(
+                    f"{node['id']} {loader} is a known incompatible loader for "
+                    f"{record['model_id']} ({record.get('architecture')})"
+                )
+            if record.get("loader") and record["loader"] != loader:
+                record_error(
+                    f"{node['id']} architecture {record.get('architecture')} expects loader "
+                    f"{record['loader']}, got {loader}"
+                )
+            for name, expected in (record.get("required_loader_values") or {}).items():
+                actual = values.get(name)
+                if actual is None:
+                    warnings.append(f"{node['id']} {loader}.{name} could not be verified")
+                elif actual != expected:
+                    record_error(
+                        f"{node['id']} {loader}.{name}={actual!r} is a known incompatible "
+                        f"setting for {record.get('model_id')}; expected {expected!r}"
+                    )
+
+    for item in selected:
+        for requirement in item["record"].get("required_components") or []:
+            if not isinstance(requirement, dict):
+                continue
+            required_id = str(requirement.get("model_id") or "").lower()
+            required_component = requirement.get("component")
+            found = any(
+                candidate["model_id"] and str(candidate["model_id"]).lower() == required_id
+                and (not required_component or candidate["component"] == required_component)
+                for candidate in selected
+            )
+            if not found:
+                record_error(
+                    f"{item['node']} {item['record'].get('model_id')} requires {requirement.get('component')} "
+                    f"component {requirement.get('model_id')}"
+                )
+
+    for incompatibility in incompatibilities:
+        if not isinstance(incompatibility, dict):
+            continue
+        target_model = str(incompatibility.get("model_id") or "").lower()
+        other = incompatibility.get("incompatible_with") or {}
+        if not isinstance(other, dict):
+            continue
+        other_model = str(other.get("model_id") or "").lower()
+        for item in selected:
+            if str(item["model_id"] or "").lower() != target_model:
+                continue
+            for candidate in selected:
+                if str(candidate["model_id"] or "").lower() != other_model:
+                    continue
+                if other.get("component") and candidate["component"] != other["component"]:
+                    continue
+                settings = other.get("loader_values") or {}
+                if all(candidate["values"].get(key) == value for key, value in settings.items()):
+                    message = str(
+                        incompatibility.get("detail")
+                        or f"known incompatible component pairing: {target_model} with {other_model}"
+                    )
+                    record_error(message)
+
+    return {
+        "errors": errors,
+        "warnings": warnings,
+        "known": known,
+        "unknown": unknown,
+        "incompatible": incompatible,
+    }
+
+
+def check_model_extension_rules(
+    graph: Dict[str, Any],
+    schema: Optional[Dict[str, Any]],
+    payload: Dict[str, Any],
+) -> Dict[str, List[str]]:
+    errors: List[str] = []
+    warnings: List[str] = []
+    for rule in payload.get("rules") or []:
+        if not isinstance(rule, dict):
+            continue
+        loader = rule.get("loader")
+        allowed = [str(item).lower() for item in rule.get("file_extensions", [])]
+        for node in graph["nodes"]:
+            if skipped_node(node) or node["type"] != loader:
+                continue
+            spec = node_spec(schema, loader) if schema else None
+            filenames = model_filename_values(node_widget_values(node, spec))
+            if not filenames:
+                warnings.append(f"{node['id']} {loader} has no exact model filename")
+                continue
+            for filename in filenames:
+                suffix = Path(filename).suffix.lower()
+                if allowed and suffix not in allowed:
+                    errors.append(
+                        f"{node['id']} unsupported model extension {suffix} for {loader}: {filename}"
+                    )
+    return {"errors": errors, "warnings": warnings}
 
 
 def value_problem(value: Any, spec: Dict[str, Any]) -> Optional[str]:
@@ -132,7 +338,9 @@ def validate_graph(
         "counts": {
             "nodes": len(graph["nodes"]),
             "links": len(graph["links"]),
+            "features": graph.get("features", {}),
         },
+        "compatibility": {"known": [], "unknown": [], "incompatible": []},
         "checks": [],
         "errors": [],
         "warnings": [],
@@ -154,6 +362,37 @@ def validate_graph(
     )
     if graph["format"] not in ("ui", "api") or graph["errors"]:
         return report
+
+    support = graph.get("support") or {}
+    features = graph.get("features") or {}
+    active_features = [
+        name for name, count in features.items() if isinstance(count, int) and count > 0
+    ]
+    if support.get("status") == "unsupported":
+        add_check(
+            report,
+            "complex_graph_support",
+            "Complex graph support",
+            "fail",
+            "; ".join(support.get("unsupported", [])) or "unsupported complex graph feature",
+        )
+        return report
+    if active_features:
+        add_check(
+            report,
+            "complex_graph_support",
+            "Complex graph support",
+            "pass",
+            "supported: " + ", ".join(active_features),
+        )
+    else:
+        add_check(
+            report,
+            "complex_graph_support",
+            "Complex graph support",
+            "pass",
+            "no complex graph features detected",
+        )
 
     schema = None
     if object_info_path:
@@ -181,6 +420,7 @@ def validate_graph(
     nodes_by_id = build_index(graph)
 
     link_errors: List[str] = []
+    link_warnings: List[str] = []
     seen_link_ids: set = set()
     for link in graph["links"]:
         link_id = str(link.get("id"))
@@ -210,38 +450,53 @@ def validate_graph(
             target_spec = node_spec(schema, target["type"]) if schema else None
             if target_spec is not None:
                 if input_spec_for_name(target_spec, target_input) is None:
-                    link_errors.append(
-                        f"link {link_id} targets {target['type']}.{target_input}, which is not in local node definitions"
+                    message = (
+                        f"link {link_id} targets {target['type']}.{target_input}, "
+                        "which is not in local node definitions"
                     )
-            elif target_input not in (target.get("input_names") or []):
+                    if target.get("dynamic_slots") and target_input in (target.get("input_names") or []):
+                        link_warnings.append(message + "; treated as a dynamic slot")
+                    else:
+                        link_errors.append(message)
+            elif not skipped_node(target) and target_input not in (target.get("input_names") or []):
                 link_errors.append(
                     f"link {link_id} targets {target['type']}.{target_input}, which is not listed in the workflow"
                 )
         source_slot = link.get("source_slot")
-        source_spec = node_spec(schema, source["type"]) if schema else None
+        source_spec = node_spec(schema, source["type"]) if schema and not skipped_node(source) else None
         if source_spec is not None:
             output_count = len(source_spec["output"])
             if not isinstance(source_slot, int) or source_slot < 0 or source_slot >= output_count:
-                link_errors.append(
-                    f"link {link_id} source slot {source_slot} is out of range for {source['type']}"
-                )
-        elif source.get("ui") is not None:
+                if source.get("dynamic_slots"):
+                    link_warnings.append(
+                        f"link {link_id} source slot {source_slot} is outside local node definitions; "
+                        "treated as a dynamic slot"
+                    )
+                else:
+                    link_errors.append(
+                        f"link {link_id} source slot {source_slot} is out of range for {source['type']}"
+                    )
+        elif graph["format"] == "ui" and source.get("ui") is not None:
             output_names = source.get("output_names") or []
             if isinstance(source_slot, int) and not (0 <= source_slot < len(output_names)):
                 link_errors.append(
                     f"link {link_id} source slot {source_slot} is out of range for {source['type']}"
                 )
-    add_check(
-        report,
-        "links",
-        "Link integrity",
-        "pass" if not link_errors else "fail",
-        "all link endpoints and slots resolve" if not link_errors else "; ".join(link_errors),
+    link_result = "fail" if link_errors else "warn" if link_warnings else "pass"
+    link_detail = (
+        "; ".join(link_errors)
+        if link_errors
+        else "; ".join(link_warnings)
+        if link_warnings
+        else "all link endpoints and slots resolve"
     )
+    add_check(report, "links", "Link integrity", link_result, link_detail)
 
     missing_required: List[str] = []
     unknown_nodes: List[str] = []
     for node in graph["nodes"]:
+        if skipped_node(node):
+            continue
         spec = node_spec(schema, node["type"]) if schema else None
         if schema is not None and spec is None:
             unknown_nodes.append(f"{node['id']} ({node['type']})")
@@ -276,7 +531,7 @@ def validate_graph(
     for link in graph["links"]:
         source = nodes_by_id.get(str(link.get("source")))
         target = nodes_by_id.get(str(link.get("target")))
-        if source is None or target is None:
+        if source is None or target is None or skipped_node(source) or skipped_node(target):
             continue
         source_type = None
         source_spec = node_spec(schema, source["type"]) if schema else None
@@ -324,10 +579,12 @@ def validate_graph(
         add_check(report, "widget_values", "Widget values", "skip", "no local node definitions")
     else:
         for node in graph["nodes"]:
+            if skipped_node(node):
+                continue
             spec = node_spec(schema, node["type"])
             if spec is None:
                 continue
-            strict = node.get("ui") is None
+            strict = graph["format"] == "api" or node.get("ui") is None
             for name, value in widget_value_map(node, spec).items():
                 item = input_spec_for_name(spec, name)
                 if item is None:
@@ -354,59 +611,84 @@ def validate_graph(
     if Path(compat_path).exists():
         try:
             rules_payload = load_json_file(compat_path)
-            rules = rules_payload.get("rules", []) if isinstance(rules_payload, dict) else []
-            compat_errors: List[str] = []
-            compat_warnings: List[str] = []
-            matched = 0
-            for rule in rules:
-                loader = rule.get("loader")
-                for node in graph["nodes"]:
-                    if node["type"] != loader:
-                        continue
-                    matched += 1
-                    provided = set(provided_input_names(node, node_spec(schema, node["type"]) if schema else None))
-                    for name in rule.get("required_inputs", []):
-                        if name not in provided:
-                            compat_errors.append(f"{node['id']} {loader}.{name} is missing")
-                    filenames: List[str] = []
-                    values = node.get("widget_values")
-                    if isinstance(values, dict):
-                        candidates = list(values.values())
-                    elif isinstance(values, list):
-                        candidates = values
-                    else:
-                        candidates = []
-                    for value in candidates:
-                        if isinstance(value, str) and "." in value:
-                            filenames.append(value)
-                    allowed = [str(item).lower() for item in rule.get("file_extensions", [])]
-                    if not filenames:
-                        compat_warnings.append(f"{node['id']} {loader} has no exact model filename")
-                        continue
-                    for filename in filenames:
-                        suffix = Path(filename).suffix.lower()
-                        if allowed and suffix not in allowed:
-                            compat_errors.append(
-                                f"{node['id']} unsupported model extension {suffix} for {loader}: {filename}"
-                            )
-            result = "fail" if compat_errors else "warn" if compat_warnings else "pass" if matched else "skip"
-            detail = (
-                "; ".join(compat_errors)
-                if compat_errors
-                else "; ".join(compat_warnings)
-                if compat_warnings
-                else "model loader file inputs match compatibility rules"
-                if matched
-                else "no loader rules matched this workflow"
-            )
-            add_check(report, "model_compatibility", "Model loader compatibility", result, detail)
+            if isinstance(rules_payload, dict) and (
+                rules_payload.get("version") == 2 or "models" in rules_payload
+            ):
+                result = check_architecture_compatibility(graph, schema, rules_payload)
+                extension_result = check_model_extension_rules(graph, schema, rules_payload)
+                report["compatibility"] = {
+                    "known": result["known"],
+                    "unknown": result["unknown"],
+                    "incompatible": result["incompatible"],
+                }
+                compat_errors = result["errors"] + extension_result["errors"]
+                compat_warnings = result["warnings"]
+                for warning in extension_result["warnings"]:
+                    if warning not in compat_warnings:
+                        compat_warnings.append(warning)
+                matched = len(result["known"])
+                check_result = "fail" if compat_errors else "warn" if compat_warnings else "pass" if matched else "skip"
+                detail = (
+                    "; ".join(compat_errors)
+                    if compat_errors
+                    else "; ".join(compat_warnings)
+                    if compat_warnings
+                    else f"{matched} known model architecture record(s) matched"
+                    if matched
+                    else "no architecture records matched this workflow"
+                )
+                add_check(report, "model_compatibility", "Model architecture compatibility", check_result, detail)
+            else:
+                rules = rules_payload.get("rules", []) if isinstance(rules_payload, dict) else []
+                compat_errors: List[str] = []
+                compat_warnings: List[str] = []
+                matched = 0
+                for rule in rules:
+                    loader = rule.get("loader")
+                    for node in graph["nodes"]:
+                        if skipped_node(node) or node["type"] != loader:
+                            continue
+                        matched += 1
+                        spec = node_spec(schema, loader) if schema else None
+                        provided = set(provided_input_names(node, spec))
+                        if schema is None:
+                            provided.update(node_widget_values(node, None).keys())
+                        else:
+                            for name in rule.get("required_inputs", []):
+                                if name not in provided:
+                                    compat_errors.append(f"{node['id']} {loader}.{name} is missing")
+                        spec = node_spec(schema, loader) if schema else None
+                        filenames = model_filename_values(node_widget_values(node, spec))
+                        allowed = [str(item).lower() for item in rule.get("file_extensions", [])]
+                        if not filenames:
+                            compat_warnings.append(f"{node['id']} {loader} has no exact model filename")
+                            continue
+                        for filename in filenames:
+                            suffix = Path(filename).suffix.lower()
+                            if allowed and suffix not in allowed:
+                                compat_errors.append(
+                                    f"{node['id']} unsupported model extension {suffix} for {loader}: {filename}"
+                                )
+                check_result = "fail" if compat_errors else "warn" if compat_warnings else "pass" if matched else "skip"
+                detail = (
+                    "; ".join(compat_errors)
+                    if compat_errors
+                    else "; ".join(compat_warnings)
+                    if compat_warnings
+                    else "model loader file inputs match compatibility rules"
+                    if matched
+                    else "no loader rules matched this workflow"
+                )
+                add_check(report, "model_compatibility", "Model loader compatibility", check_result, detail)
         except Exception as error:
-            add_check(report, "model_compatibility", "Model loader compatibility", "warn", str(error))
+            add_check(report, "model_compatibility", "Model compatibility", "warn", str(error))
     else:
-        add_check(report, "model_compatibility", "Model loader compatibility", "skip", "no compatibility rules file")
+        add_check(report, "model_compatibility", "Model compatibility", "skip", "no compatibility rules file")
 
     sinks: List[str] = []
     for node in graph["nodes"]:
+        if skipped_node(node):
+            continue
         spec = node_spec(schema, node["type"]) if schema else None
         if spec is not None and spec["output_node"]:
             sinks.append(node["id"])
@@ -427,7 +709,11 @@ def validate_graph(
             continue
         reachable.add(current)
         stack.extend(reverse.get(current, []))
-    unreachable = [node["id"] for node in graph["nodes"] if node["id"] not in reachable]
+    unreachable = [
+        node["id"]
+        for node in graph["nodes"]
+        if not skipped_node(node) and node["id"] not in reachable
+    ]
     if not sinks:
         add_check(report, "graph_integrity", "Graph integrity", "fail", "no output or preview node found")
     elif len(reachable) == 0:

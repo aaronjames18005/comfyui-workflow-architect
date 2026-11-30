@@ -1,0 +1,12 @@
+{
+  "id": "complex-unsupported",
+  "nodes": [
+    {"id": 1, "type": "Reroute", "inputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "link": 0}], "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING"}]},
+    {"id": 2, "type": "CLIPTextEncode", "inputs": [{"name": "text", "type": "STRING", "widget": {"name": "text"}}, {"name": "clip", "type": "CLIP", "link": 0}], "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING"}], "widgets_values": ["a"]},
+    {"id": 3, "type": "CLIPTextEncode", "inputs": [{"name": "text", "type": "STRING", "widget": {"name": "text"}}, {"name": "clip", "type": "CLIP", "link": 1}], "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING"}], "widgets_values": ["b"]}
+  ],
+  "links": [
+    [0, 1, 0, 2, 1, "CONDITIONING"],
+    [1, 1, 0, 3, 1, "CONDITIONING"]
+  ]
+}

@@ -111,6 +111,89 @@ class GraphValidatorTests(unittest.TestCase):
         self.assertIn("unsupported model extension", errors)
 
 
+class ComplexWorkflowV21Tests(unittest.TestCase):
+    def load_raw(self, name):
+        return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+
+    def validate(self, workflow, **kwargs):
+        return validate_graph(str(FIXTURES / workflow), **kwargs)
+
+    def test_parse_complex_valid_reports_all_features(self):
+        parsed = parse_workflow(self.load_raw("ui_complex_valid.json"))
+        self.assertEqual(parsed["errors"], [])
+        self.assertEqual(parsed["support"]["status"], "supported")
+        self.assertEqual(parsed["features"]["subgraphs"], 2)
+        self.assertEqual(parsed["features"]["nested_subgraphs"], 1)
+        self.assertEqual(parsed["features"]["reroutes"], 1)
+        self.assertEqual(parsed["features"]["bypassed_nodes"], 1)
+        self.assertEqual(parsed["features"]["muted_nodes"], 1)
+        self.assertEqual(parsed["features"]["converted_widget_inputs"], 2)
+        self.assertEqual(parsed["features"]["primitive_nodes"], 2)
+        self.assertEqual(parsed["features"]["virtual_connections"], 4)
+        self.assertEqual(parsed["features"]["dynamic_slots"], 1)
+
+    def test_complex_valid_is_v2_with_support_check(self):
+        report = self.validate(
+            "ui_complex_valid.json",
+            object_info_path=str(FIXTURES / "object_info_complex.json"),
+        )
+        self.assertEqual(report["status"], "V2")
+        self.assertEqual(report["errors"], [])
+        self.assertTrue(any("dynamic slot" in warning for warning in report["warnings"]))
+        support = [check for check in report["checks"] if check["id"] == "complex_graph_support"]
+        self.assertEqual(len(support), 1)
+        self.assertEqual(support[0]["result"], "pass")
+        self.assertTrue(report["counts"]["features"]["nested_subgraphs"] >= 1)
+
+    def test_unsupported_reroute_blocks_validation(self):
+        parsed = parse_workflow(self.load_raw("ui_complex_unsupported.json"))
+        self.assertEqual(parsed["support"]["status"], "unsupported")
+        self.assertTrue(any("multiple connections" in error for error in parsed["errors"]))
+        report = self.validate("ui_complex_unsupported.json")
+        self.assertEqual(report["status"], "V0")
+        self.assertTrue(
+            any(
+                check["id"] in ("parse", "complex_graph_support") and check["result"] == "fail"
+                for check in report["checks"]
+            )
+        )
+
+    def test_architecture_valid_matches_required_components(self):
+        report = self.validate(
+            "api_model_architecture_valid.json",
+            object_info_path=str(FIXTURES / "object_info_complex.json"),
+        )
+        self.assertEqual(report["status"], "V2")
+        self.assertEqual(report["errors"], [])
+        known = {item["architecture"] for item in report["compatibility"]["known"]}
+        self.assertEqual(known, {"z_image", "lumina2", "ae"})
+        self.assertEqual(report["compatibility"]["unknown"], [])
+        self.assertEqual(report["compatibility"]["incompatible"], [])
+
+    def test_architecture_incompatible_is_reported(self):
+        report = self.validate(
+            "api_model_architecture_invalid.json",
+            object_info_path=str(FIXTURES / "object_info_complex.json"),
+        )
+        self.assertEqual(report["status"], "V0")
+        self.assertTrue(
+            any("known incompatible setting" in error for error in report["errors"])
+        )
+        self.assertTrue(report["compatibility"]["incompatible"])
+        self.assertTrue(report["compatibility"]["unknown"])
+
+    def test_real_user_workflow_parses_without_loss(self):
+        path = ROOT / "data" / "2026-11-30" / "workflows" / "z_image_turbo_int8_user_run.json"
+        parsed = parse_workflow(json.loads(path.read_text(encoding="utf-8")))
+        self.assertEqual(parsed["errors"], [])
+        self.assertEqual(parsed["support"]["status"], "supported")
+        self.assertEqual(len(parsed["nodes"]), 20)
+        self.assertEqual(len(parsed["links"]), 19)
+        self.assertEqual(parsed["features"]["subgraphs"], 1)
+        self.assertEqual(parsed["features"]["converted_widget_inputs"], 8)
+        self.assertEqual(parsed["features"]["virtual_connections"], 9)
+
+
 class ManifestTests(unittest.TestCase):
     def test_template_defaults(self):
         data = template()

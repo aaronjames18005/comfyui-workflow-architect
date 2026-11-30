@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "rules": [
     {
       "id": "checkpoint-loader",
@@ -42,6 +42,89 @@
       "file_extensions": [".safetensors", ".pt", ".pth"],
       "required_inputs": ["lora_name", "strength_model", "strength_clip"],
       "evidence": "E2"
+    }
+  ],
+  "loader_components": {
+    "CheckpointLoaderSimple": "checkpoint",
+    "UNETLoader": "diffusion_model",
+    "GGUFLoader": "diffusion_model",
+    "CLIPLoader": "text_encoder",
+    "VAELoader": "vae",
+    "LoraLoader": "lora",
+    "LoraLoaderModelOnly": "lora"
+  },
+  "architectures": {
+    "z_image": {
+      "component": "diffusion_model",
+      "loader": "UNETLoader",
+      "evidence": "E2"
+    },
+    "lumina2": {
+      "component": "text_encoder",
+      "loader": "CLIPLoader",
+      "required_loader_values": {
+        "type": "lumina2"
+      },
+      "evidence": "E2/E3"
+    },
+    "ae": {
+      "component": "vae",
+      "loader": "VAELoader",
+      "evidence": "E3"
+    }
+  },
+  "models": [
+    {
+      "model_id": "z_image_turbo_int8_convrot.safetensors",
+      "architecture": "z_image",
+      "component": "diffusion_model",
+      "loader": "UNETLoader",
+      "required_components": [
+        {
+          "component": "text_encoder",
+          "model_id": "qwen_3_4b_fp8_mixed.safetensors"
+        },
+        {
+          "component": "vae",
+          "model_id": "ae.safetensors"
+        }
+      ],
+      "evidence": "E2/E3",
+      "notes": ["Int8 Z-Image Turbo diffusion model selected through UNETLoader"]
+    },
+    {
+      "model_id": "qwen_3_4b_fp8_mixed.safetensors",
+      "architecture": "lumina2",
+      "component": "text_encoder",
+      "loader": "CLIPLoader",
+      "required_loader_values": {
+        "type": "lumina2"
+      },
+      "evidence": "E2/E3",
+      "notes": ["Qwen 3 4B FP8 text encoder selected through CLIPLoader with type lumina2"]
+    },
+    {
+      "model_id": "ae.safetensors",
+      "architecture": "ae",
+      "component": "vae",
+      "loader": "VAELoader",
+      "evidence": "E3",
+      "notes": ["VAE selected through VAELoader"]
+    }
+  ],
+  "known_incompatibilities": [
+    {
+      "id": "z-image-wrong-text-encoder-type",
+      "model_id": "z_image_turbo_int8_convrot.safetensors",
+      "incompatible_with": {
+        "component": "text_encoder",
+        "model_id": "qwen_3_4b_fp8_mixed.safetensors",
+        "loader_values": {
+          "type": "clip_l"
+        }
+      },
+      "detail": "known incompatible pairing: qwen_3_4b_fp8_mixed.safetensors must be loaded with CLIPLoader type lumina2 for this Z-Image workflow",
+      "evidence": "E2/E3"
     }
   ]
 }

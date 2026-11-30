@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft-07/schema#",
   "title": "ComfyUI workflow validation report",
   "type": "object",
-  "required": ["tool_version", "status", "workflow", "sources", "counts", "checks", "errors", "warnings", "summary"],
+  "required": ["tool_version", "status", "workflow", "sources", "counts", "compatibility", "checks", "errors", "warnings", "summary"],
   "properties": {
     "tool_version": {"type": "string"},
     "status": {"type": "string", "enum": ["V0", "V1", "V2", "V3"]},
@@ -16,6 +16,15 @@
     },
     "sources": {"type": "object"},
     "counts": {"type": "object"},
+    "compatibility": {
+      "type": "object",
+      "required": ["known", "unknown", "incompatible"],
+      "properties": {
+        "known": {"type": "array", "items": {"type": "object"}},
+        "unknown": {"type": "array", "items": {"type": "object"}},
+        "incompatible": {"type": "array", "items": {"type": "object"}}
+      }
+    },
     "checks": {
       "type": "array",
       "items": {
