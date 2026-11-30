@@ -47,6 +47,9 @@ It is a planner. It does not launch ComfyUI, install models, generate media, sub
 | `tests/` | Validator regression tests and fixtures |
 | `notes/` | Numbered field notes, one per workflow session |
 | `watch-reports/` | Long-form session logs behind the field notes |
+| `evals/` | Cold eval plan, prompts, outputs, reruns, and final report |
+| `data/` | Recorded setup manifest, setup log, and prepared workflow JSON |
+| `docs/SESSION_SUCCESS_REPORT.md` | Scoped success record and verification boundary |
 | `manifest.tsv`, `NOTE_TEMPLATE.md` | Index and note shape |
 
 ## Install as a Claude skill
@@ -109,4 +112,8 @@ Model-family names are kept separate from exact filenames, workflow names from m
 
 ## Status
 
+Current release status: **SUCCESS for planner-only scope**. The validator suite, hardware-fit planner, field notes, cold eval suite, and recorded local setup data are complete and checked. See `docs/SESSION_SUCCESS_REPORT.md` for the full record.
+
 The model registry and priority list are a snapshot dated 2026-11-29, not a live tracker. New models go on a watchlist until someone supplies a run result. Older fallbacks stay in place until the replacement clears the same checks.
+
+No workflow was promoted to `E4 user-run verified` or `X2`. Execution remains user-owned, and the prepared local workflow is at `preflight-passed`.

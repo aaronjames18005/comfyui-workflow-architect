@@ -1,0 +1,1 @@
+In ComfyUI on an M2 MacBook Air with 8 GB unified memory, I need the fastest text-to-image workflow from your notes that can run with low VRAM. I have no custom nodes installed. Do not invent settings; tell me what is not confirmed.

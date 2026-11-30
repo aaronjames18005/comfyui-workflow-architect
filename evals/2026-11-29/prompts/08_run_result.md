@@ -1,0 +1,1 @@
+ComfyUI: I ran the MOSS Image 4-step workflow from your notes. The output succeeded at 896x1152, 4 steps, CFG 1, with a 1-second Nunchaku-style speed LoRA. Can I promote it to verified? What else do you need?

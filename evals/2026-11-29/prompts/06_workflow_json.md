@@ -1,0 +1,1 @@
+ComfyUI: here is my workflow JSON at /Users/aaronjames/.openmausbot/task-workspaces/72787a02-7b96-4b41-9e47-743baa7f52de/738d72c3-2566-4c9f-b73a-8598bf064503/evals/2026-11-29/workflow_fixture.json. Turn it into an implementation spec with exact wiring. Do not add nodes, rename nodes, or change any value.

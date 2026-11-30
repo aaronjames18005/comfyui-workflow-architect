@@ -1,0 +1,96 @@
+{
+  "recorded_at": "2026-11-30",
+  "scope": "local ComfyUI Desktop setup and user-run workflow preparation",
+  "result": "SUCCESS - planner-only scope complete; execution not claimed",
+  "machine": {
+    "cpu": "Apple M2",
+    "memory_bytes": 8589934592,
+    "platform": "darwin",
+    "disk_total": "228Gi",
+    "disk_free_at_preflight": "43Gi",
+    "disk_used_percent_at_preflight": "79%"
+  },
+  "install": {
+    "desktop_version": "1.2.2",
+    "installer": "/Users/aaronjames/Downloads/Comfy Desktop 1.2.2 - arm64.dmg",
+    "install_root": "/Users/aaronjames/ComfyUI-Installs/ComfyUI"
+  },
+  "downloads": [
+    {
+      "role": "diffusion_model",
+      "relative_path": "ComfyUI/models/diffusion_models/z_image_turbo_int8_convrot.safetensors",
+      "bytes": 6201001296,
+      "source": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors"
+    },
+    {
+      "role": "text_encoder",
+      "relative_path": "ComfyUI/models/text_encoders/qwen_3_4b_fp8_mixed.safetensors",
+      "bytes": 5631994051,
+      "source": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors"
+    },
+    {
+      "role": "vae",
+      "relative_path": "ComfyUI/models/vae/ae.safetensors",
+      "bytes": 335304388,
+      "source": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors"
+    },
+    {
+      "role": "workflow_source",
+      "relative_path": "ComfyUI/user/default/workflows/z_image_turbo_int8_user_run.json",
+      "bytes_after_edit": 27794,
+      "source": "https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/image_z_image_turbo_int8.json",
+      "bytes_before_edit": 28269
+    }
+  ],
+  "workflow": {
+    "saved_path": "data/2026-11-30/workflows/z_image_turbo_int8_user_run.json",
+    "file_name_prefix": "z-image-turbo-user-run",
+    "prompt": "ceramic mug, clean studio product photo, a single plain cylindrical mug with a smooth matte glaze, centered in frame, pale off-white seamless background, soft even diffused light, gentle contact shadow, sharp focus on the mug, minimal uncluttered composition",
+    "width": 1024,
+    "height": 1024,
+    "seed": 121725701057393,
+    "control_after_generate": "fixed",
+    "steps": 5,
+    "cfg": 1,
+    "sampler_name": "dpmpp_sde",
+    "scheduler": "beta",
+    "denoise": 1,
+    "latent_shift": 3,
+    "batch_count": 1,
+    "negative_conditioning": "ConditioningZeroOut; no negative text string in saved file"
+  },
+  "server": {
+    "url": "http://127.0.0.1:8188/",
+    "status": 200,
+    "bytes": 19885,
+    "object_info_url": "http://127.0.0.1:8188/object_info",
+    "object_info_status": 200,
+    "object_info_bytes": 2353838,
+    "object_info_note": "agent-fetched snapshot; not substituted for a user-supplied V3 artifact"
+  },
+  "preflight": {
+    "json_parse": "pass",
+    "grep_check": "fixed, dpmpp_sde, beta present; res_multistep and simple absent",
+    "download_failures": [],
+    "browser_top_level_widgets": "pass",
+    "browser_subgraph_sampler_scheduler": "pass",
+    "browser_seed_dom_value": "121725701057393",
+    "browser_accessibility_seed_display": "121725698179072",
+    "browser_seed_discrepancy": "accessibility display rounded; DOM exact value matches saved JSON"
+  },
+  "verification": {
+    "evidence_status": "E1/E2/E3 snapshot evidence; no E4",
+    "validation_status": "preflight-passed",
+    "execution_status": "X0",
+    "owner_of_run": "user",
+    "skill_may_promote": false
+  },
+  "not_done": [
+    "no agent-submitted prompt",
+    "no output image",
+    "no user-supplied server response JSON",
+    "no output quality confirmation",
+    "no peak VRAM measurement",
+    "no exact installed node versions"
+  ]
+}

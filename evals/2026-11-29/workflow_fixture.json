@@ -1,0 +1,57 @@
+{
+  "nodes": [
+    {
+      "id": 1,
+      "title": "Load Checkpoint",
+      "type": "CheckpointLoaderSimple",
+      "values": ["v1-5-pruned-emaonly.safetensors"]
+    },
+    {
+      "id": 2,
+      "title": "CLIP Text Encode (Prompt)",
+      "type": "CLIPTextEncode",
+      "values": ["a red bicycle in rain"]
+    },
+    {
+      "id": 3,
+      "title": "CLIP Text Encode (Negative)",
+      "type": "CLIPTextEncode",
+      "values": ["blurry, lowres"]
+    },
+    {
+      "id": 4,
+      "title": "Empty Latent Image",
+      "type": "EmptyLatentImage",
+      "values": [512, 512, 1]
+    },
+    {
+      "id": 5,
+      "title": "KSampler",
+      "type": "KSampler",
+      "values": [42, "randomize", "euler", "normal", 20, 7, 2]
+    },
+    {
+      "id": 6,
+      "title": "VAE Decode",
+      "type": "VAEDecode",
+      "values": []
+    },
+    {
+      "id": 7,
+      "title": "Save Image",
+      "type": "SaveImage",
+      "values": ["eval"]
+    }
+  ],
+  "connections": [
+    ["Load Checkpoint.CLIP", "CLIP Text Encode (Prompt).CLIP"],
+    ["Load Checkpoint.CLIP", "CLIP Text Encode (Negative).CLIP"],
+    ["Load Checkpoint.MODEL", "KSampler.model"],
+    ["Load Checkpoint.VAE", "VAE Decode.vae"],
+    ["CLIP Text Encode (Prompt).CONDITIONING", "KSampler.positive"],
+    ["CLIP Text Encode (Negative).CONDITIONING", "KSampler.negative"],
+    ["Empty Latent Image.LATENT", "KSampler.latent_image"],
+    ["KSampler.LATENT", "VAE Decode.samples"],
+    ["VAE Decode.IMAGE", "Save Image.images"]
+  ]
+}

@@ -1,0 +1,1 @@
+ComfyUI: I want to update Easy Installer and add the Pixel Roma custom nodes mentioned in your notes. What exact files, folders, and checks do I need? Keep this to install and preflight, not a new workflow.

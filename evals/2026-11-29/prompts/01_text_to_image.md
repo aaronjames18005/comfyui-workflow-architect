@@ -1,0 +1,1 @@
+ComfyUI: I want a clean product photo of a ceramic mug on a pale background. Based on your documented playlist, pick a workflow and give me the full implementation spec. Use Z-Image Turbo if the evidence supports it. I am on Windows with an NVIDIA 8 GB GPU and no custom nodes installed.
